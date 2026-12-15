@@ -12,7 +12,8 @@
     "test:e2e": "node e2e/run.mjs",
     "predev": "node scripts/copy-pdf-worker.mjs",
     "prebuild": "node scripts/copy-pdf-worker.mjs",
-    "setup:validator": "bash scripts/setup-validator.sh"
+    "setup:validator": "bash scripts/setup-validator.sh",
+    "validator:precompute": "tsx scripts/precompute-validator.ts"
   },
   "dependencies": {
     "framer-motion": "^15.0.2",
@@ -30,6 +31,7 @@
     "postcss": "^8.5.34",
     "puppeteer-core": "^26.0.0",
     "tailwindcss": "^3.4.19",
+    "tsx": "^4.20.6",
     "typescript": "^7.0.2",
     "vitest": "^3.2.4"
   }

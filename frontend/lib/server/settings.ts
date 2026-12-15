@@ -22,6 +22,10 @@ export interface Settings {
   validatorIg: string;
   validatorTx: string;                  // terminology server; n/a keeps every record on this machine
   validatorTimeoutSeconds: number;
+  /** A hosted HL7 validator service (the official validator-wrapper API, e.g. https://validator.fhir.org),
+   *  used when validator_cli.jar cannot run on this server (serverless hosting). Empty = never. Records sent
+   *  to it leave this server. */
+  validatorServiceUrl: string;
   logLevel: string;
 }
 
@@ -55,7 +59,8 @@ function fromEnv(): Settings {
       return ig.startsWith("ndhm.in") ? ig : resolve(ig);
     })(),
     validatorTx: env("VALIDATOR_TX", "n/a"),
-    validatorTimeoutSeconds: int("VALIDATOR_TIMEOUT_SECONDS", 300),
+    validatorTimeoutSeconds: int("VALIDATOR_TIMEOUT_SECONDS", 240),
+    validatorServiceUrl: env("VALIDATOR_SERVICE_URL", "").replace(/\/+$/, ""),
     logLevel: env("LOG_LEVEL", "INFO").toUpperCase(),
   };
 }

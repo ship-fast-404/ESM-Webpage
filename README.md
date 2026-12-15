@@ -36,7 +36,7 @@ behind the app's own API routes; the pages never calculate a score.
 - **App:** one Next.js 16 project: React 19, TypeScript, Tailwind CSS, Framer Motion. The evaluation API
   is served by its route handlers (`frontend/app/api/`); no separate backend, no database
 - **Validation:** the official HL7 FHIR validator with the ABDM package `ndhm.in#6.5.0`, run by the
-  server as a Java child process
+  server as a Java child process, or by HL7's hosted copy of it on serverless hosting
 - **Tests:** Vitest (225 tests) and a headless-Chrome end-to-end suite (199 checks)
 
 ## Getting started
@@ -51,12 +51,30 @@ cp .env.example .env.local
 npm run dev               # http://localhost:3000   (or: npm run build && npm start)
 ```
 
-Without the validator files the API answers 503 rather than score unvalidated records. On start-up the
-server validates the synthetic library in the background (about a minute); after that library cases
-answer from cache. The first evaluation of a new uploaded pair takes roughly 10–30 seconds.
+The validator's reports for every synthetic record are stored in `frontend/lib/server/validator-reports.json`,
+so library cases answer instantly. A new uploaded pair goes through the validator, which takes roughly
+10–30 seconds. Without the validator files the API answers 503 rather than score an unvalidated upload.
+After changing any synthetic record, run `npm run validator:precompute` (the tests fail until you do).
 
-The site needs a Node.js server (not a static export or a serverless function), because the API starts a
-Java process. Any host that can run `npm start` with Java installed works, for example a container.
+## Deploy on Vercel (free plan)
+
+Vercel functions cannot run Java, and the validator is far larger than a function may be. The app handles
+this without losing the validator check:
+
+- **Library records** are answered from the stored reports, made with the same `validator_cli.jar`.
+- **Uploaded records** go to HL7's hosted copy of the same validator, `validator.fhir.org`, which gives
+  identical reports (checked by a test). Records sent there leave Vercel; the upload panel says so.
+
+Project settings:
+
+1. **Root Directory:** `frontend`, with "Include files outside the root directory in the Build Step"
+   enabled (the synthetic dataset is read from `../synthetic_dataset`).
+2. **Environment variable:** `ESM_VALIDATOR_SERVICE_URL=https://validator.fhir.org`. Without it, library cases
+   work but uploads answer 503.
+3. Redeploy. No other setting is needed; evaluations stay well within the Hobby limits (2 GB, 300 s).
+
+On any host that can run Java (a container, a VM), skip step 2 and run `npm run setup:validator`
+before `npm start`: everything is then validated locally and nothing leaves the server.
 
 ## Configuration
 
@@ -67,6 +85,7 @@ All configuration is by environment variable. No secrets are needed.
 | `NEXT_PUBLIC_REVIEW_FORM_URL` | `frontend/.env.local` | Link to the open review form |
 | `ESM_HL7_VALIDATOR` | `frontend/.env.local` | `required` (default), `optional` or `off` |
 | `ESM_JAVA_PATH` | `frontend/.env.local` | Java to use (default: Homebrew OpenJDK, then `java` on `PATH`) |
+| `ESM_VALIDATOR_SERVICE_URL` | Vercel project settings | Hosted validator for uploads when Java is unavailable (see above) |
 
 `ESM_*` variables are read by the server only. The full list, with defaults, is in `frontend/.env.example`.
 
@@ -74,7 +93,7 @@ All configuration is by environment variable. No secrets are needed.
 
 ```bash
 cd frontend
-npm test            # 225 tests, about 70 s (the two real-validator tests are skipped if Java or the jar is missing)
+npm test            # 230 tests, about 80 s (the real-validator tests are skipped if Java or the jar is missing)
 npm run test:e2e    # 199 browser checks; needs the app running (npm run build && npm start) and a local Chrome
 ```
 
@@ -90,11 +109,10 @@ The latest results are in [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md).
 │   ├── lib/
 │   │   ├── esm/          the metric: gate, matching, comparators, aggregation, trace
 │   │   │   └── config/   versioned v1.3 tables: weights, field catalogue, conventions, terminology subset
-│   │   ├── server/       API logic: HL7 validator runner, dataset, documents, limits, settings
+│   │   ├── server/       API logic: HL7 validator (local jar, hosted service, stored reports), dataset, limits
 │   │   └── …             API client, types, paper content with page references
-│   ├── instrumentation.ts  warms the validator cache when the server starts
 │   ├── public/           PDFs, logos, slide images, narration audio
-│   ├── scripts/          setup-validator.sh and asset tools
+│   ├── scripts/          setup-validator.sh, precompute-validator.ts and asset tools
 │   ├── tests/            Vitest: engine (tests/esm) and API + validator (tests/api)
 │   ├── vendor/           HL7 validator files (downloaded, not committed)
 │   └── e2e/              browser test suite

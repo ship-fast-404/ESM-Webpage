@@ -19,6 +19,7 @@ import type { RecordValidator, ValidatorReport } from "@/lib/esm/gate";
 import type { ValidationIssue } from "@/lib/types";
 import { logger } from "./log";
 import { type Settings, getSettings } from "./settings";
+import precomputed from "./validator-reports.json";
 
 const log = logger("esm.hl7validator");
 export const PACKAGE = "ndhm.in#6.5.0";
@@ -187,12 +188,15 @@ export class Hl7Validator implements RecordValidator {
   }
 }
 
-// Kept on globalThis: Next.js bundles the instrumentation hook and each route separately, and they must
-// share one validator (and its cache) per process.
-const store = globalThis as typeof globalThis & { __esmValidators?: Map<string, Hl7Validator> };
+// Kept on globalThis: Next.js bundles the route handlers separately, and they must share one validator
+// (and its cache) per process.
+const store = globalThis as typeof globalThis & {
+  __esmValidators?: Map<string, Hl7Validator>; __esmRemote?: Map<string, RemoteHl7Validator>;
+};
 const instances = (store.__esmValidators ??= new Map<string, Hl7Validator>());
+const remotes = (store.__esmRemote ??= new Map<string, RemoteHl7Validator>());
 
-/** One validator (and cache) per configuration, shared by every request. */
+/** The local validator_cli.jar for this configuration (one instance, and cache, per process). */
 export function validatorFor(settings: Settings = getSettings()): Hl7Validator {
   const key = JSON.stringify([settings.validatorJar, settings.validatorIg, settings.javaPath, settings.validatorTx, settings.validatorTimeoutSeconds]);
   let instance = instances.get(key);
@@ -203,10 +207,159 @@ export function validatorFor(settings: Settings = getSettings()): Hl7Validator {
   return instance;
 }
 
+// ---- hosted validator service ----------------------------------------------------------------------
+
+/** FHIR IssueType codes, as the validator service names them (Java enum constants). */
+const ISSUE_TYPES = ["invalid", "structure", "required", "value", "invariant", "security", "login", "unknown", "expired",
+  "forbidden", "suppressed", "processing", "not-supported", "duplicate", "multiple-matches", "not-found", "deleted",
+  "too-long", "code-invalid", "extension", "too-costly", "business-rule", "conflict", "transient", "lock-error",
+  "no-store", "exception", "timeout", "incomplete", "throttled", "informational"];
+const ISSUE_CODE = new Map(ISSUE_TYPES.map((code) => [code.replaceAll("-", "").toUpperCase(), code]));
+
+type RemoteIssue = { level?: string; type?: string; message?: string; location?: string | null };
+
+/** Turn one outcome of the validator service into counts and issues (the same shape as the CLI's). */
+export function parseServiceOutcome(issues: RemoteIssue[]): ValidatorReport {
+  const report: ValidatorReport = { fatal: 0, error: 0, warning: 0, information: 0, issues: [], cached: false };
+  for (const issue of issues) {
+    let severity = String(issue.level ?? "information").toLowerCase();
+    const text = String(issue.message || issue.type || "Validator message");
+    if (severity === "information" && ["all ok", "no issues detected during validation"].includes(text.trim().toLowerCase())) continue;
+    if (!["fatal", "error", "warning", "information"].includes(severity)) severity = "information";
+    report[severity as "fatal" | "error" | "warning" | "information"]++;
+    const type = String(issue.type ?? severity);
+    report.issues.push({
+      severity: (severity === "fatal" ? "blocking" : severity) as ValidationIssue["severity"],
+      code: `HL7:${ISSUE_CODE.get(type.toUpperCase()) ?? type.toLowerCase()}`, message: [...text].slice(0, 600).join(""),
+      location: issue.location || null,
+    });
+  }
+  return report;
+}
+
+/**
+ * The same HL7 validator, run by a hosted service that exposes the official validator-wrapper API
+ * (``POST /validate``, as at https://validator.fhir.org). Used on serverless hosting, where Java cannot run.
+ * Records are sent to that service; the terminology server is disabled as for the local jar.
+ */
+export class RemoteHl7Validator implements RecordValidator {
+  private cache = new Map<string, ValidatorReport>();
+  private sessionId: string | null = null;     // the service keeps the loaded packages per session
+
+  constructor(readonly url: string, readonly timeoutSeconds = 240, private readonly cacheSize = 256) {}
+
+  problem(): string | null { return null; }
+
+  get description(): string {
+    return `HL7 FHIR validator, FHIR R4 ${FHIR_VERSION}, ${PACKAGE} (validation service ${new URL(this.url).host}; terminology server disabled)`;
+  }
+
+  async validateMany(texts: string[]): Promise<ValidatorReport[]> {
+    const keys = texts.map(sha256Text);
+    const pending = new Map<string, string>();
+    keys.forEach((key, i) => { if (!this.cache.has(key)) pending.set(key, texts[i]); });
+    if (pending.size) {
+      const names = [...pending.keys()];
+      const body: Record<string, unknown> = {
+        cliContext: { sv: FHIR_VERSION, igs: [PACKAGE], txServer: null, locale: "en" },
+        filesToValidate: names.map((key, i) => ({ fileName: `record-${String(i).padStart(3, "0")}.json`, fileContent: pending.get(key), fileType: "json" })),
+      };
+      if (this.sessionId) body.sessionId = this.sessionId;
+      let response: Response;
+      try {
+        response = await fetch(`${this.url}/validate`, {
+          method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(body), signal: AbortSignal.timeout(this.timeoutSeconds * 1000),
+        });
+      } catch (error) {
+        const timedOut = error instanceof Error && error.name === "TimeoutError";
+        throw new ValidatorUnavailable(timedOut ? `The HL7 validation service did not answer within ${this.timeoutSeconds} seconds.`
+          : "The HL7 validation service could not be reached.");
+      }
+      if (!response.ok) throw new ValidatorUnavailable(`The HL7 validation service answered with status ${response.status}.`);
+      const result = (await response.json()) as { sessionId?: string; outcomes?: { fileInfo?: { fileName?: string }; issues?: RemoteIssue[] }[] };
+      if (result.sessionId) this.sessionId = result.sessionId;
+      const byName = new Map((result.outcomes ?? []).map((o) => [o.fileInfo?.fileName ?? "", o.issues ?? []]));
+      names.forEach((key, i) => {
+        const issues = byName.get(`record-${String(i).padStart(3, "0")}.json`);
+        if (!issues) throw new ValidatorUnavailable("The HL7 validation service did not return a result for every record.");
+        this.cache.set(key, parseServiceOutcome(issues));
+        while (this.cache.size > this.cacheSize) this.cache.delete(this.cache.keys().next().value!);
+      });
+      log.info(`validated ${pending.size} record(s) with ${PACKAGE} (validation service)`);
+    }
+    return keys.map((key) => ({ ...this.cache.get(key)!, issues: [...this.cache.get(key)!.issues], cached: !pending.has(key) }));
+  }
+}
+
+// ---- precomputed reports for the synthetic library -------------------------------------------------
+
+type StoredReport = Omit<ValidatorReport, "cached">;
+const library = precomputed as { description: string; validator_version: string; reports: Record<string, StoredReport> };
+
+/** True when the validator's report for this exact record text ships with the app. */
+export const isPrecomputed = (text: string): boolean => Object.prototype.hasOwnProperty.call(library.reports, sha256Text(text));
+
+// ---- what the gate uses -----------------------------------------------------------------------------
+
+/** The validator that can check a record no report was precomputed for: the local jar, else the service. */
+export function liveValidator(settings: Settings = getSettings()): Hl7Validator | RemoteHl7Validator | null {
+  const local = validatorFor(settings);
+  if (local.problem() === null) return local;
+  if (settings.validatorServiceUrl) {
+    let remote = remotes.get(settings.validatorServiceUrl);
+    if (!remote) remotes.set(settings.validatorServiceUrl, (remote = new RemoteHl7Validator(settings.validatorServiceUrl, settings.validatorTimeoutSeconds)));
+    return remote;
+  }
+  return null;
+}
+
+/** Why no live validator is available (safe to show). */
+export function liveProblem(settings: Settings = getSettings()): string {
+  return validatorFor(settings).problem() ?? "no validator is configured.";
+}
+
+/**
+ * One evaluation's view of the HL7 validator. Records of the synthetic library are answered from the
+ * reports precomputed with validator_cli.jar (scripts/precompute-validator.ts); any other record goes to
+ * the live validator. ``description`` names whichever answered.
+ */
+export class GateValidator implements RecordValidator {
+  description: string;
+
+  constructor(private readonly live: Hl7Validator | RemoteHl7Validator | null) {
+    this.description = library.description;
+  }
+
+  async validateMany(texts: string[]): Promise<ValidatorReport[]> {
+    const keys = texts.map(sha256Text);
+    const missing = [...new Set(texts.filter((_, i) => !Object.prototype.hasOwnProperty.call(library.reports, keys[i])))];
+    const live = new Map<string, ValidatorReport>();
+    if (missing.length) {
+      if (!this.live) throw new ValidatorUnavailable(liveProblem());
+      const reports = await this.live.validateMany(missing);
+      missing.forEach((text, i) => live.set(text, reports[i]));
+      this.description = this.live.description;
+    } else {
+      this.description = library.description;
+    }
+    return texts.map((text, i) => {
+      const stored = library.reports[keys[i]];
+      return stored && !live.has(text) ? { ...stored, issues: [...stored.issues], cached: true } : live.get(text)!;
+    });
+  }
+}
+
 /** The validator status shown on the Resources page (``/api/config``). */
 export function validatorInfo(settings: Settings = getSettings()) {
-  if (settings.hl7Validator === "off") return { package: PACKAGE, mode: "off", available: false, detail: "Disabled by configuration." };
-  const validator = validatorFor(settings);
-  const problem = validator.problem();
-  return { package: PACKAGE, mode: settings.hl7Validator, available: problem === null, detail: problem ?? validator.description };
+  const precomputedRecords = Object.keys(library.reports).length;
+  if (settings.hl7Validator === "off") {
+    return { package: PACKAGE, mode: "off", available: false, detail: "Disabled by configuration.", backend: null, service: null, precomputed_records: precomputedRecords };
+  }
+  const live = liveValidator(settings);
+  return {
+    package: PACKAGE, mode: settings.hl7Validator, available: live !== null, detail: live ? live.description : liveProblem(settings),
+    backend: live === null ? null : live instanceof RemoteHl7Validator ? "service" : "local",
+    service: live instanceof RemoteHl7Validator ? live.url : null, precomputed_records: precomputedRecords,
+  };
 }

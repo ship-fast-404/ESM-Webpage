@@ -1,7 +1,9 @@
 "use client";
 
 import { FileJson, TriangleAlert, Upload } from "lucide-react";
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
+import { api } from "@/lib/api";
+import type { EsmConfigResponse } from "@/lib/types";
 
 const MAX_BYTES = 2_000_000;
 
@@ -35,6 +37,8 @@ export function UploadPanel({ onReady }: { onReady: (pair: { groundTruth: string
   const [confirmed, setConfirmed] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const confirmId = useId();
+  const [validator, setValidator] = useState<EsmConfigResponse["validator"] | null>(null);
+  useEffect(() => { api.config().then((c) => setValidator(c.validator)).catch(() => setValidator(null)); }, []);
 
   return (
     <div className="card p-6">
@@ -52,7 +56,16 @@ export function UploadPanel({ onReady }: { onReady: (pair: { groundTruth: string
         <label htmlFor={confirmId} className="text-sm text-ink-soft">I confirm both files are synthetic or appropriately de-identified test records and contain no real patient information.</label>
       </div>
       <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-ink-line pt-5">
-        <p className="max-w-md text-xs leading-relaxed text-ink-mute">Every uploaded record is checked by the HL7 FHIR validator with the ABDM package ndhm.in#6.5.0 before anything is scored. Retention: records exist only for that request, in memory and in a private temporary folder the validator reads, which is deleted as soon as it finishes. They are not stored, not logged, not sent to any other service and not available at any URL. One pair at a time.</p>
+        <p className="max-w-md text-xs leading-relaxed text-ink-mute" data-upload-retention>
+          Every uploaded record is checked by the HL7 FHIR validator with the ABDM package ndhm.in#6.5.0 before anything is scored.{" "}
+          {validator?.backend === "service" ? (
+            <>On this site the check is run by HL7&apos;s validation service ({new URL(validator.service!).host}), so each uploaded record is sent there for validation, except the synthetic records published with this site. This site does not store or log the records, and they are not available at any URL. One pair at a time.</>
+          ) : validator?.backend === "local" ? (
+            <>Retention: records exist only for that request, in memory and in a private temporary folder the validator reads, which is deleted as soon as it finishes. They are not stored, not logged, not sent to any other service and not available at any URL. One pair at a time.</>
+          ) : (
+            <>One pair at a time.</>
+          )}
+        </p>
         <button type="button" className="btn-primary" disabled={!truth || !generated || !confirmed}
           onClick={() => truth && generated && onReady({ groundTruth: truth.text, generated: generated.text, label: `${truth.name} vs ${generated.name}`.slice(0, 80) })}>
           Compare this pair

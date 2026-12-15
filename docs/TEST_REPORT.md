@@ -5,8 +5,8 @@ Raw output: `test-reports/vitest.txt`, `test-reports/e2e-browser.txt`.
 
 | Suite | Result |
 | --- | --- |
-| Engine and API (`npm test`, Vitest) | **225 passed**, 0 failed (includes the real HL7 validator with `ndhm.in#6.5.0`) |
-| Browser end-to-end (`npm run test:e2e`) | **199 passed**, 0 failed, 0 console errors |
+| Engine and API (`npm test`, Vitest) | **231 passed**, 0 failed (includes the real HL7 validator with `ndhm.in#6.5.0`, and the hosted validator compared with it) |
+| Browser end-to-end (`npm run test:e2e`) | **199 passed**, 0 failed, 0 console errors (run with the Vercel set-up: no Java, hosted validator) |
 | Production build (`next build`) | compiles, type-checks, 5 pages and 8 API routes |
 
 ## Port from Python
@@ -55,7 +55,7 @@ library pairs returned identical responses from both servers, including every va
 
 Also tested in the browser: the ⓘ calculation popovers (hero, overview, Section table, entity scores; open, content, Escape), the side-by-side comparison in table and JSON form including missed and fabricated entities, and the landing page's stage explorer, approach matrix and scenario chart.
 
-HL7 validator (`tests/api/hl7_validator.test.ts`, 11 tests): both records validated in one run; `fatal > 0` blocks and returns no score; the paper's "fatal 0, error 1, warning 197" case passes with all 198 messages kept as diagnostics; unparseable JSON fails B1 and only the other record is sent; the API returns 503 when the required validator is missing; and the real `validator_cli.jar` with `ndhm.in#6.5.0` reports fatal = 0 on the running example, which then scores 0.46.
+HL7 validator (`tests/api/hl7_validator.test.ts`, 17 tests): both records validated in one run; `fatal > 0` blocks and returns no score; the paper's "fatal 0, error 1, warning 197" case passes with all 198 messages kept as diagnostics; unparseable JSON fails B1 and only the other record is sent; the API returns 503 when the required validator is missing; and the real `validator_cli.jar` with `ndhm.in#6.5.0` reports fatal = 0 on the running example, which then scores 0.46.
 
 Also tested: upload confirmation and size limit, rate limiting (429), uploaded content absent from logs
 and error responses, config tables equal to Tables 4 and 5, determinism,

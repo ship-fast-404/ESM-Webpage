@@ -52,19 +52,26 @@ Browser                                    Next.js server (Node.js runtime)
 - **Route handlers** run on the Node.js runtime and are never cached (`dynamic = "force-dynamic"`). Each is
   a one-line wrapper around a function in `lib/server/api.ts`, wrapped by `handle()` which turns errors
   into JSON responses.
-- **HL7 validator** — `hl7-validator.ts` starts `validator_cli.jar` as a child process, one run at a time,
-  with both records of a pair in one run. Results are cached in memory by SHA-256.
-- **Start-up** — `instrumentation.ts` validates the synthetic library once in the background, so library
-  evaluations answer from cache.
-- **Process-wide state** — the validator cache, rate-limit windows and settings live on `globalThis`,
-  because Next.js bundles the instrumentation hook and each route separately.
+- **HL7 validator** — `hl7-validator.ts`. Each evaluation gets a `GateValidator` that answers in this order:
+  1. **Stored reports** (`validator-reports.json`) for every synthetic record, made with `validator_cli.jar`
+     by `scripts/precompute-validator.ts`. A test fails if a library record is missing.
+  2. **The local jar**, started as a child process (one run at a time, both records in one run), when Java
+     and the jar are present.
+  3. **A hosted validator** (`ESM_VALIDATOR_SERVICE_URL`, e.g. `validator.fhir.org`, the official
+     validator-wrapper API) when they are not, as on Vercel. Same engine, same package, terminology server
+     off; its reports are identical to the jar's (tested). Uploaded records are sent to it.
+  If a record needs a live validator and none is available, `required` mode answers 503.
+- **Serverless** — nothing needs a long-lived process. `next.config.mjs` traces the synthetic dataset and the
+  PDFs into the functions that read them; evaluation routes allow 300 s.
+- **Process-wide state** — the validator caches, rate-limit windows and settings live on `globalThis`,
+  because Next.js bundles each route separately.
 
 ## Security and privacy
 
 | Concern | Handling |
 | --- | --- |
-| Uploads | Sent as JSON text and evaluated for that request only. The HL7 validator reads them from a private temporary directory (mode 0700) that is deleted as soon as it exits. Never stored, never served at a URL |
-| Validator | `lib/server/hl7-validator.ts` runs `validator_cli.jar` with `ndhm.in#6.5.0` on every record; terminology server off by default so nothing leaves the machine; results cached in memory by SHA-256; the synthetic library is validated once at startup. `ESM_HL7_VALIDATOR=required` (default) returns 503 rather than score an unvalidated record |
+| Uploads | Sent as JSON text and evaluated for that request only. With the local validator they are read from a private temporary directory (mode 0700) that is deleted as soon as it exits. With a hosted validator (`ESM_VALIDATOR_SERVICE_URL`) they are sent to that service, and the upload panel says so. Never stored by this app, never served at a URL |
+| Validator | `lib/server/hl7-validator.ts` runs `validator_cli.jar` with `ndhm.in#6.5.0` on every record; terminology server off by default so nothing leaves the machine; results cached in memory by SHA-256; reports for the synthetic library ship with the app. `ESM_HL7_VALIDATOR=required` (default) returns 503 rather than score an unvalidated record |
 | Size limits | 2 MB per record (`ESM_MAX_UPLOAD_BYTES`), enforced client-side, on the request body and per field |
 | Validation | Every request body is checked field by field (`lib/server/http.ts`); case/variant ids restricted to `[A-Za-z0-9_-]`; dataset paths confined to the dataset folder |
 | Logs | Ids, sizes, statuses and hashes only; validation errors never echo submitted values (tested) |

@@ -78,5 +78,9 @@ export interface EsmConfigResponse {
   conventions: Convention[];
   free_text_comparator: { comparator_id: string; provenance: string; threshold: number };
   terminology: { release: string; disclaimer: string; concepts: number };
-  validator: { package: string; mode: string; available: boolean; detail: string };
+  validator: {
+    package: string; mode: string; available: boolean; detail: string;
+    /** Where uploaded records are validated: this server's Java validator, or a hosted validation service. */
+    backend: "local" | "service" | null; service: string | null; precomputed_records: number;
+  };
 }

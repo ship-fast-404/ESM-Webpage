@@ -1,7 +1,8 @@
 /**
  * The evaluation API. Each exported function backs one route handler under app/api/. The engine
  * (lib/esm) is the single source of truth for every metric; this layer adds the HL7 validator, the
- * synthetic library, request validation, size and rate limits.
+ * synthetic library, request validation, size and rate limits. Nothing here needs a long-lived process,
+ * so it runs the same under `next start` and on serverless hosting (Vercel).
  */
 import { ESM_VERSION, SUPPORTED_ARTIFACTS, loadConfig } from "@/lib/esm/config";
 import { evaluate, shortHash } from "@/lib/esm/engine";
@@ -10,7 +11,7 @@ import { getTerminologyService } from "@/lib/esm/terminology";
 import type { CaseInfo, EvaluationResult } from "@/lib/types";
 import { DatasetError, DatasetService } from "./dataset";
 import { listDocuments } from "./documents";
-import { type Hl7Validator, PACKAGE, ValidatorUnavailable, validatorFor, validatorInfo } from "./hl7-validator";
+import { GateValidator, PACKAGE, ValidatorUnavailable, isPrecomputed, liveProblem, liveValidator, validatorInfo } from "./hl7-validator";
 import { HttpError, type Problem, checkString, invalid, json, rateLimit, readJsonBody } from "./http";
 import { logger } from "./log";
 import { getSettings } from "./settings";
@@ -24,19 +25,27 @@ const bodyLimit = () => getSettings().maxUploadBytes * 2 + 100_000;      // two 
 const generalLimit = (request: Request) => rateLimit(request, "general", getSettings().rateLimitPerMinute);
 const evaluationLimit = (request: Request) => rateLimit(request, "evaluation", getSettings().evaluationRateLimitPerMinute);
 
-/** The gate's HL7 validator. ``required`` (default): fail loudly if it cannot run. */
-function hl7Validator(): Hl7Validator | null {
+/**
+ * The gate's HL7 validator for these records. Library records are answered from precomputed reports;
+ * anything else needs a live validator (the local jar, else the configured validation service).
+ * ``required`` (default): refuse (503) rather than score a record no validator can check.
+ */
+function gateValidator(texts: string[]): GateValidator | null {
   const settings = getSettings();
   if (settings.hl7Validator === "off") return null;
-  const validator = validatorFor(settings);
-  const problem = validator.problem();
-  if (problem && settings.hl7Validator === "required") {
-    throw new HttpError(503, `Records cannot be evaluated because the HL7 FHIR validator (${PACKAGE}) is not available: ${problem}`);
+  const live = liveValidator(settings);
+  const needsLive = texts.some((text) => parseJson(text)[1] === null && !isPrecomputed(text));
+  if (needsLive && live === null) {
+    if (settings.hl7Validator === "required") {
+      throw new HttpError(503, `Records cannot be evaluated because the HL7 FHIR validator (${PACKAGE}) is not available: ${liveProblem(settings)}`);
+    }
+    return null;
   }
-  return problem ? null : validator;
+  return new GateValidator(live);
 }
 
-async function run(truth: string, generated: string, info: CaseInfo, validator: Hl7Validator | null): Promise<EvaluationResult> {
+async function run(truth: string, generated: string, info: CaseInfo): Promise<EvaluationResult> {
+  const validator = gateValidator([truth, generated]);
   try {
     return await evaluate(truth, generated, info, { config: config(), validator });
   } catch (error) {
@@ -105,7 +114,6 @@ export function documents(request: Request) {
 // ---- evaluations --------------------------------------------------------------------------------
 export async function evaluateDatasetCase(request: Request) {
   evaluationLimit(request);
-  const validator = hl7Validator();
   const body = await readJsonBody(request, bodyLimit());
   const problems: Problem[] = [];
   const caseId = checkString(body, "case_id", problems, { min: 1, max: 64, pattern: ID });
@@ -115,7 +123,7 @@ export async function evaluateDatasetCase(request: Request) {
   const [found, variant, truth, generated] = load(caseId!, variantId!);
   const info: CaseInfo = { source: "dataset", case_id: found.case_id, variant_id: variant.variant_id,
     title: `${found.title} - ${variant.title}`, expected: variant.expected ?? null };
-  const result = await run(truth, generated, info, validator);
+  const result = await run(truth, generated, info);
   log.info(`dataset evaluation case=${caseId} variant=${variantId} status=${result.status}`);
   return json(result);
 }
@@ -127,7 +135,6 @@ export async function evaluateDatasetCase(request: Request) {
  */
 export async function evaluateUpload(request: Request) {
   evaluationLimit(request);
-  const validator = hl7Validator();
   const settings = getSettings();
   const body = await readJsonBody(request, bodyLimit());
   const problems: Problem[] = [];
@@ -147,32 +154,8 @@ export async function evaluateUpload(request: Request) {
   }
   const info: CaseInfo = { source: "upload", case_id: `upload-${shortHash(truth! + generated!)}`, variant_id: null,
     title: label || "Uploaded record pair", expected: null };
-  const result = await run(truth!, generated!, info, validator);
+  const result = await run(truth!, generated!, info);
   // Only hashes, sizes and status are logged - never record content.
   log.info(`upload evaluation id=${info.case_id} status=${result.status} gt_bytes=${truth!.length} gen_bytes=${generated!.length}`);
   return json(result);
-}
-
-// ---- start-up -----------------------------------------------------------------------------------
-/** Validate the synthetic case library once, in the background, so library evaluations answer from cache. */
-export async function warmValidator(): Promise<void> {
-  const settings = getSettings();
-  if (settings.hl7Validator === "off") return;
-  const validator = validatorFor(settings);
-  const problem = validator.problem();
-  if (problem) { logger("esm").warning(`HL7 validator unavailable: ${problem}`); return; }
-  const service = dataset();
-  const texts: string[] = [];
-  for (const c of service.catalogue().cases ?? []) {
-    for (const relative of [c.ground_truth_file, ...c.variants.map((v: { file: string }) => v.file)]) {
-      const text = service.read(relative);
-      if (parseJson(text)[1] === null && !texts.includes(text)) texts.push(text);
-    }
-  }
-  try {
-    await validator.validateMany(texts);
-    logger("esm").info(`HL7 validator warmed with ${texts.length} synthetic records`);
-  } catch (error) {
-    logger("esm").warning(`HL7 validator warm-up failed: ${error instanceof Error ? error.message : String(error)}`);
-  }
 }

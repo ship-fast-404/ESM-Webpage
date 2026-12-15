@@ -302,10 +302,10 @@ export async function runGate(groundTruthText: string, generatedText: string, co
   const reports = new Map<string, ValidatorReport>();
   let status = "";
   if (validator !== null) {
-    status = validator.description;
     const texts = [groundTruthText, generatedText].filter((t) => parseJson(t)[1] === null);
     const results = texts.length ? await validator.validateMany(texts) : [];
     texts.forEach((text, i) => reports.set(text, results[i]));
+    status = validator.description;          // read after the run: it names the validator that answered
   }
   const [gValidation, gRecord] = validateRecord(groundTruthText, "G", config, reports.get(groundTruthText) ?? null, status);
   const [aValidation, aRecord] = validateRecord(generatedText, "A", config, reports.get(generatedText) ?? null, status);
