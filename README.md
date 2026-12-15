@@ -40,6 +40,7 @@ Every number shown on the site is computed by the backend engine; the frontend n
 ## Getting started
 
 Requirements: Python 3.11+, Node.js 20+, and Java 17+ (for the HL7 validator).
+Python packages are listed in `requirements.txt`, frontend packages in `frontend/package.json`.
 
 ### 1. HL7 validator (once)
 
@@ -53,8 +54,9 @@ a new pair takes roughly 10–30 seconds.
 ### 2. Backend — http://localhost:8000
 
 ```bash
+python3 -m venv backend/.venv
+backend/.venv/bin/pip install -r requirements.txt    # all Python dependencies, from the repository root
 cd backend
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 cp .env.example .env
 .venv/bin/uvicorn app.main:app --reload --port 8000
 ```

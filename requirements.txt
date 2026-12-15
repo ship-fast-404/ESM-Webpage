@@ -1,0 +1,17 @@
+# Python dependencies for the whole repository.
+#
+#   python3 -m venv backend/.venv
+#   backend/.venv/bin/pip install -r requirements.txt
+#
+# This covers the backend, its tests and the synthetic-dataset generator.
+# Not installed by pip:
+#   - Frontend packages:   cd frontend && npm install        (Node.js 20+)
+#   - HL7 FHIR validator:  backend/scripts/setup_validator.sh  (Java 17+)
+
+-r backend/requirements.txt
+
+# Optional, only for regenerating the slide images and narration audio in frontend/public/
+# (frontend/scripts/render_slides.py and narration.py). Uncomment if you need them.
+# pymupdf
+# kokoro-onnx
+# soundfile

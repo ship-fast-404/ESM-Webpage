@@ -1,7 +1,10 @@
-fastapi>=0.115
-uvicorn[standard]>=0.30
-pydantic>=2.7
-pydantic-settings>=2.3
+# Backend (FastAPI service and the ESM engine). Python 3.11 or newer.
+# Lower bounds are the oldest versions expected to work; the versions last tested are in the comments.
+fastapi>=0.115            # tested with 0.166.0
+uvicorn[standard]>=0.30   # tested with 0.56.0
+pydantic>=2.7             # tested with 2.14.4
+pydantic-settings>=2.3    # tested with 2.16.4
+
 # Tests
-pytest>=8.0
-httpx>=0.27
+pytest>=8.0               # tested with 9.2.0
+httpx>=0.27               # tested with 0.29.0
