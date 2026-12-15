@@ -7,7 +7,6 @@ node_modules/
 *.tsbuildinfo
 next-env.d.ts
 __pycache__/
-.pytest_cache/
 
 # Local configuration (copy the .env.example files; never commit real values)
 .env
@@ -16,9 +15,8 @@ __pycache__/
 # Generated or downloaded at install time
 frontend/public/pdf.worker.min.mjs
 frontend/e2e/shots/
-backend/vendor/*.jar
-backend/vendor/*.tgz
-backend/data/
+frontend/vendor/*.jar
+frontend/vendor/*.tgz
 
 # Editor and operating system files
 .vscode/

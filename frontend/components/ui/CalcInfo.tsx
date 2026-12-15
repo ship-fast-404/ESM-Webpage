@@ -10,7 +10,7 @@ import { Mx } from "./Mx";
 export type CalcStep = Pick<TraceStep, "title" | "equation" | "substitution" | "reference"> & { value?: number | null; valueText?: string; note?: string };
 
 const TraceContext = createContext<Map<string, TraceStep>>(new Map());
-/** Makes the backend calculation trace available to every ⓘ button below it. */
+/** Makes the engine's calculation trace available to every ⓘ button below it. */
 export function TraceProvider({ steps, children }: { steps: TraceStep[]; children: ReactNode }) {
   const [map] = useState(() => new Map(steps.map((s) => [s.id, s])));
   return <TraceContext.Provider value={map}>{children}</TraceContext.Provider>;

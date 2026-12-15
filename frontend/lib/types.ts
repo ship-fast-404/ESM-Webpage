@@ -1,4 +1,4 @@
-// Types mirroring the backend response models (backend/app/models). The frontend only displays these values.
+// Response types of the evaluation API (app/api/*), produced by the ESM engine in lib/esm. The UI only displays these values.
 
 export type Outcome = "M" | "S" | "D" | "I";
 
@@ -25,10 +25,12 @@ export interface EntityView {
 }
 export interface M1Decision { result: "MATCH" | "MISMATCH" | "NOT_COMPUTABLE"; relation?: "exact" | "parent" | "grandparent" | null; level?: number | null; verified: boolean; reason: string }
 export interface MatchedPair { g: string; a: string; relation: "exact" | "parent" | "grandparent"; level: number; verified: boolean; matching_fields: number; same_section: boolean; rationale: string }
+export interface UnmatchedEntity { uid: string; reason: string }
+export interface CandidateEvaluation { g: string; a: string; resource_type: string; decision: M1Decision }
+export interface UnresolvedCode { uid: string; code?: string | null; text?: string | null; reason: string }
 export interface MatchingResult {
-  pairs: MatchedPair[]; deleted: { uid: string; reason: string }[]; inserted: { uid: string; reason: string }[];
-  candidates: { g: string; a: string; resource_type: string; decision: M1Decision }[];
-  unresolved_codes: { uid: string; code?: string | null; text?: string | null; reason: string }[]; terminology_release: string;
+  pairs: MatchedPair[]; deleted: UnmatchedEntity[]; inserted: UnmatchedEntity[];
+  candidates: CandidateEvaluation[]; unresolved_codes: UnresolvedCode[]; terminology_release: string;
 }
 export interface FieldOutcome {
   field: string; comparator: string; comparator_detail: string; outcome: Outcome; ground_truth?: string | null; generated?: string | null;
@@ -50,9 +52,10 @@ export interface ArtifactResult { precision: number; recall: number; esm: number
 export interface TraceStep { id: string; level: "artifact" | "section" | "entity" | "field"; parent?: string | null; title: string; equation: string; substitution: string; value?: number | null; reference: string }
 export interface Expected { gate: "PASS" | "NOT_COMPARABLE"; precision?: number | null; recall?: number | null; esm?: number | null; blocking_code?: string; source: string }
 export interface Convention { id: string; value: unknown; status: string; source: string; text: string }
+export interface CaseInfo { source: "dataset" | "upload"; case_id: string; variant_id?: string | null; title?: string | null; expected?: Expected | null }
 export interface EvaluationResult {
   evaluation_id: string; esm_version: string; artifact: string; status: "SCORED" | "NOT_COMPARABLE"; evaluated_at: string;
-  case: { source: "dataset" | "upload"; case_id: string; variant_id?: string | null; title?: string | null; expected?: Expected | null };
+  case: CaseInfo;
   gate: GateResult; ground_truth_entities: EntityView[]; generated_entities: EntityView[]; matching: MatchingResult | null;
   field_comparisons: PairFieldComparison[]; entity_scores: EntityScore[]; sections: SectionResult[]; artifact_scores: ArtifactResult | null;
   trace: TraceStep[]; warnings: string[]; input_hashes: Record<string, string>; conventions: Convention[];

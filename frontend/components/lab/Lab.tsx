@@ -4,7 +4,7 @@ import { Braces, CircleCheck, CircleX, Download, ListTree, NotebookText, Table2,
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CalcInfo, TraceProvider } from "@/components/ui/CalcInfo";
-import { api, ApiError, API_URL } from "@/lib/api";
+import { api, ApiError } from "@/lib/api";
 import { fmt } from "@/lib/format";
 import type { CaseLibrary, EvaluationResult, Outcome, SyntheticCase, Variant } from "@/lib/types";
 import { JsonCompare } from "./JsonCompare";
@@ -99,7 +99,7 @@ export function Lab() {
           <button type="button" aria-pressed={source === "upload"} aria-expanded={source === "upload"} className="btn-secondary !py-2.5" onClick={() => switchSource(source === "upload" ? "patients" : "upload")}>{source === "upload" ? "Hide upload" : "Upload your own pair"}</button>
         </div>
         {libraryError && (
-          <div role="alert" className="mt-4 flex gap-3 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900"><TriangleAlert className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" /><p><span className="font-semibold">{libraryError}</span> Expected the evaluation service at <span className="font-mono">{API_URL}</span>.</p></div>
+          <div role="alert" className="mt-4 flex gap-3 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900"><TriangleAlert className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" /><p><span className="font-semibold">{libraryError}</span></p></div>
         )}
         {source === "upload" && <div className="mt-5"><UploadPanel onReady={(pair) => void runUpload(pair)} /></div>}
       </section>

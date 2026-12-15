@@ -1,8 +1,8 @@
-// End-to-end browser checks. Needs both servers running and a local Chrome (set CHROME_PATH if not on macOS).
+// End-to-end browser checks. Needs the app running (`npm run build && npm start`) and a local Chrome (set CHROME_PATH if not on macOS).
 import { mkdirSync } from "node:fs";
 import puppeteer from "puppeteer-core";
 const BASE = process.env.BASE_URL ?? "http://localhost:3000";
-const API = process.env.API_URL ?? "http://localhost:8000";
+const API = BASE;                                      // the API is served by the same Next.js app
 const DATASET = new URL("../../synthetic_dataset/", import.meta.url).pathname.replace(/%20/g, " ");
 mkdirSync(new URL("./shots/", import.meta.url), { recursive: true });
 process.chdir(new URL("./", import.meta.url).pathname.replace(/%20/g, " "));
@@ -426,7 +426,7 @@ for (const [name, vp] of [["desktop", desktop], ["mobile", mobile]]) {
     const head = await page.evaluate(async (u) => { const r = await fetch(u); const b = new Uint8Array(await r.arrayBuffer()); return [r.status, String.fromCharCode(...b.slice(0, 5)), b.length]; }, dl[0]);
     ok("download link serves the PDF", head[0] === 200 && head[1] === "%PDF-" && head[2] === 1494005, JSON.stringify(head));
     ok("open-in-new-tab link", await page.$eval('#white-paper a[target="_blank"]', (a) => a.getAttribute("href").startsWith("/documents/ESM_White_Paper_v1.3.pdf#page=")));
-    ok("importance tables loaded from backend", /Section importance\s*W\s*s/.test(t) && !t.includes("W_s") && !t.includes("w_τ") && t.includes("MedicationRequest") && (await page.$$("[data-scores-table]")).length === 2 && (await page.$$eval("[data-scores-table] tbody tr", (r) => r.length === 21 && r.every((x) => x.title && x.children.length === 2))));
+    ok("importance tables loaded from the API", /Section importance\s*W\s*s/.test(t) && !t.includes("W_s") && !t.includes("w_τ") && t.includes("MedicationRequest") && (await page.$$("[data-scores-table]")).length === 2 && (await page.$$eval("[data-scores-table] tbody tr", (r) => r.length === 21 && r.every((x) => x.title && x.children.length === 2))));
     ok("resources holds only the two documents and the scores", (await page.$$eval("main section[id]", (s) => s.map((x) => x.id).join())) === "white-paper,presentation,importance-scores" && !t.includes("Implementation") && !t.includes("open points") && !t.includes("Document details"));
   }
   await page.screenshot({ path: `shots/${name}_resources_viewer.png` });

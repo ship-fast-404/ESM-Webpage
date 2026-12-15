@@ -1,0 +1,230 @@
+ RUN  v3.2.4 /Users/tanuhfoundation/Desktop/FHIR Metrics webpage/frontend
+ ✓ tests/esm/synthetic_patients.test.ts > Synthetic patients > the catalogue lists twenty-five distinct patients 1ms
+ ✓ tests/esm/synthetic_patients.test.ts > Synthetic patients > generated record 1 has exactly the intended errors 0ms
+ ✓ tests/esm/synthetic_patients.test.ts > Synthetic patients > generated record 2 has exactly the intended errors 0ms
+ ✓ tests/esm/synthetic_patients.test.ts > Synthetic patients > generated record 3 has exactly the intended errors 0ms
+ ✓ tests/esm/synthetic_patients.test.ts > Synthetic patients > generated record 4 has exactly the intended errors 0ms
+ ✓ tests/esm/synthetic_patients.test.ts > Synthetic patients > generated record 5 has exactly the intended errors 0ms
+ ✓ tests/esm/synthetic_patients.test.ts > Synthetic patients > generated record 6 has exactly the intended errors 0ms
+ ✓ tests/esm/synthetic_patients.test.ts > Synthetic patients > generated record 7 has exactly the intended errors 0ms
+ ✓ tests/esm/synthetic_patients.test.ts > Synthetic patients > generated record 8 has exactly the intended errors 0ms
+ ✓ tests/esm/synthetic_patients.test.ts > Synthetic patients > generated record 9 has exactly the intended errors 0ms
+ ✓ tests/esm/synthetic_patients.test.ts > Synthetic patients > generated record 10 has exactly the intended errors 0ms
+ ✓ tests/esm/synthetic_patients.test.ts > Synthetic patients > generated record 11 has exactly the intended errors 0ms
+ ✓ tests/esm/synthetic_patients.test.ts > Synthetic patients > generated record 12 has exactly the intended errors 0ms
+ ✓ tests/esm/synthetic_patients.test.ts > Synthetic patients > generated record 13 has exactly the intended errors 0ms
+ ✓ tests/esm/synthetic_patients.test.ts > Synthetic patients > generated record 14 has exactly the intended errors 0ms
+ ✓ tests/esm/synthetic_patients.test.ts > Synthetic patients > generated record 15 has exactly the intended errors 0ms
+ ✓ tests/esm/synthetic_patients.test.ts > Synthetic patients > generated record 16 has exactly the intended errors 0ms
+ ✓ tests/esm/synthetic_patients.test.ts > Synthetic patients > generated record 17 has exactly the intended errors 0ms
+ ✓ tests/esm/synthetic_patients.test.ts > Synthetic patients > generated record 19 has exactly the intended errors 0ms
+ ✓ tests/esm/synthetic_patients.test.ts > Synthetic patients > generated record 20 has exactly the intended errors 0ms
+ ✓ tests/esm/synthetic_patients.test.ts > Synthetic patients > generated record 21 has exactly the intended errors 0ms
+ ✓ tests/esm/synthetic_patients.test.ts > Synthetic patients > generated record 22 has exactly the intended errors 0ms
+ ✓ tests/esm/synthetic_patients.test.ts > Synthetic patients > generated record 23 has exactly the intended errors 0ms
+ ✓ tests/esm/synthetic_patients.test.ts > Synthetic patients > generated record 24 has exactly the intended errors 0ms
+ ✓ tests/esm/synthetic_patients.test.ts > Synthetic patients > structurally broken record 18 is refused, not scored 2ms
+ ✓ tests/esm/synthetic_patients.test.ts > Synthetic patients > structurally broken record 25 is refused, not scored 1ms
+ ✓ tests/esm/synthetic_patients.test.ts > Synthetic patients > the new patients' scores move the way the errors imply 0ms
+ ✓ tests/esm/synthetic_patients.test.ts > Synthetic patients > the additional upload pairs exist and are synthetic 8ms
+ ✓ tests/esm/synthetic_patients.test.ts > Synthetic patients > scores move the way the errors imply 0ms
+ ✓ tests/esm/synthetic_patients.test.ts > Synthetic patients > a misfiled entity is missed in one Section and fabricated in the other 0ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-SYN-001 / ai-generated 10ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-SYN-002 / ai-generated 5ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-SYN-003 / ai-generated 7ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-SYN-004 / ai-generated 2ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-SYN-005 / ai-generated 3ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-SYN-006 / ai-generated 5ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-SYN-007 / ai-generated 4ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-SYN-008 / ai-generated 2ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-SYN-009 / ai-generated 5ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-SYN-010 / ai-generated 4ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-SYN-011 / ai-generated 5ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-SYN-012 / ai-generated 6ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-SYN-013 / ai-generated 4ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-SYN-014 / ai-generated 5ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-SYN-015 / ai-generated 4ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-SYN-016 / ai-generated 3ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-SYN-017 / ai-generated 4ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-SYN-018 / ai-generated 2ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-SYN-019 / ai-generated 4ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-SYN-020 / ai-generated 3ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-SYN-021 / ai-generated 4ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-SYN-022 / ai-generated 5ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-SYN-023 / ai-generated 4ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-SYN-024 / ai-generated 4ms
+ ✓ tests/api/api.test.ts > API > health and config 7ms
+ ✓ tests/api/api.test.ts > API > case library hides file paths 2ms
+ ✓ tests/api/api.test.ts > API > dataset evaluation: running example 16ms
+ ✓ tests/api/api.test.ts > API > gate failure returns NOT_COMPARABLE without a score 10ms
+ ✓ tests/api/api.test.ts > API > unknown case and bad ids 2ms
+ ✓ tests/api/api.test.ts > API > records and download 2ms
+ ✓ tests/api/api.test.ts > API > upload evaluation and confirmation 6ms
+ ✓ tests/api/api.test.ts > API > upload size limit 0ms
+ ✓ tests/api/api.test.ts > API > uploaded content is not logged 5ms
+ ✓ tests/api/api.test.ts > API > rate limit 12ms
+ ✓ tests/api/api.test.ts > API > documents are listed and present 3ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-SYN-025 / ai-generated 2ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-RUN-001 / worked-example 3ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-A3-001 / baseline 2ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-A3-001 / A-representational-drift 5ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-A3-001 / B-critical-omission 5ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-A3-001 / C-dose-error 3ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-A3-001 / D-fabrication 3ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-A3-001 / E-misfiling 4ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-A3-001 / F-wrong-concept 4ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-A3-001 / G-status-error 4ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-A3-001 / H-missing-section 1ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-A3-001 / I-current-medication-omitted 4ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-A3-001 / BCD-combined 4ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-A3-001 / X1-duplicate-prescription 4ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-A3-001 / X2-empty-field 3ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-A3-001 / X3-over-specific-code 3ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-A3-001 / X4-extra-field 2ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-A3-001 / X5-unit-recorded-differently 3ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-A3-001 / X6-allergy-omitted 2ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-A3-001 / X7-timing-as-text 4ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-A3-001 / X8-uncoded-entity 3ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-A3-001 / X9-unresolvable-reference 2ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · published scenario values > ESM-A3-001 / X10-unparseable-json 1ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · structure > baseline shape (Table A3.1) 3ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · structure > Table A3.4 · B-critical-omission : Medications 3ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · structure > Table A3.4 · C-dose-error : Medications 3ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · structure > Table A3.4 · D-fabrication : Chief complaints 4ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · structure > Table A3.4 · E-misfiling : Chief complaints 7ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · structure > Table A3.4 · E-misfiling : Medical history 5ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · structure > Table A3.4 · F-wrong-concept : Chief complaints 4ms
+ ✓ tests/esm/edge_cases.test.ts > Edge cases (Table A3.5) > an identical record scores one 13ms
+ ✓ tests/esm/edge_cases.test.ts > Edge cases (Table A3.5) > resource ids and fullUrls do not matter 7ms
+ ✓ tests/esm/edge_cases.test.ts > Edge cases (Table A3.5) > entry and key order do not matter 6ms
+ ✓ tests/esm/edge_cases.test.ts > Edge cases (Table A3.5) > swapping the records can change the score (generalisation is one-way) 2ms
+ ✓ tests/esm/edge_cases.test.ts > Edge cases (Table A3.5) > correcting an error never lowers the score 17ms
+ ✓ tests/esm/edge_cases.test.ts > Edge cases (Table A3.5) > a missing entity costs more than any single field error inside it 9ms
+ ✓ tests/esm/edge_cases.test.ts > Edge cases (Table A3.5) > the same field error costs more on an entity with fewer fields (OQ1) 13ms
+ ✓ tests/esm/edge_cases.test.ts > Edge cases (Table A3.5) > a record with no entities on either side 2ms
+ ✓ tests/esm/edge_cases.test.ts > Edge cases (Table A3.5) > everything fabricated or missed gives zero 1ms
+ ✓ tests/esm/edge_cases.test.ts > Edge cases (Table A3.5) > unscored ResourceTypes are reported, not scored 1ms
+ ✓ tests/esm/edge_cases.test.ts > Edge cases (Table A3.5) > scores stay within bounds 147ms
+ ✓ tests/esm/edge_cases.test.ts > Edge cases (Table A3.5) > evaluation is deterministic 2ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · structure > Table A3.4 · G-status-error : Allergies 6ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · structure > Table A3.4 · I-current-medication-omitted : Medications 7ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · structure > Table A3.4 · BCD-combined : Chief complaints 8ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · structure > Table A3.4 · BCD-combined : Medications 5ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · structure > Table A3.4 · X1-duplicate-prescription : Medications 3ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · structure > Table A3.4 · X2-empty-field : Medications 2ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · structure > Table A3.4 · X3-over-specific-code : Chief complaints 2ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · structure > Table A3.4 · X4-extra-field : Physical examination 1ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · structure > an omission lowers only Recall and a fabrication only Precision 6ms
+ ✓ tests/esm/appendix_a3_scenarios.test.ts > Appendix A3 · structure > severity ordering reported in the paper 24ms
+ ✓ tests/api/hl7_validator.test.ts > HL7 validator in the gate > OperationOutcome counts and severities 1ms
+ ✓ tests/api/hl7_validator.test.ts > HL7 validator in the gate > both records go through the validator in one run 3ms
+ ✓ tests/api/hl7_validator.test.ts > HL7 validator in the gate > a fatal from the validator blocks and no score is returned 2ms
+ ✓ tests/api/hl7_validator.test.ts > HL7 validator in the gate > non-blocking validator output is kept for diagnosis and scoring continues 3ms
+ ✓ tests/api/hl7_validator.test.ts > HL7 validator in the gate > unparseable JSON fails B1 and only the other record is sent 1ms
+ ✓ tests/api/hl7_validator.test.ts > HL7 validator in the gate > a missing validator is reported, not hidden 1ms
+ ✓ tests/api/hl7_validator.test.ts > HL7 validator in the gate > the validator reports what is missing 1ms
+ ✓ tests/api/hl7_validator.test.ts > HL7 validator in the API > refuses to evaluate when the required validator is unavailable 3ms
+ ✓ tests/api/hl7_validator.test.ts > HL7 validator in the API > optional mode falls back with a warning 1ms
+ ✓ tests/esm/stage_5_section_aggregation.test.ts > Stage 4b · Section aggregation > running example Table 3f 13ms
+ ✓ tests/esm/stage_5_section_aggregation.test.ts > Stage 4b · Section aggregation > normalised weights sum to one on each side 2ms
+ ✓ tests/esm/stage_5_section_aggregation.test.ts > Stage 4b · Section aggregation > ResourceType weights within a Section (Table A3.4 scenario I: Recall 8/13) 8ms
+ ✓ tests/esm/stage_5_section_aggregation.test.ts > Stage 4b · Section aggregation > a misfiled entity is missed in one Section and fabricated in the other (Table A3.4 scenario E) 5ms
+ ✓ tests/esm/stage_5_section_aggregation.test.ts > Stage 4b · Section aggregation > empty-side conventions 4ms
+ ✓ tests/esm/stage_5_section_aggregation.test.ts > Stage 4b · Section aggregation > an entity referenced by two Sections is counted in each 1ms
+ ✓ tests/esm/stage_3_field_comparison.test.ts > Q1 · Quantity > {"value":40,"unit":"mg","system":"http://unitsofmeasure.org","code":"mg"} vs {"value":40,"unit":"mg","system":"http://unitsofmeasure.org","code":"mg"} → true 2ms
+ ✓ tests/esm/stage_3_field_comparison.test.ts > Q1 · Quantity > {"value":40,"unit":"mg","system":"http://unitsofmeasure.org","code":"mg"} vs {"value":40,"unit":"milligrams"} → true 0ms
+ ✓ tests/esm/stage_3_field_comparison.test.ts > Q1 · Quantity > {"value":40,"unit":"mg","system":"http://unitsofmeasure.org","code":"mg"} vs {"value":40,"unit":"milligram"} → true 0ms
+ ✓ tests/esm/stage_3_field_comparison.test.ts > Q1 · Quantity > {"value":40,"unit":"mg","system":"http://unitsofmeasure.org","code":"mg"} vs {"value":0.04,"unit":"g","system":"http://unitsofmeasure.org","code":"g"} → false 0ms
+ ✓ tests/esm/stage_3_field_comparison.test.ts > Q1 · Quantity > {"value":40,"unit":"mg","system":"http://unitsofmeasure.org","code":"mg"} vs {"value":4,"unit":"mg","system":"http://unitsofmeasure.org","code":"mg"} → false 0ms
+ ✓ tests/esm/stage_3_field_comparison.test.ts > Q1 · Quantity > {"value":500,"unit":"mg","system":"http://unitsofmeasure.org","code":"mg"} vs "five hundred milligrams" → true 0ms
+ ✓ tests/esm/stage_3_field_comparison.test.ts > Q1 · Quantity > {"value":110,"unit":"mm/h","system":"http://unitsofmeasure.org","code":"mm/h"} vs "around 110 mm per hour" → true 0ms
+ ✓ tests/esm/stage_3_field_comparison.test.ts > Q1 · Quantity > {"value":110,"unit":"mm/h","system":"http://unitsofmeasure.org","code":"mm/h"} vs "around 30 mm per hour" → false 0ms
+ ✓ tests/esm/stage_3_field_comparison.test.ts > Q1 · Quantity > {"value":148,"unit":"mmHg","system":"http://unitsofmeasure.org","code":"mm[Hg]"} vs {"value":148,"unit":"mm Hg"} → true 0ms
+ ✓ tests/esm/stage_3_field_comparison.test.ts > Q2 · Status > "active" vs "active" → true 0ms
+ ✓ tests/esm/stage_3_field_comparison.test.ts > Q2 · Status > "inactive" vs "active" → false 0ms
+ ✓ tests/esm/stage_3_field_comparison.test.ts > Q2 · Status > {"coding":[{"system":"http://terminology.hl7.org/CodeSystem/condition-clinical","code":"active"}]} vs {"coding":[{"system":"http://terminology.hl7.org/CodeSystem/condition-clinical","code":"active"}]} → true 0ms
+ ✓ tests/esm/stage_3_field_comparison.test.ts > Q2 · Status > {"coding":[{"system":"http://terminology.hl7.org/CodeSystem/condition-clinical","code":"active"}]} vs {"coding":[{"system":"http://terminology.hl7.org/CodeSystem/condition-clinical","code":"relapse"}]} → false 0ms
+ ✓ tests/esm/stage_3_field_comparison.test.ts > Q3 · Interpretation > [{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation","code":"H"}]}] vs [{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation","code":"H"}]}] → true 0ms
+ ✓ tests/esm/stage_3_field_comparison.test.ts > Q3 · Interpretation > [{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation","code":"H"}]}] vs [{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation","code":"N"}]}] → false 0ms
+ ✓ tests/esm/stage_3_field_comparison.test.ts > Q3 · Interpretation > [{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation","code":"H"}]}] vs [{"text":"Blood pressure is high at 148 mmHg"}] → true 0ms
+ ✓ tests/esm/stage_3_field_comparison.test.ts > Q3 · Interpretation > [{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation","code":"H"}]}] vs [{"text":"Blood pressure is normal at 148 mmHg"}] → false 0ms
+ ✓ tests/esm/stage_3_field_comparison.test.ts > Q4 · Default > coded values use M1 0ms
+ ✓ tests/esm/stage_3_field_comparison.test.ts > Q4 · Default > numbers 0ms
+ ✓ tests/esm/stage_3_field_comparison.test.ts > Q4 · Default > dates 2026-08-21T05:41:41Z vs 2026-08-21T11:11:41+05:30 → true 0ms
+ ✓ tests/esm/stage_3_field_comparison.test.ts > Q4 · Default > dates 2017-08-23 vs 2017-08-23 → true 1ms
+ ✓ tests/esm/stage_3_field_comparison.test.ts > Q4 · Default > dates 2017-08-23 vs 2017-08-24 → false 0ms
+ ✓ tests/esm/stage_3_field_comparison.test.ts > Q4 · Default > dates 2026-08-21T05:41:41Z vs 2026-08-21T05:41:41+05:30 → false 0ms
+ ✓ tests/esm/stage_3_field_comparison.test.ts > Q4 · Default > free text "Patient reports occasional headaches" vs "Patient experiences headaches from time to time" → true 1ms
+ ✓ tests/esm/stage_3_field_comparison.test.ts > Q4 · Default > free text "Poorly controlled, reports increased thirst" vs "Diabetes not well controlled; complains of excessive thirst" → true 0ms
+ ✓ tests/esm/stage_3_field_comparison.test.ts > Q4 · Default > free text "500 mg twice daily after meals" vs "Take 500 mg two times a day after food" → true 0ms
+ ✓ tests/esm/stage_3_field_comparison.test.ts > Q4 · Default > free text "Take once daily" vs "twice daily" → false 0ms
+ ✓ tests/esm/stage_3_field_comparison.test.ts > Q4 · Default > free text "500 mg twice daily" vs "50 mg twice daily" → false 0ms
+ ✓ tests/esm/stage_3_field_comparison.test.ts > Q4 · Default > free text "Poorly controlled, reports increased thirst" vs "Well controlled, no complaints" → false 0ms
+ ✓ tests/esm/stage_3_field_comparison.test.ts > Q4 · Default > timing 0ms
+ ✓ tests/esm/stage_3_field_comparison.test.ts > Q4 · Default > dispatches by datatype 0ms
+ ✓ tests/esm/stage_3_field_comparison.test.ts > M / S / D / I > running example field outcomes (Tables 3c-3e) 6ms
+ ✓ tests/esm/stage_3_field_comparison.test.ts > M / S / D / I > a field absent from both is not counted 2ms
+ ✓ tests/esm/stage_3_field_comparison.test.ts > M / S / D / I > an empty or null value is a deletion 11ms
+ ✓ tests/esm/stage_3_field_comparison.test.ts > M / S / D / I > an extra field is an insertion 1ms
+ ✓ tests/esm/stage_3_field_comparison.test.ts > M / S / D / I > an interpretation added where the ground truth has none is a mismatch (A6 Q3 / Table A3.5) 1ms
+ ✓ tests/esm/stage_3_field_comparison.test.ts > M / S / D / I > excluded elements are never scored 1ms
+ ✓ tests/esm/stage_3_field_comparison.test.ts > M / S / D / I > granularity collapse: timing versus text 1ms
+ ✓ tests/esm/stage_6_artifact_aggregation.test.ts > Stage 4c · artifact aggregation and ESM > running example Table 3g 12ms
+ ✓ tests/esm/stage_6_artifact_aggregation.test.ts > Stage 4c · artifact aggregation and ESM > ground-truth and generated weights are normalised independently 0ms
+ ✓ tests/esm/stage_6_artifact_aggregation.test.ts > Stage 4c · artifact aggregation and ESM > ESM is the F1 of the averages, not the average of Section F1 0ms
+ ✓ tests/esm/stage_6_artifact_aggregation.test.ts > Stage 4c · artifact aggregation and ESM > harmonic mean and the zero convention 0ms
+ ✓ tests/esm/stage_6_artifact_aggregation.test.ts > Stage 4c · artifact aggregation and ESM > an empty Section has zero weight and does not affect the score 0ms
+ ✓ tests/esm/stage_6_artifact_aggregation.test.ts > Stage 4c · artifact aggregation and ESM > Section importance scales the penalty (Appendix A3) 17ms
+ ✓ tests/esm/stage_2_matching.test.ts > Stage 2 · M1 (Table 3a) > M1(44054006, 44054006) = MATCH (exact) 1ms
+ ✓ tests/esm/stage_2_matching.test.ts > Stage 2 · M1 (Table 3a) > M1(44054006, 73211009) = MATCH (parent) 0ms
+ ✓ tests/esm/stage_2_matching.test.ts > Stage 2 · M1 (Table 3a) > M1(422088007, 73211009) = MATCH (grandparent) 0ms
+ ✓ tests/esm/stage_2_matching.test.ts > Stage 2 · M1 (Table 3a) > M1(422088007, 126877002) = MISMATCH (null) 0ms
+ ✓ tests/esm/stage_2_matching.test.ts > Stage 2 · M1 (Table 3a) > M1(73211009, 44054006) = MISMATCH (null) 0ms
+ ✓ tests/esm/stage_2_matching.test.ts > Stage 2 · M1 (Table 3a) > M1(44054006, 46635009) = MISMATCH (null) 0ms
+ ✓ tests/esm/stage_2_matching.test.ts > Stage 2 · M1 (Table 3a) > M1(44054006, 297142003) = MISMATCH (null) 0ms
+ ✓ tests/esm/stage_2_matching.test.ts > Stage 2 · M1 (Table 3a) > M1 is asymmetric 0ms
+ ✓ tests/esm/stage_2_matching.test.ts > Stage 2 · M1 (Table 3a) > M1 is not computable without a code 0ms
+ ✓ tests/esm/stage_2_matching.test.ts > Stage 2 · M1 (Table 3a) > M1 with an unknown code 0ms
+ ✓ tests/esm/stage_2_matching.test.ts > Stage 2 · one-to-one matching > running example matching 15ms
+ ✓ tests/esm/stage_2_matching.test.ts > Stage 2 · one-to-one matching > identical code is preferred over parent (3.2.3 edge case) 9ms
+ ✓ tests/esm/stage_2_matching.test.ts > Stage 2 · one-to-one matching > a more specific code is one miss plus one fabrication 2ms
+ ✓ tests/esm/stage_2_matching.test.ts > Stage 2 · one-to-one matching > different resource types are never candidates 1ms
+ ✓ tests/esm/stage_2_matching.test.ts > Stage 2 · one-to-one matching > duplicate entities match one-to-one 1ms
+ ✓ tests/esm/stage_2_matching.test.ts > Stage 2 · one-to-one matching > a tie is broken by the number of matching fields 2ms
+ ✓ tests/esm/stage_2_matching.test.ts > Stage 2 · one-to-one matching > an uncoded entity is unmatched and logged 1ms
+ ✓ tests/esm/stage_2_matching.test.ts > Stage 2 · one-to-one matching > strict terminology mode applies Table 3a literally 2ms
+ ✓ tests/esm/stage_1_compatibility.test.ts > Stage 1 · compatibility gate > valid pair passes 6ms
+ ✓ tests/esm/stage_1_compatibility.test.ts > Stage 1 · compatibility gate > B1 unparseable JSON 0ms
+ ✓ tests/esm/stage_1_compatibility.test.ts > Stage 1 · compatibility gate > B2 no composition 1ms
+ ✓ tests/esm/stage_1_compatibility.test.ts > Stage 1 · compatibility gate > B2 two compositions 1ms
+ ✓ tests/esm/stage_1_compatibility.test.ts > Stage 1 · compatibility gate > B3 unresolvable reference 0ms
+ ✓ tests/esm/stage_1_compatibility.test.ts > Stage 1 · compatibility gate > B4 resource without resourceType 0ms
+ ✓ tests/esm/stage_1_compatibility.test.ts > Stage 1 · compatibility gate > B5 not a Bundle 0ms
+ ✓ tests/esm/stage_1_compatibility.test.ts > Stage 1 · compatibility gate > B5 reference type mismatch (a MedicationRequest reference that resolves to a Condition) 0ms
+ ✓ tests/esm/stage_1_compatibility.test.ts > Stage 1 · compatibility gate > non-blocking errors do not fail the gate 0ms
+ ✓ tests/esm/stage_1_compatibility.test.ts > Stage 1 · compatibility gate > B6 missing section 1ms
+ ✓ tests/esm/stage_1_compatibility.test.ts > Stage 1 · compatibility gate > B6 extra section 7ms
+ ✓ tests/esm/stage_1_compatibility.test.ts > Stage 1 · compatibility gate > section order does not matter 0ms
+ ✓ tests/esm/stage_1_compatibility.test.ts > Stage 1 · compatibility gate > section alignment is not run when 1a fails 2ms
+ ✓ tests/esm/stage_1_compatibility.test.ts > Stage 1 · compatibility gate > a failed gate never returns a score 4ms
+ ✓ tests/esm/stage_4_entity_scoring.test.ts > Stage 4a · entity scoring > M,S,D,I = [2,1,0,0] → P 0.6666666666666666, R 0.6666666666666666 1ms
+ ✓ tests/esm/stage_4_entity_scoring.test.ts > Stage 4a · entity scoring > M,S,D,I = [2,1,0,1] → P 0.5, R 0.6666666666666666 0ms
+ ✓ tests/esm/stage_4_entity_scoring.test.ts > Stage 4a · entity scoring > M,S,D,I = [2,1,1,0] → P 0.6666666666666666, R 0.5 0ms
+ ✓ tests/esm/stage_4_entity_scoring.test.ts > Stage 4a · entity scoring > M,S,D,I = [3,0,0,0] → P 1, R 1 0ms
+ ✓ tests/esm/stage_4_entity_scoring.test.ts > Stage 4a · entity scoring > M,S,D,I = [0,2,0,0] → P 0, R 0 0ms
+ ✓ tests/esm/stage_4_entity_scoring.test.ts > Stage 4a · entity scoring > running example entity scores 12ms
+ ✓ tests/esm/stage_4_entity_scoring.test.ts > Stage 4a · entity scoring > zero denominators use the documented convention 0ms
+ ✓ tests/esm/stage_4_entity_scoring.test.ts > Stage 4a · entity scoring > a deletion lowers Recall only and an insertion Precision only 0ms
+ ✓ tests/esm/running_example_v1_3.test.ts > Running example (ESM v1.3) > gate passes with three Sections 1ms
+ ✓ tests/esm/running_example_v1_3.test.ts > Running example (ESM v1.3) > entities 0ms
+ ✓ tests/esm/running_example_v1_3.test.ts > Running example (ESM v1.3) > field counts 0ms
+ ✓ tests/esm/running_example_v1_3.test.ts > Running example (ESM v1.3) > Section values 0ms
+ ✓ tests/esm/running_example_v1_3.test.ts > Running example (ESM v1.3) > artifact values 0ms
+ ✓ tests/esm/running_example_v1_3.test.ts > Running example (ESM v1.3) > pooled entity weighting gives the same result (Appendix A9) 0ms
+ ✓ tests/esm/running_example_v1_3.test.ts > Running example (ESM v1.3) > trace links artifact to fields 0ms
+ ✓ tests/api/hl7_validator.test.ts > real HL7 validator > validates the running example 36939ms
+ ✓ tests/api/hl7_validator.test.ts > real HL7 validator > blocks a record that is not FHIR 33345ms
+ Test Files  12 passed (12)
+      Tests  225 passed (225)
+   Start at  18:28:47
+   Duration  70.87s (transform 312ms, setup 0ms, collect 1.40s, tests 71.14s, environment 1ms, prepare 632ms)

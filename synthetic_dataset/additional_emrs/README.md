@@ -33,6 +33,6 @@ deliberately built to be refused before scoring.
 | `EMR-20_irritable-bowel-syndrome` | Irritable bowel syndrome (F, 35 y) | The AI-generated file is cut off half-way, so it cannot be read. | Not comparable (B1) |
 
 The SNOMED CT codes were written from memory and are marked `unverified` in the terminology subset
-(`backend/app/config/terminology/snomed_subset.json`). Check them against an official release before any real use.
+(`frontend/lib/esm/config/snomed_subset.json`). Check them against an official release before any real use.
 
 Regenerate with `python3 synthetic_dataset/build_dataset.py`.

@@ -1,6 +1,6 @@
 // Editorial content quoted or paraphrased from the ESM v1.3 documents.
 // Page numbers: ESM White Paper v1.3 (26 pages). Slide numbers: Presentation v1.3 (13 slides).
-// Worked-example figures here are quoted from the paper for explanation only; live results come from the backend.
+// Worked-example figures here are quoted from the paper for explanation only; live results come from the evaluation API.
 
 export const DOCS = {
   whitePaper: { id: "white-paper", title: "EMR Similarity Metric — White Paper v1.3", short: "White Paper", url: "/documents/ESM_White_Paper_v1.3.pdf", pages: 26, unit: "page" },

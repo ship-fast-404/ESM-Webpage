@@ -33,9 +33,9 @@ Replace them with the originals when available.
 1. Put the ground truth in `ground_truth/` and each variant in `generated_variants/<case_id>/`.
 2. Add an entry to `catalogue.json` (copy an existing one). Ids may use letters, digits, `_` and `-`.
    `expected` is optional per value; use `null` where nothing is published.
-3. Add any new SNOMED CT codes to `backend/app/config/terminology/snomed_subset.json`, otherwise
+3. Add any new SNOMED CT codes to `frontend/lib/esm/config/snomed_subset.json`, otherwise
    identical codes still match (flagged unverified) but parent/grandparent matches cannot be found.
-4. Run `pytest`: `test_appendix_a3_scenarios.py` checks every catalogue entry that has expected values.
+4. Run `npm test` in `frontend/`: `tests/esm/appendix_a3_scenarios.test.ts` checks every catalogue entry that has expected values.
 
 If you regenerate with `build_dataset.py`, add the case there instead, or your manual edits to
 `catalogue.json` will be overwritten.

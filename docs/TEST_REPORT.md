@@ -1,13 +1,22 @@
 # Test report
 
-Run on 2026-12-15 · Python 3.11.9 · Node 26.14 · Next.js 16.5 · headless Chrome.
-Raw output: `test-reports/backend-pytest.txt`, `test-reports/e2e-browser.txt`.
+Run on 2026-12-15 · Node 26.14 · Next.js 16.5 · Vitest 3.2 · OpenJDK 21 · headless Chrome.
+Raw output: `test-reports/vitest.txt`, `test-reports/e2e-browser.txt`.
 
 | Suite | Result |
 | --- | --- |
-| Backend (`pytest`) | **225 passed**, 0 failed (includes the real HL7 validator with `ndhm.in#6.5.0`) |
+| Engine and API (`npm test`, Vitest) | **225 passed**, 0 failed (includes the real HL7 validator with `ndhm.in#6.5.0`) |
 | Browser end-to-end (`npm run test:e2e`) | **199 passed**, 0 failed, 0 console errors |
-| Production build (`next build`) | compiles, type-checks, 5 pages |
+| Production build (`next build`) | compiles, type-checks, 5 pages and 8 API routes |
+
+## Port from Python
+
+The engine and API were first written in Python (FastAPI). Before the Python code was removed, the
+TypeScript engine was checked against it on 2,589 record pairs: the 47 library pairs plus 2,542 randomly
+mutated ones. Every pair the Python engine completed (1,071) produced an identical result, field by field
+(scores, gate checks, labels, explanations and trace); every input that made the Python engine raise an
+error (1,518 malformed records) also raises in TypeScript. With the real HL7 validator in the loop, all 47
+library pairs returned identical responses from both servers, including every validator diagnostic.
 
 ## Acceptance against the documents
 
@@ -27,12 +36,12 @@ Raw output: `test-reports/backend-pytest.txt`, `test-reports/e2e-browser.txt`.
 
 | # | Requirement | Covered by | Result |
 | --- | --- | --- | --- |
-| 1 | Each metric stage independently | `test_stage_1…6_*.py` | pass |
-| 2 | Full pipeline end to end | `test_running_example_v1_3.py`, `test_appendix_a3_scenarios.py`, `test_api.py`, browser Lab flow | pass |
-| 3 | v1.3 worked example | `test_running_example_v1_3.py` (7 tests incl. intermediates and trace) | pass |
-| 4 | Blocking compatibility failures | `test_stage_1_compatibility.py` B1–B5; variants X9, X10 | pass |
+| 1 | Each metric stage independently | `tests/esm/stage_1…6_*.test.ts` | pass |
+| 2 | Full pipeline end to end | `running_example_v1_3.test.ts`, `appendix_a3_scenarios.test.ts`, `tests/api/api.test.ts`, browser Lab flow | pass |
+| 3 | v1.3 worked example | `running_example_v1_3.test.ts` (7 tests incl. intermediates and trace) | pass |
+| 4 | Blocking compatibility failures | `stage_1_compatibility.test.ts` B1–B5; variants X9, X10 | pass |
 | 5 | Section mismatches | B6 missing / extra / order-insensitive; variant H | pass |
-| 6 | Exact and hierarchical SNOMED CT matching | `test_m1_table_3a` (exact, parent, grandparent, >2 levels, more specific, unrelated), asymmetry | pass |
+| 6 | Exact and hierarchical SNOMED CT matching | the M1 Table 3a tests (exact, parent, grandparent, >2 levels, more specific, unrelated), asymmetry | pass |
 | 7 | Duplicate entities | `test_duplicate_entities_match_one_to_one`, variant X1 | pass |
 | 8 | Missing and fabricated entities | variants B, D, I; `test_omission_lowers_only_recall…` | pass |
 | 9 | All four comparators | `test_q1…q4_*` (30 cases) | pass |
@@ -46,7 +55,7 @@ Raw output: `test-reports/backend-pytest.txt`, `test-reports/e2e-browser.txt`.
 
 Also tested in the browser: the ⓘ calculation popovers (hero, overview, Section table, entity scores; open, content, Escape), the side-by-side comparison in table and JSON form including missed and fabricated entities, and the landing page's stage explorer, approach matrix and scenario chart.
 
-HL7 validator (`test_hl7_validator.py`, 11 tests): both records validated in one run; `fatal > 0` blocks and returns no score; the paper's "fatal 0, error 1, warning 197" case passes with all 198 messages kept as diagnostics; unparseable JSON fails B1 and only the other record is sent; the API returns 503 when the required validator is missing; and the real `validator_cli.jar` with `ndhm.in#6.5.0` reports fatal = 0 on the running example, which then scores 0.46.
+HL7 validator (`tests/api/hl7_validator.test.ts`, 11 tests): both records validated in one run; `fatal > 0` blocks and returns no score; the paper's "fatal 0, error 1, warning 197" case passes with all 198 messages kept as diagnostics; unparseable JSON fails B1 and only the other record is sent; the API returns 503 when the required validator is missing; and the real `validator_cli.jar` with `ndhm.in#6.5.0` reports fatal = 0 on the running example, which then scores 0.46.
 
 Also tested: upload confirmation and size limit, rate limiting (429), uploaded content absent from logs
 and error responses, config tables equal to Tables 4 and 5, determinism,

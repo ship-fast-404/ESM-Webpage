@@ -28,49 +28,35 @@ ESM compares two structured records (ABDM `OPConsultRecord`, FHIR R4) in four st
 4. **Weighted aggregation** — roll the results up into Precision, Recall and ESM, counting clinically
    important items more.
 
-Every number shown on the site is computed by the backend engine; the frontend never calculates a score.
+Every number shown on the site is computed by the ESM engine (`frontend/lib/esm/`), which runs on the server
+behind the app's own API routes; the pages never calculate a score.
 
 ## Tech stack
 
-- **Frontend:** Next.js 16, React 19, TypeScript, Tailwind CSS, Framer Motion
-- **Backend:** Python, FastAPI, Pydantic; no database
-- **Validation:** the official HL7 FHIR validator with the ABDM package `ndhm.in#6.5.0`
-- **Tests:** pytest (225 tests) and a headless-Chrome end-to-end suite (199 checks)
+- **App:** one Next.js 16 project: React 19, TypeScript, Tailwind CSS, Framer Motion. The evaluation API
+  is served by its route handlers (`frontend/app/api/`); no separate backend, no database
+- **Validation:** the official HL7 FHIR validator with the ABDM package `ndhm.in#6.5.0`, run by the
+  server as a Java child process
+- **Tests:** Vitest (225 tests) and a headless-Chrome end-to-end suite (199 checks)
 
 ## Getting started
 
-Requirements: Python 3.11+, Node.js 20+, and Java 17+ (for the HL7 validator).
-Python packages are listed in `requirements.txt`, frontend packages in `frontend/package.json`.
-
-### 1. HL7 validator (once)
-
-```bash
-backend/scripts/setup_validator.sh   # downloads validator_cli.jar and ndhm.in-6.5.0.tgz into backend/vendor/
-```
-
-Without these files the API answers 503 rather than score unvalidated records. The first evaluation of
-a new pair takes roughly 10–30 seconds.
-
-### 2. Backend — http://localhost:8000
-
-```bash
-python3 -m venv backend/.venv
-backend/.venv/bin/pip install -r requirements.txt    # all Python dependencies, from the repository root
-cd backend
-cp .env.example .env
-.venv/bin/uvicorn app.main:app --reload --port 8000
-```
-
-Interactive API documentation is served at `/docs`.
-
-### 3. Frontend — http://localhost:3000
+Requirements: Node.js 20+ and Java 17+ on the machine that runs the server (for the HL7 validator).
 
 ```bash
 cd frontend
 npm install
+npm run setup:validator   # once: downloads validator_cli.jar and ndhm.in-6.5.0.tgz into frontend/vendor/
 cp .env.example .env.local
-npm run dev            # or: npm run build && npm run start
+npm run dev               # http://localhost:3000   (or: npm run build && npm start)
 ```
+
+Without the validator files the API answers 503 rather than score unvalidated records. On start-up the
+server validates the synthetic library in the background (about a minute); after that library cases
+answer from cache. The first evaluation of a new uploaded pair takes roughly 10–30 seconds.
+
+The site needs a Node.js server (not a static export or a serverless function), because the API starts a
+Java process. Any host that can run `npm start` with Java installed works, for example a container.
 
 ## Configuration
 
@@ -78,18 +64,18 @@ All configuration is by environment variable. No secrets are needed.
 
 | Variable | Where | Purpose |
 | --- | --- | --- |
-| `NEXT_PUBLIC_API_URL` | `frontend/.env.local` | Address of the backend (default `http://localhost:8000`) |
 | `NEXT_PUBLIC_REVIEW_FORM_URL` | `frontend/.env.local` | Link to the open review form |
-| `ESM_CORS_ORIGINS` | `backend/.env` | Frontend addresses allowed to call the API |
-| `ESM_HL7_VALIDATOR` | `backend/.env` | `required` (default), `optional` or `off` |
+| `ESM_HL7_VALIDATOR` | `frontend/.env.local` | `required` (default), `optional` or `off` |
+| `ESM_JAVA_PATH` | `frontend/.env.local` | Java to use (default: Homebrew OpenJDK, then `java` on `PATH`) |
 
-The full list, with defaults, is in `backend/.env.example` and `frontend/.env.example`.
+`ESM_*` variables are read by the server only. The full list, with defaults, is in `frontend/.env.example`.
 
 ## Tests
 
 ```bash
-cd backend && .venv/bin/python -m pytest     # 225 tests, about 70 s
-cd frontend && npm run test:e2e              # 199 browser checks; needs both servers running and a local Chrome
+cd frontend
+npm test            # 225 tests, about 70 s (the two real-validator tests are skipped if Java or the jar is missing)
+npm run test:e2e    # 199 browser checks; needs the app running (npm run build && npm start) and a local Chrome
 ```
 
 The latest results are in [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md).
@@ -98,23 +84,19 @@ The latest results are in [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md).
 
 ```
 .
-├── backend/
-│   ├── app/
-│   │   ├── api/          evaluation, dataset and document routes
-│   │   ├── esm/          the metric, one module per stage
-│   │   ├── config/       versioned v1.3 tables: weights, field catalogue, conventions, terminology subset
-│   │   ├── models/       request and result models
-│   │   ├── services/     validation, terminology, dataset, documents
-│   │   └── utils/        hashing, logging, rate limiting
-│   ├── scripts/          setup_validator.sh
-│   ├── tests/
-│   └── vendor/           HL7 validator files (downloaded, not committed)
-├── frontend/
-│   ├── app/              the five pages
+├── frontend/             the Next.js app (everything that runs)
+│   ├── app/              the five pages, and app/api/ — the evaluation, dataset and document routes
 │   ├── components/       landing, methodology, lab, pdf-viewer, layout, ui
-│   ├── lib/              API client, types, paper content with page references
+│   ├── lib/
+│   │   ├── esm/          the metric: gate, matching, comparators, aggregation, trace
+│   │   │   └── config/   versioned v1.3 tables: weights, field catalogue, conventions, terminology subset
+│   │   ├── server/       API logic: HL7 validator runner, dataset, documents, limits, settings
+│   │   └── …             API client, types, paper content with page references
+│   ├── instrumentation.ts  warms the validator cache when the server starts
 │   ├── public/           PDFs, logos, slide images, narration audio
-│   ├── scripts/          asset tools
+│   ├── scripts/          setup-validator.sh and asset tools
+│   ├── tests/            Vitest: engine (tests/esm) and API + validator (tests/api)
+│   ├── vendor/           HL7 validator files (downloaded, not committed)
 │   └── e2e/              browser test suite
 ├── synthetic_dataset/
 │   ├── ground_truth/ · generated_variants/ · catalogue.json    records loaded in the Evaluation Lab
@@ -127,10 +109,10 @@ The latest results are in [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md).
 
 | To change… | Edit |
 | --- | --- |
-| An importance score | `backend/app/config/resource_type_weights.json`, `section_weights.json` |
-| Which fields are scored | `backend/app/config/field_catalogue.json` |
-| A convention where the paper is silent | `backend/app/config/conventions.json` |
-| Terminology concepts | `backend/app/config/terminology/snomed_subset.json` |
+| An importance score | `frontend/lib/esm/config/resource_type_weights.json`, `section_weights.json` |
+| Which fields are scored | `frontend/lib/esm/config/field_catalogue.json` |
+| A convention where the paper is silent | `frontend/lib/esm/config/conventions.json` |
+| Terminology concepts | `frontend/lib/esm/config/snomed_subset.json` |
 | Synthetic records | `synthetic_dataset/` (see its README) |
 | The PDFs | `frontend/public/documents/` |
 | Header logos | `frontend/public/images/logos/` and `frontend/components/layout/SiteHeader.tsx` |

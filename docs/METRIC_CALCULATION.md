@@ -2,7 +2,7 @@
 
 References are to the ESM White Paper v1.3 (page numbers of the supplied PDF).
 
-## Stage 1 · Gate (§3.2.2, p. 5) — `stage_1_compatibility.py`
+## Stage 1 · Gate (§3.2.2, p. 5) — `lib/esm/gate.ts`
 
 Each record is checked independently (1a), then the pair (1b). Any failure → `NOT_COMPARABLE`; no
 later stage runs and no score is returned.
@@ -21,7 +21,7 @@ The validator's errors, warnings and information messages are returned as diagno
 specifies. Non-blocking findings from the built-in checks (missing required elements, atypical ResourceType for a Section, unreferenced
 resources, uncoded entities) are returned as diagnostics.
 
-## Stage 2 · Resource matching (§3.2.3, p. 6; Table 3a, p. 7) — `stage_2_resource_matching.py`
+## Stage 2 · Resource matching (§3.2.3, p. 6; Table 3a, p. 7) — `lib/esm/stages.ts` (`matchResources`)
 
 Entities are the resources referenced from Sections whose ResourceType has an importance score.
 Candidates: same ResourceType and `M1 = MATCH`.
@@ -33,7 +33,7 @@ Candidates: same ResourceType and `M1 = MATCH`.
   more matching fields (OQ6), then same Section, then document order.
 - Output: `Matched_Pairs`, `Del`, `Ins`, plus every candidate with its reason.
 
-## Stage 3 · Field comparison (§3.2.4, p. 6; Appendix A6, p. 24) — `stage_3_field_comparison.py`
+## Stage 3 · Field comparison (§3.2.4, p. 6; Appendix A6, p. 24) — `lib/esm/stages.ts` (`comparePair`), `lib/esm/comparators.ts`
 
 For each matched pair and each catalogue field present on either side: both present and equivalent →
 **M**; both present and different → **S**; ground truth only → **D**; generated only → **I**. Absent
@@ -48,11 +48,11 @@ from both → not counted. Null or empty = absent. Every field has weight 1.
 
 ## Stage 4 · Hierarchical aggregation (§3.2.5, pp. 6–8; Appendix A7, p. 25)
 
-**Entity** — `stage_4_entity_scoring.py`
+**Entity** — `lib/esm/stages.ts` (`scoreEntity`)
 
     P_e = M / (M + S + I)        R_e = M / (M + S + D)
 
-**Section** — `stage_5_section_aggregation.py` (Eqs. 1–2)
+**Section** — `lib/esm/stages.ts` (`aggregateSections`, Eqs. 1–2)
 
     m_s^G = Σ_{g∈G_s} w_τ(g)     v_g = w_τ(g) / m_s^G     R_s = Σ_{g∈G_s} v_g · R_g
     m_s^A = Σ_{a∈A_s} w_τ(a)     v_a = w_τ(a) / m_s^A     P_s = Σ_{a∈A_s} v_a · P_a
@@ -60,7 +60,7 @@ from both → not counted. Null or empty = absent. Every field has weight 1.
 `R_g` is the pair's Recall if the partner is referenced by the same Section, otherwise 0 (missed or
 misfiled); `P_a` likewise. `R_s = 1` when `G_s` is empty, `P_s = 1` when `A_s` is empty.
 
-**Artifact** — `stage_6_artifact_aggregation.py` (Eqs. 3–5)
+**Artifact** — `lib/esm/stages.ts` (`aggregateArtifact`, Eqs. 3–5)
 
     α_s^R = W_s · m_s^G / Σ_s' W_s' · m_s'^G        R = Σ_s α_s^R · R_s
     α_s^P = W_s · m_s^A / Σ_s' W_s' · m_s'^A        P = Σ_s α_s^P · P_s
@@ -79,7 +79,7 @@ record gives exactly 1.0.
 | Medications | 5 | 8 | 40/80 = 0.50 | 0.250 | 4 | 20/80 = 0.25 | 0.667 |
 
 R = 0.4583, P = 0.4583, ESM = 0.4583 (reported as 0.46). Reproduced by
-`tests/test_running_example_v1_3.py`; Appendix A9's pooled form is checked in the same file.
+`frontend/tests/esm/running_example_v1_3.test.ts`; Appendix A9's pooled form is checked in the same file.
 
 ## Zero denominators
 

@@ -1,7 +1,7 @@
 {
   "dataset": "ESM synthetic evaluation cases",
   "esm_version": "1.3",
-  "notice": "All records are synthetic. Two cases are reconstructed from the ESM v1.3 white paper; 25 synthetic patients were written for the Evaluation Lab and have no published reference score. None contains real patient information. Many SNOMED CT codes are unverified placeholders (see backend/app/config/terminology/snomed_subset.json).",
+  "notice": "All records are synthetic. Two cases are reconstructed from the ESM v1.3 white paper; 25 synthetic patients were written for the Evaluation Lab and have no published reference score. None contains real patient information. Many SNOMED CT codes are unverified placeholders (see frontend/lib/esm/config/snomed_subset.json).",
   "cases": [
     {
       "case_id": "ESM-SYN-001",

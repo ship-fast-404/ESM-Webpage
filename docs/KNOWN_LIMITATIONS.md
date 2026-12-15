@@ -2,7 +2,7 @@
 
 ESM v1.3 is a proposal. This file lists where this implementation had to decide something the paper
 leaves open, where it deviates, and what it does not do. The machine-readable list is
-`backend/app/config/conventions.json`, served at `/api/config` and shown on the Resources page.
+`frontend/lib/esm/config/conventions.json`, served at `/api/config` and shown on the Resources page.
 
 ## One deviation from v1.3
 

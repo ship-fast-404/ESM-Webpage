@@ -695,7 +695,7 @@ PATIENT_CASES: list[dict[str, Any]] = [
 
 def _count_fields(resources: list[dict[str, Any]]) -> int:
     """Evaluatable fields present, using the implementation's field catalogue."""
-    catalogue = json.loads((ROOT.parent / "backend/app/config/field_catalogue.json").read_text())["resource_types"]
+    catalogue = json.loads((ROOT.parent / "frontend/lib/esm/config/field_catalogue.json").read_text())["resource_types"]
 
     def present(node: Any, parts: list[str]) -> bool:
         if not parts:
@@ -766,13 +766,8 @@ def build_additional_emrs() -> int:
     """Twenty more synthetic patients as upload pairs (not listed in the Evaluation Lab's case library)."""
     from patients_extra import ADDITIONAL
 
-    try:                                                # scores for the index, when the engine is importable
-        import sys
-        sys.path.insert(0, str(ROOT.parent / "backend"))
-        from app.esm.esm_engine import evaluate
-        from app.models.result_models import CaseInfo
-    except Exception:                                   # noqa: BLE001 - the records are written either way
-        evaluate = None
+    # The engine is TypeScript now (frontend/lib/esm); score these pairs by uploading them in the Lab.
+    evaluate = None
 
     rows = []
     for spec in ADDITIONAL:
@@ -801,7 +796,7 @@ def build_additional_emrs() -> int:
         "deliberately built to be refused before scoring.", "",
         "| Folder | Patient | What the AI-generated record gets wrong | Result |", "| --- | --- | --- | --- |", *rows, "",
         "The SNOMED CT codes were written from memory and are marked `unverified` in the terminology subset",
-        "(`backend/app/config/terminology/snomed_subset.json`). Check them against an official release before any real use.", "",
+        "(`frontend/lib/esm/config/snomed_subset.json`). Check them against an official release before any real use.", "",
         "Regenerate with `python3 synthetic_dataset/build_dataset.py`.", ""]), encoding="utf-8")
     return len(rows)
 
@@ -810,7 +805,7 @@ def sync_terminology() -> int:
     """Add the concepts used by patients_extra to the terminology subset (all marked unverified). Idempotent."""
     from patients_extra import new_concepts
 
-    path = ROOT.parent / "backend/app/config/terminology/snomed_subset.json"
+    path = ROOT.parent / "frontend/lib/esm/config/snomed_subset.json"
     subset = json.loads(path.read_text(encoding="utf-8"))
     added = new_concepts({concept["code"] for concept in subset["concepts"]})
     if added:
@@ -879,7 +874,7 @@ def main() -> None:
         "notice": (f"All records are synthetic. Two cases are reconstructed from the ESM v1.3 white paper; {len(patient_cases)} "
                    "synthetic patients were written for the Evaluation Lab and have no published reference "
                    "score. None contains real patient information. Many SNOMED CT codes are "
-                   "unverified placeholders (see backend/app/config/terminology/snomed_subset.json)."),
+                   "unverified placeholders (see frontend/lib/esm/config/snomed_subset.json)."),
         "cases": cases,
     })
     print(f"Wrote {len(cases)} cases and {sum(len(c['variants']) for c in cases)} variants to {ROOT}")

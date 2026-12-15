@@ -1,7 +1,3 @@
-
-> esm-research-platform@1.3.0 test:e2e
-> node e2e/run.mjs
-
 PASS  desktop / loads  status=200
 PASS  desktop / no horizontal overflow  overflow=0
 PASS  desktop /methodology loads  status=200
@@ -168,7 +164,7 @@ PASS  zoom in enlarges page  900→1125
 PASS  jump-to reference → page 25  
 PASS  download link serves the PDF  [200,"%PDF-",1494005]
 PASS  open-in-new-tab link  
-PASS  importance tables loaded from backend  
+PASS  importance tables loaded from the API  
 PASS  resources holds only the two documents and the scores  
 PASS  mobile both PDFs render to canvas  [[644,910],[644,362],[300,150]]
 PASS  mobile page counts 26 and 13  
@@ -201,6 +197,5 @@ PASS  reduced motion: no content left at opacity 0  hidden=0
 PASS  reduced motion: scores shown immediately  
 PASS  first Tab reaches skip link  
 PASS  Tab order walks nav then hero CTAs  TANUH ESMEMR Similarity Metric | Overview | Methodology | Evaluation Lab | Open Review | Resources | Dark theme | Try a Case | Explore the Methodology | Try a Synthetic Case | CompatibilityGate | ResourceMatching
-
 199/199 passed
 console errors: 0
