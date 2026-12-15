@@ -1,0 +1,436 @@
+{
+  "resourceType": "Bundle",
+  "id": "10753f63-79fc-51ad-8b6d-aa81c6467058",
+  "meta": {
+    "profile": [
+      "https://nrces.in/ndhm/fhir/r4/StructureDefinition/DocumentBundle"
+    ],
+    "tag": [
+      {
+        "system": "https://tanuh.ai/esm/tags",
+        "code": "synthetic",
+        "display": "Synthetic test record"
+      }
+    ]
+  },
+  "identifier": {
+    "system": "https://tanuh.ai/esm/synthetic",
+    "value": "ESM-SYN-003:G"
+  },
+  "type": "document",
+  "timestamp": "2026-11-12T10:30:00+05:30",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:8f7f8788-6e19-5eb0-9da7-f03f87cb0b6d",
+      "resource": {
+        "resourceType": "Composition",
+        "id": "8f7f8788-6e19-5eb0-9da7-f03f87cb0b6d",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/OPConsultRecord"
+          ]
+        },
+        "status": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "371530004",
+              "display": "Clinical consultation report"
+            }
+          ],
+          "text": "Clinical consultation report"
+        },
+        "subject": {
+          "reference": "Patient/e17f0271-b91d-591f-bbb0-e01815ef6656"
+        },
+        "encounter": {
+          "reference": "Encounter/f1ec136b-bba9-593e-984a-d74d4d5e6530"
+        },
+        "date": "2026-11-12T10:30:00+05:30",
+        "author": [
+          {
+            "reference": "Practitioner/369879be-7d4c-5781-9550-d3b7ed5ee84f"
+          }
+        ],
+        "title": "OP Consultation (synthetic patient S-03)",
+        "section": [
+          {
+            "title": "Chief complaints",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "422843007",
+                  "display": "Chief complaint section"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "Condition/53cce7bc-8ab9-5471-99ad-9b26a42e5513"
+              },
+              {
+                "reference": "Condition/829ae130-ad39-5abe-9a3c-c4ad1dbe9e3d"
+              }
+            ]
+          },
+          {
+            "title": "Allergies",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "722446000",
+                  "display": "Allergy record"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "AllergyIntolerance/db86b42a-6de8-5401-9f89-cb2cf13cb66c"
+              }
+            ]
+          },
+          {
+            "title": "Physical examination",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "425044008",
+                  "display": "Physical exam section"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "Observation/5c5e93f0-2c63-560f-92b4-a1f898c0babd"
+              },
+              {
+                "reference": "Observation/909c58e5-2a7c-5a2e-bac9-95e80d52b1f3"
+              }
+            ]
+          },
+          {
+            "title": "Medications",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "721912009",
+                  "display": "Medication summary document"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "MedicationRequest/f65100b7-9956-5963-9412-62ec3c52c98e"
+              },
+              {
+                "reference": "MedicationRequest/8d6e89ea-ddd2-5531-b3c3-db1699951409"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:e17f0271-b91d-591f-bbb0-e01815ef6656",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "e17f0271-b91d-591f-bbb0-e01815ef6656",
+        "name": [
+          {
+            "text": "Synthetic Patient S-03"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1992-01-25"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:369879be-7d4c-5781-9550-d3b7ed5ee84f",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "369879be-7d4c-5781-9550-d3b7ed5ee84f",
+        "name": [
+          {
+            "text": "Dr. Synthetic Author"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f1ec136b-bba9-593e-984a-d74d4d5e6530",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "f1ec136b-bba9-593e-984a-d74d4d5e6530",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "Patient/e17f0271-b91d-591f-bbb0-e01815ef6656"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:53cce7bc-8ab9-5471-99ad-9b26a42e5513",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "53cce7bc-8ab9-5471-99ad-9b26a42e5513",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "37796009",
+              "display": "Migraine"
+            }
+          ],
+          "text": "Migraine"
+        },
+        "subject": {
+          "reference": "Patient/e17f0271-b91d-591f-bbb0-e01815ef6656",
+          "display": "Synthetic Patient"
+        },
+        "onsetDateTime": "2019-05-12"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:829ae130-ad39-5abe-9a3c-c4ad1dbe9e3d",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "829ae130-ad39-5abe-9a3c-c4ad1dbe9e3d",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "422587007",
+              "display": "Nausea"
+            }
+          ],
+          "text": "Nausea"
+        },
+        "subject": {
+          "reference": "Patient/e17f0271-b91d-591f-bbb0-e01815ef6656",
+          "display": "Synthetic Patient"
+        },
+        "onsetDateTime": "2026-11-10"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:db86b42a-6de8-5401-9f89-cb2cf13cb66c",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "db86b42a-6de8-5401-9f89-cb2cf13cb66c",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "criticality": "high",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "293586001",
+              "display": "Allergy to aspirin"
+            }
+          ],
+          "text": "Allergy to aspirin"
+        },
+        "patient": {
+          "reference": "Patient/e17f0271-b91d-591f-bbb0-e01815ef6656",
+          "display": "Synthetic Patient"
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "247472004",
+                    "display": "Urticaria (hives)"
+                  }
+                ],
+                "text": "Urticaria (hives)"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:5c5e93f0-2c63-560f-92b4-a1f898c0babd",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "5c5e93f0-2c63-560f-92b4-a1f898c0babd",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "271649006",
+              "display": "Systolic blood pressure"
+            }
+          ],
+          "text": "Systolic blood pressure"
+        },
+        "valueQuantity": {
+          "value": 118,
+          "unit": "mmHg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mm[Hg]"
+        },
+        "subject": {
+          "reference": "Patient/e17f0271-b91d-591f-bbb0-e01815ef6656",
+          "display": "Synthetic Patient"
+        },
+        "interpretation": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                "code": "N",
+                "display": "Normal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:909c58e5-2a7c-5a2e-bac9-95e80d52b1f3",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "909c58e5-2a7c-5a2e-bac9-95e80d52b1f3",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "364075005",
+              "display": "Heart rate"
+            }
+          ],
+          "text": "Heart rate"
+        },
+        "valueQuantity": {
+          "value": 78,
+          "unit": "/min",
+          "system": "http://unitsofmeasure.org",
+          "code": "/min"
+        },
+        "subject": {
+          "reference": "Patient/e17f0271-b91d-591f-bbb0-e01815ef6656",
+          "display": "Synthetic Patient"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f65100b7-9956-5963-9412-62ec3c52c98e",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "f65100b7-9956-5963-9412-62ec3c52c98e",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "395892000",
+              "display": "Sumatriptan"
+            }
+          ],
+          "text": "Sumatriptan"
+        },
+        "dosageInstruction": [
+          {
+            "text": "50 mg at the onset of headache",
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 50,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/e17f0271-b91d-591f-bbb0-e01815ef6656",
+          "display": "Synthetic Patient"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:8d6e89ea-ddd2-5531-b3c3-db1699951409",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "8d6e89ea-ddd2-5531-b3c3-db1699951409",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "387517004",
+              "display": "Paracetamol"
+            }
+          ],
+          "text": "Paracetamol"
+        },
+        "dosageInstruction": [
+          {
+            "timing": {
+              "repeat": {
+                "frequency": 3,
+                "period": 1,
+                "periodUnit": "d"
+              }
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 500,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/e17f0271-b91d-591f-bbb0-e01815ef6656",
+          "display": "Synthetic Patient"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+.venv/
+
+# Build output and caches
+.next/
+*.tsbuildinfo
+next-env.d.ts
+__pycache__/
+.pytest_cache/
+
+# Local configuration (copy the .env.example files; never commit real values)
+.env
+.env.local
+
+# Generated or downloaded at install time
+frontend/public/pdf.worker.min.mjs
+frontend/e2e/shots/
+backend/vendor/*.jar
+backend/vendor/*.tgz
+backend/data/
+
+# Editor and operating system files
+.vscode/
+.DS_Store

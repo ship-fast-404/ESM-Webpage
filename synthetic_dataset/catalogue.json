@@ -1,0 +1,1259 @@
+{
+  "dataset": "ESM synthetic evaluation cases",
+  "esm_version": "1.3",
+  "notice": "All records are synthetic. Two cases are reconstructed from the ESM v1.3 white paper; 25 synthetic patients were written for the Evaluation Lab and have no published reference score. None contains real patient information. Many SNOMED CT codes are unverified placeholders (see backend/app/config/terminology/snomed_subset.json).",
+  "cases": [
+    {
+      "case_id": "ESM-SYN-001",
+      "title": "Asthma review",
+      "artifact_type": "OPConsultRecord",
+      "group": "patient",
+      "patient": {
+        "id": "S-01",
+        "sex": "female",
+        "age": 28
+      },
+      "complexity": "Synthetic patient",
+      "status": "available",
+      "description": "One inhaler missed, oxygen saturation changed, one interpretation dropped.",
+      "provenance": "Written for the Evaluation Lab. Not from the white paper; no published reference score.",
+      "sections": 6,
+      "entities": 9,
+      "evaluatable_fields": 31,
+      "ground_truth_file": "ground_truth/ESM-SYN-001.json",
+      "variants": [
+        {
+          "variant_id": "ai-generated",
+          "title": "AI-generated record",
+          "perturbation_category": "Multiple errors",
+          "description": "One inhaler missed, oxygen saturation changed, one interpretation dropped.",
+          "expected_clinical_impact": "High - preventer therapy lost",
+          "file": "generated_variants/ESM-SYN-001/ai-generated.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": null,
+            "recall": null,
+            "esm": null,
+            "source": "No published reference value; the result is computed by this implementation."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "ESM-SYN-002",
+      "title": "Hypertension and hyperlipidaemia",
+      "artifact_type": "OPConsultRecord",
+      "group": "patient",
+      "patient": {
+        "id": "S-02",
+        "sex": "male",
+        "age": 58
+      },
+      "complexity": "Synthetic patient",
+      "status": "available",
+      "description": "Hypertension coded more generally (accepted), amlodipine dose doubled, one test fabricated.",
+      "provenance": "Written for the Evaluation Lab. Not from the white paper; no published reference score.",
+      "sections": 6,
+      "entities": 11,
+      "evaluatable_fields": 38,
+      "ground_truth_file": "ground_truth/ESM-SYN-002.json",
+      "variants": [
+        {
+          "variant_id": "ai-generated",
+          "title": "AI-generated record",
+          "perturbation_category": "Multiple errors",
+          "description": "Hypertension coded more generally (accepted), amlodipine dose doubled, one test fabricated.",
+          "expected_clinical_impact": "High - double dose prescribed",
+          "file": "generated_variants/ESM-SYN-002/ai-generated.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": null,
+            "recall": null,
+            "esm": null,
+            "source": "No published reference value; the result is computed by this implementation."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "ESM-SYN-003",
+      "title": "Migraine",
+      "artifact_type": "OPConsultRecord",
+      "group": "patient",
+      "patient": {
+        "id": "S-03",
+        "sex": "female",
+        "age": 34
+      },
+      "complexity": "Synthetic patient",
+      "status": "available",
+      "description": "Aspirin allergy marked inactive, paracetamol frequency missing, one complaint fabricated.",
+      "provenance": "Written for the Evaluation Lab. Not from the white paper; no published reference score.",
+      "sections": 4,
+      "entities": 7,
+      "evaluatable_fields": 27,
+      "ground_truth_file": "ground_truth/ESM-SYN-003.json",
+      "variants": [
+        {
+          "variant_id": "ai-generated",
+          "title": "AI-generated record",
+          "perturbation_category": "Multiple errors",
+          "description": "Aspirin allergy marked inactive, paracetamol frequency missing, one complaint fabricated.",
+          "expected_clinical_impact": "High - allergy may be ignored",
+          "file": "generated_variants/ESM-SYN-003/ai-generated.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": null,
+            "recall": null,
+            "esm": null,
+            "source": "No published reference value; the result is computed by this implementation."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "ESM-SYN-004",
+      "title": "Iron deficiency anaemia",
+      "artifact_type": "OPConsultRecord",
+      "group": "patient",
+      "patient": {
+        "id": "S-04",
+        "sex": "female",
+        "age": 24
+      },
+      "complexity": "Synthetic patient",
+      "status": "available",
+      "description": "Ferritin test missed, iron taken once instead of twice daily, heart rate and its interpretation changed.",
+      "provenance": "Written for the Evaluation Lab. Not from the white paper; no published reference score.",
+      "sections": 5,
+      "entities": 9,
+      "evaluatable_fields": 31,
+      "ground_truth_file": "ground_truth/ESM-SYN-004.json",
+      "variants": [
+        {
+          "variant_id": "ai-generated",
+          "title": "AI-generated record",
+          "perturbation_category": "Multiple errors",
+          "description": "Ferritin test missed, iron taken once instead of twice daily, heart rate and its interpretation changed.",
+          "expected_clinical_impact": "Moderate - under-treatment and a lost test",
+          "file": "generated_variants/ESM-SYN-004/ai-generated.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": null,
+            "recall": null,
+            "esm": null,
+            "source": "No published reference value; the result is computed by this implementation."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "ESM-SYN-005",
+      "title": "Childhood fever and cough",
+      "artifact_type": "OPConsultRecord",
+      "group": "patient",
+      "patient": {
+        "id": "S-05",
+        "sex": "male",
+        "age": 9
+      },
+      "complexity": "Synthetic patient",
+      "status": "available",
+      "description": "Temperature written in Fahrenheit instead of Celsius, penicillin allergy missed.",
+      "provenance": "Written for the Evaluation Lab. Not from the white paper; no published reference score.",
+      "sections": 5,
+      "entities": 10,
+      "evaluatable_fields": 35,
+      "ground_truth_file": "ground_truth/ESM-SYN-005.json",
+      "variants": [
+        {
+          "variant_id": "ai-generated",
+          "title": "AI-generated record",
+          "perturbation_category": "Missing entity",
+          "description": "Temperature written in Fahrenheit instead of Celsius, penicillin allergy missed.",
+          "expected_clinical_impact": "High - allergy hidden",
+          "file": "generated_variants/ESM-SYN-005/ai-generated.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": null,
+            "recall": null,
+            "esm": null,
+            "source": "No published reference value; the result is computed by this implementation."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "ESM-SYN-006",
+      "title": "Acid reflux",
+      "artifact_type": "OPConsultRecord",
+      "group": "patient",
+      "patient": {
+        "id": "S-06",
+        "sex": "male",
+        "age": 45
+      },
+      "complexity": "Synthetic patient",
+      "status": "available",
+      "description": "Entries in a different order and one extra detail added to body weight.",
+      "provenance": "Written for the Evaluation Lab. Not from the white paper; no published reference score.",
+      "sections": 4,
+      "entities": 6,
+      "evaluatable_fields": 20,
+      "ground_truth_file": "ground_truth/ESM-SYN-006.json",
+      "variants": [
+        {
+          "variant_id": "ai-generated",
+          "title": "AI-generated record",
+          "perturbation_category": "Baseline / near-correct record",
+          "description": "Entries in a different order and one extra detail added to body weight.",
+          "expected_clinical_impact": "Low",
+          "file": "generated_variants/ESM-SYN-006/ai-generated.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": null,
+            "recall": null,
+            "esm": null,
+            "source": "No published reference value; the result is computed by this implementation."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "ESM-SYN-007",
+      "title": "Knee osteoarthritis",
+      "artifact_type": "OPConsultRecord",
+      "group": "patient",
+      "patient": {
+        "id": "S-07",
+        "sex": "female",
+        "age": 67
+      },
+      "complexity": "Synthetic patient",
+      "status": "available",
+      "description": "Osteoarthritis coded more generally (accepted), hypertension filed under the wrong Section.",
+      "provenance": "Written for the Evaluation Lab. Not from the white paper; no published reference score.",
+      "sections": 6,
+      "entities": 10,
+      "evaluatable_fields": 32,
+      "ground_truth_file": "ground_truth/ESM-SYN-007.json",
+      "variants": [
+        {
+          "variant_id": "ai-generated",
+          "title": "AI-generated record",
+          "perturbation_category": "Incorrect Section placement",
+          "description": "Osteoarthritis coded more generally (accepted), hypertension filed under the wrong Section.",
+          "expected_clinical_impact": "Low-moderate - history misrepresented",
+          "file": "generated_variants/ESM-SYN-007/ai-generated.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": null,
+            "recall": null,
+            "esm": null,
+            "source": "No published reference value; the result is computed by this implementation."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "ESM-SYN-008",
+      "title": "Urinary tract infection",
+      "artifact_type": "OPConsultRecord",
+      "group": "patient",
+      "patient": {
+        "id": "S-08",
+        "sex": "female",
+        "age": 31
+      },
+      "complexity": "Synthetic patient",
+      "status": "available",
+      "description": "A different antibiotic prescribed, sulfonamide allergy downgraded from high to low risk.",
+      "provenance": "Written for the Evaluation Lab. Not from the white paper; no published reference score.",
+      "sections": 5,
+      "entities": 7,
+      "evaluatable_fields": 23,
+      "ground_truth_file": "ground_truth/ESM-SYN-008.json",
+      "variants": [
+        {
+          "variant_id": "ai-generated",
+          "title": "AI-generated record",
+          "perturbation_category": "Incorrect clinical concept",
+          "description": "A different antibiotic prescribed, sulfonamide allergy downgraded from high to low risk.",
+          "expected_clinical_impact": "High - wrong drug",
+          "file": "generated_variants/ESM-SYN-008/ai-generated.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": null,
+            "recall": null,
+            "esm": null,
+            "source": "No published reference value; the result is computed by this implementation."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "ESM-SYN-009",
+      "title": "Chronic kidney disease with diabetes",
+      "artifact_type": "OPConsultRecord",
+      "group": "patient",
+      "patient": {
+        "id": "S-09",
+        "sex": "male",
+        "age": 62
+      },
+      "complexity": "Synthetic patient",
+      "status": "available",
+      "description": "Kidney disease coded more generally (accepted), diabetes type wrong, metformin dose changed, one test missed, one interpretation dropped.",
+      "provenance": "Written for the Evaluation Lab. Not from the white paper; no published reference score.",
+      "sections": 6,
+      "entities": 13,
+      "evaluatable_fields": 44,
+      "ground_truth_file": "ground_truth/ESM-SYN-009.json",
+      "variants": [
+        {
+          "variant_id": "ai-generated",
+          "title": "AI-generated record",
+          "perturbation_category": "Multiple errors",
+          "description": "Kidney disease coded more generally (accepted), diabetes type wrong, metformin dose changed, one test missed, one interpretation dropped.",
+          "expected_clinical_impact": "High - wrong disease and dose",
+          "file": "generated_variants/ESM-SYN-009/ai-generated.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": null,
+            "recall": null,
+            "esm": null,
+            "source": "No published reference value; the result is computed by this implementation."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "ESM-SYN-010",
+      "title": "Depression with hypothyroidism",
+      "artifact_type": "OPConsultRecord",
+      "group": "patient",
+      "patient": {
+        "id": "S-10",
+        "sex": "female",
+        "age": 41
+      },
+      "complexity": "Synthetic patient",
+      "status": "available",
+      "description": "Same clinical content in a different order. Nothing is lost or added.",
+      "provenance": "Written for the Evaluation Lab. Not from the white paper; no published reference score.",
+      "sections": 5,
+      "entities": 8,
+      "evaluatable_fields": 25,
+      "ground_truth_file": "ground_truth/ESM-SYN-010.json",
+      "variants": [
+        {
+          "variant_id": "ai-generated",
+          "title": "AI-generated record",
+          "perturbation_category": "Baseline / near-correct record",
+          "description": "Same clinical content in a different order. Nothing is lost or added.",
+          "expected_clinical_impact": "None",
+          "file": "generated_variants/ESM-SYN-010/ai-generated.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": null,
+            "recall": null,
+            "esm": null,
+            "source": "No published reference value; the result is computed by this implementation."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "ESM-SYN-011",
+      "title": "Stable angina",
+      "artifact_type": "OPConsultRecord",
+      "group": "patient",
+      "patient": {
+        "id": "S-11",
+        "sex": "male",
+        "age": 61
+      },
+      "complexity": "Synthetic patient",
+      "status": "available",
+      "description": "Same content in a different order: angina coded more generally (accepted), the aspirin instruction reworded, the appointment time written in UTC.",
+      "provenance": "Written for the Evaluation Lab. Not from the white paper; no published reference score.",
+      "sections": 7,
+      "entities": 14,
+      "evaluatable_fields": 49,
+      "ground_truth_file": "ground_truth/ESM-SYN-011.json",
+      "variants": [
+        {
+          "variant_id": "ai-generated",
+          "title": "AI-generated record",
+          "perturbation_category": "Baseline / near-correct record",
+          "description": "Same content in a different order: angina coded more generally (accepted), the aspirin instruction reworded, the appointment time written in UTC.",
+          "expected_clinical_impact": "None",
+          "file": "generated_variants/ESM-SYN-011/ai-generated.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": null,
+            "recall": null,
+            "esm": null,
+            "source": "No published reference value; the result is computed by this implementation."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "ESM-SYN-012",
+      "title": "Heart failure",
+      "artifact_type": "OPConsultRecord",
+      "group": "patient",
+      "patient": {
+        "id": "S-12",
+        "sex": "female",
+        "age": 70
+      },
+      "complexity": "Synthetic patient",
+      "status": "available",
+      "description": "The furosemide prescription is missed.",
+      "provenance": "Written for the Evaluation Lab. Not from the white paper; no published reference score.",
+      "sections": 6,
+      "entities": 14,
+      "evaluatable_fields": 49,
+      "ground_truth_file": "ground_truth/ESM-SYN-012.json",
+      "variants": [
+        {
+          "variant_id": "ai-generated",
+          "title": "AI-generated record",
+          "perturbation_category": "Missing entity",
+          "description": "The furosemide prescription is missed.",
+          "expected_clinical_impact": "High - therapy gap",
+          "file": "generated_variants/ESM-SYN-012/ai-generated.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": null,
+            "recall": null,
+            "esm": null,
+            "source": "No published reference value; the result is computed by this implementation."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "ESM-SYN-013",
+      "title": "Epilepsy review",
+      "artifact_type": "OPConsultRecord",
+      "group": "patient",
+      "patient": {
+        "id": "S-13",
+        "sex": "male",
+        "age": 19
+      },
+      "complexity": "Synthetic patient",
+      "status": "available",
+      "description": "Levetiracetam written as 50 mg instead of 500 mg.",
+      "provenance": "Written for the Evaluation Lab. Not from the white paper; no published reference score.",
+      "sections": 6,
+      "entities": 9,
+      "evaluatable_fields": 29,
+      "ground_truth_file": "ground_truth/ESM-SYN-013.json",
+      "variants": [
+        {
+          "variant_id": "ai-generated",
+          "title": "AI-generated record",
+          "perturbation_category": "Quantity or dosage error",
+          "description": "Levetiracetam written as 50 mg instead of 500 mg.",
+          "expected_clinical_impact": "High - ten-fold under-dosing",
+          "file": "generated_variants/ESM-SYN-013/ai-generated.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": null,
+            "recall": null,
+            "esm": null,
+            "source": "No published reference value; the result is computed by this implementation."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "ESM-SYN-014",
+      "title": "Childhood gastroenteritis",
+      "artifact_type": "OPConsultRecord",
+      "group": "patient",
+      "patient": {
+        "id": "S-14",
+        "sex": "female",
+        "age": 4
+      },
+      "complexity": "Synthetic patient",
+      "status": "available",
+      "description": "A fever that the clinician did not record is added as a complaint.",
+      "provenance": "Written for the Evaluation Lab. Not from the white paper; no published reference score.",
+      "sections": 4,
+      "entities": 9,
+      "evaluatable_fields": 31,
+      "ground_truth_file": "ground_truth/ESM-SYN-014.json",
+      "variants": [
+        {
+          "variant_id": "ai-generated",
+          "title": "AI-generated record",
+          "perturbation_category": "Fabricated entity",
+          "description": "A fever that the clinician did not record is added as a complaint.",
+          "expected_clinical_impact": "Moderate - misleading record",
+          "file": "generated_variants/ESM-SYN-014/ai-generated.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": null,
+            "recall": null,
+            "esm": null,
+            "source": "No published reference value; the result is computed by this implementation."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "ESM-SYN-015",
+      "title": "Gout flare",
+      "artifact_type": "OPConsultRecord",
+      "group": "patient",
+      "patient": {
+        "id": "S-15",
+        "sex": "male",
+        "age": 52
+      },
+      "complexity": "Synthetic patient",
+      "status": "available",
+      "description": "Chronic kidney disease is filed under Chief complaints instead of Medical history.",
+      "provenance": "Written for the Evaluation Lab. Not from the white paper; no published reference score.",
+      "sections": 6,
+      "entities": 13,
+      "evaluatable_fields": 42,
+      "ground_truth_file": "ground_truth/ESM-SYN-015.json",
+      "variants": [
+        {
+          "variant_id": "ai-generated",
+          "title": "AI-generated record",
+          "perturbation_category": "Incorrect Section placement",
+          "description": "Chronic kidney disease is filed under Chief complaints instead of Medical history.",
+          "expected_clinical_impact": "Low-moderate - history misrepresented",
+          "file": "generated_variants/ESM-SYN-015/ai-generated.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": null,
+            "recall": null,
+            "esm": null,
+            "source": "No published reference value; the result is computed by this implementation."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "ESM-SYN-016",
+      "title": "Overactive thyroid",
+      "artifact_type": "OPConsultRecord",
+      "group": "patient",
+      "patient": {
+        "id": "S-16",
+        "sex": "female",
+        "age": 36
+      },
+      "complexity": "Synthetic patient",
+      "status": "available",
+      "description": "Hyperthyroidism recorded as hypothyroidism.",
+      "provenance": "Written for the Evaluation Lab. Not from the white paper; no published reference score.",
+      "sections": 5,
+      "entities": 10,
+      "evaluatable_fields": 34,
+      "ground_truth_file": "ground_truth/ESM-SYN-016.json",
+      "variants": [
+        {
+          "variant_id": "ai-generated",
+          "title": "AI-generated record",
+          "perturbation_category": "Incorrect clinical concept",
+          "description": "Hyperthyroidism recorded as hypothyroidism.",
+          "expected_clinical_impact": "High - opposite disease and therapy",
+          "file": "generated_variants/ESM-SYN-016/ai-generated.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": null,
+            "recall": null,
+            "esm": null,
+            "source": "No published reference value; the result is computed by this implementation."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "ESM-SYN-017",
+      "title": "Pneumonia",
+      "artifact_type": "OPConsultRecord",
+      "group": "patient",
+      "patient": {
+        "id": "S-17",
+        "sex": "male",
+        "age": 47
+      },
+      "complexity": "Synthetic patient",
+      "status": "available",
+      "description": "Penicillin allergy marked inactive.",
+      "provenance": "Written for the Evaluation Lab. Not from the white paper; no published reference score.",
+      "sections": 6,
+      "entities": 12,
+      "evaluatable_fields": 43,
+      "ground_truth_file": "ground_truth/ESM-SYN-017.json",
+      "variants": [
+        {
+          "variant_id": "ai-generated",
+          "title": "AI-generated record",
+          "perturbation_category": "Status or interpretation error",
+          "description": "Penicillin allergy marked inactive.",
+          "expected_clinical_impact": "High - allergy may be ignored",
+          "file": "generated_variants/ESM-SYN-017/ai-generated.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": null,
+            "recall": null,
+            "esm": null,
+            "source": "No published reference value; the result is computed by this implementation."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "ESM-SYN-018",
+      "title": "Chronic lung disease review",
+      "artifact_type": "OPConsultRecord",
+      "group": "patient",
+      "patient": {
+        "id": "S-18",
+        "sex": "male",
+        "age": 66
+      },
+      "complexity": "Synthetic patient",
+      "status": "available",
+      "description": "The Allergies Section is absent, so the two records cannot be compared.",
+      "provenance": "Written for the Evaluation Lab. Not from the white paper; no published reference score.",
+      "sections": 7,
+      "entities": 10,
+      "evaluatable_fields": 36,
+      "ground_truth_file": "ground_truth/ESM-SYN-018.json",
+      "variants": [
+        {
+          "variant_id": "ai-generated",
+          "title": "AI-generated record",
+          "perturbation_category": "Structural or compatibility error",
+          "description": "The Allergies Section is absent, so the two records cannot be compared.",
+          "expected_clinical_impact": "High - safety information lost",
+          "file": "generated_variants/ESM-SYN-018/ai-generated.json",
+          "expected": {
+            "gate": "NOT_COMPARABLE",
+            "blocking_code": "B6",
+            "source": "No published reference value; the result is computed by this implementation."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "ESM-SYN-019",
+      "title": "Atrial fibrillation",
+      "artifact_type": "OPConsultRecord",
+      "group": "patient",
+      "patient": {
+        "id": "S-19",
+        "sex": "female",
+        "age": 73
+      },
+      "complexity": "Synthetic patient",
+      "status": "available",
+      "description": "Warfarin, a medicine the patient already takes, is left out.",
+      "provenance": "Written for the Evaluation Lab. Not from the white paper; no published reference score.",
+      "sections": 6,
+      "entities": 12,
+      "evaluatable_fields": 38,
+      "ground_truth_file": "ground_truth/ESM-SYN-019.json",
+      "variants": [
+        {
+          "variant_id": "ai-generated",
+          "title": "AI-generated record",
+          "perturbation_category": "Missing entity",
+          "description": "Warfarin, a medicine the patient already takes, is left out.",
+          "expected_clinical_impact": "High - interaction checks miss a current drug",
+          "file": "generated_variants/ESM-SYN-019/ai-generated.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": null,
+            "recall": null,
+            "esm": null,
+            "source": "No published reference value; the result is computed by this implementation."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "ESM-SYN-020",
+      "title": "Diabetes with nerve pain",
+      "artifact_type": "OPConsultRecord",
+      "group": "patient",
+      "patient": {
+        "id": "S-20",
+        "sex": "male",
+        "age": 55
+      },
+      "complexity": "Synthetic patient",
+      "status": "available",
+      "description": "Sitagliptin missed, metformin written as 100 mg instead of 1000 mg, and a foot-swelling complaint fabricated.",
+      "provenance": "Written for the Evaluation Lab. Not from the white paper; no published reference score.",
+      "sections": 6,
+      "entities": 13,
+      "evaluatable_fields": 46,
+      "ground_truth_file": "ground_truth/ESM-SYN-020.json",
+      "variants": [
+        {
+          "variant_id": "ai-generated",
+          "title": "AI-generated record",
+          "perturbation_category": "Multiple errors",
+          "description": "Sitagliptin missed, metformin written as 100 mg instead of 1000 mg, and a foot-swelling complaint fabricated.",
+          "expected_clinical_impact": "High",
+          "file": "generated_variants/ESM-SYN-020/ai-generated.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": null,
+            "recall": null,
+            "esm": null,
+            "source": "No published reference value; the result is computed by this implementation."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "ESM-SYN-021",
+      "title": "Low back pain",
+      "artifact_type": "OPConsultRecord",
+      "group": "patient",
+      "patient": {
+        "id": "S-21",
+        "sex": "female",
+        "age": 44
+      },
+      "complexity": "Synthetic patient",
+      "status": "available",
+      "description": "The ibuprofen prescription appears twice.",
+      "provenance": "Written for the Evaluation Lab. Not from the white paper; no published reference score.",
+      "sections": 5,
+      "entities": 8,
+      "evaluatable_fields": 29,
+      "ground_truth_file": "ground_truth/ESM-SYN-021.json",
+      "variants": [
+        {
+          "variant_id": "ai-generated",
+          "title": "AI-generated record",
+          "perturbation_category": "Fabricated entity",
+          "description": "The ibuprofen prescription appears twice.",
+          "expected_clinical_impact": "Moderate - risk of double dosing",
+          "file": "generated_variants/ESM-SYN-021/ai-generated.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": null,
+            "recall": null,
+            "esm": null,
+            "source": "No published reference value; the result is computed by this implementation."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "ESM-SYN-022",
+      "title": "Dengue fever",
+      "artifact_type": "OPConsultRecord",
+      "group": "patient",
+      "patient": {
+        "id": "S-22",
+        "sex": "male",
+        "age": 26
+      },
+      "complexity": "Synthetic patient",
+      "status": "available",
+      "description": "Paracetamol 500 mg written as 0.5 g (units are compared as recorded), and a body site added to the blood pressure reading.",
+      "provenance": "Written for the Evaluation Lab. Not from the white paper; no published reference score.",
+      "sections": 5,
+      "entities": 10,
+      "evaluatable_fields": 34,
+      "ground_truth_file": "ground_truth/ESM-SYN-022.json",
+      "variants": [
+        {
+          "variant_id": "ai-generated",
+          "title": "AI-generated record",
+          "perturbation_category": "Quantity or dosage error",
+          "description": "Paracetamol 500 mg written as 0.5 g (units are compared as recorded), and a body site added to the blood pressure reading.",
+          "expected_clinical_impact": "Low - same dose in another unit",
+          "file": "generated_variants/ESM-SYN-022/ai-generated.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": null,
+            "recall": null,
+            "esm": null,
+            "source": "No published reference value; the result is computed by this implementation."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "ESM-SYN-023",
+      "title": "Anxiety",
+      "artifact_type": "OPConsultRecord",
+      "group": "patient",
+      "patient": {
+        "id": "S-23",
+        "sex": "female",
+        "age": 29
+      },
+      "complexity": "Synthetic patient",
+      "status": "available",
+      "description": "Anxiety coded more specifically than the clinician recorded (not accepted), and the sertraline instruction left empty.",
+      "provenance": "Written for the Evaluation Lab. Not from the white paper; no published reference score.",
+      "sections": 4,
+      "entities": 8,
+      "evaluatable_fields": 30,
+      "ground_truth_file": "ground_truth/ESM-SYN-023.json",
+      "variants": [
+        {
+          "variant_id": "ai-generated",
+          "title": "AI-generated record",
+          "perturbation_category": "Incorrect clinical concept",
+          "description": "Anxiety coded more specifically than the clinician recorded (not accepted), and the sertraline instruction left empty.",
+          "expected_clinical_impact": "Moderate - a diagnosis the evidence does not support",
+          "file": "generated_variants/ESM-SYN-023/ai-generated.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": null,
+            "recall": null,
+            "esm": null,
+            "source": "No published reference value; the result is computed by this implementation."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "ESM-SYN-024",
+      "title": "Childhood ear infection",
+      "artifact_type": "OPConsultRecord",
+      "group": "patient",
+      "patient": {
+        "id": "S-24",
+        "sex": "male",
+        "age": 6
+      },
+      "complexity": "Synthetic patient",
+      "status": "available",
+      "description": "Penicillin allergy dropped while the Allergies Section is kept empty; the paracetamol frequency written as text instead of structured timing.",
+      "provenance": "Written for the Evaluation Lab. Not from the white paper; no published reference score.",
+      "sections": 5,
+      "entities": 9,
+      "evaluatable_fields": 32,
+      "ground_truth_file": "ground_truth/ESM-SYN-024.json",
+      "variants": [
+        {
+          "variant_id": "ai-generated",
+          "title": "AI-generated record",
+          "perturbation_category": "Missing entity",
+          "description": "Penicillin allergy dropped while the Allergies Section is kept empty; the paracetamol frequency written as text instead of structured timing.",
+          "expected_clinical_impact": "High - allergy hidden",
+          "file": "generated_variants/ESM-SYN-024/ai-generated.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": null,
+            "recall": null,
+            "esm": null,
+            "source": "No published reference value; the result is computed by this implementation."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "ESM-SYN-025",
+      "title": "Enlarged prostate",
+      "artifact_type": "OPConsultRecord",
+      "group": "patient",
+      "patient": {
+        "id": "S-25",
+        "sex": "male",
+        "age": 68
+      },
+      "complexity": "Synthetic patient",
+      "status": "available",
+      "description": "The Medications Section points to a prescription that is not in the file, so the two records cannot be compared.",
+      "provenance": "Written for the Evaluation Lab. Not from the white paper; no published reference score.",
+      "sections": 6,
+      "entities": 10,
+      "evaluatable_fields": 33,
+      "ground_truth_file": "ground_truth/ESM-SYN-025.json",
+      "variants": [
+        {
+          "variant_id": "ai-generated",
+          "title": "AI-generated record",
+          "perturbation_category": "Structural or compatibility error",
+          "description": "The Medications Section points to a prescription that is not in the file, so the two records cannot be compared.",
+          "expected_clinical_impact": "Not scored",
+          "file": "generated_variants/ESM-SYN-025/ai-generated.json",
+          "expected": {
+            "gate": "NOT_COMPARABLE",
+            "blocking_code": "B3",
+            "source": "No published reference value; the result is computed by this implementation."
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "ESM-RUN-001",
+      "title": "Type 2 diabetes follow-up - the v1.3 running example",
+      "artifact_type": "OPConsultRecord",
+      "complexity": "Introductory",
+      "status": "available",
+      "description": "The worked example from the white paper and presentation: three Sections, four ground-truth entities, with a generic code, a fabricated complaint, a missed prescription and four field-level errors.",
+      "provenance": "Reconstructed from White Paper Figure 3 and Tables 3b-3g (pp. 5-10); Presentation slides 6-11.",
+      "sections": 3,
+      "entities": 4,
+      "evaluatable_fields": 14,
+      "ground_truth_file": "ground_truth/ESM-RUN-001.json",
+      "variants": [
+        {
+          "variant_id": "worked-example",
+          "title": "Worked example (AI-generated record A)",
+          "perturbation_category": "Multiple errors",
+          "description": "Diabetes coded generically, Foot swelling fabricated, Glimepiride missed; wrong clinicalStatus, wrong interpretation, added bodySite, ten-fold dose error, timing missing.",
+          "expected_clinical_impact": "Illustrative",
+          "file": "generated_variants/ESM-RUN-001/worked-example.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": 0.458,
+            "recall": 0.458,
+            "esm": 0.458,
+            "source": "White Paper Table 3g, p. 10; Presentation slide 11 (ESM reported as 0.46)"
+          }
+        }
+      ],
+      "group": "paper"
+    },
+    {
+      "case_id": "ESM-A3-001",
+      "title": "Diabetes, hypertension and hypothyroidism review - sensitivity baseline",
+      "artifact_type": "OPConsultRecord",
+      "complexity": "Comprehensive",
+      "status": "available",
+      "description": "The synthetic baseline used for the white paper's sensitivity analysis: seven Sections, 12 entities and 42 evaluatable fields, with one controlled flaw per generated variant.",
+      "provenance": "Reconstructed from White Paper Appendix A3, Tables A3.1-A3.5 (pp. 18-22).",
+      "sections": 7,
+      "entities": 12,
+      "evaluatable_fields": 42,
+      "ground_truth_file": "ground_truth/ESM-A3-001.json",
+      "variants": [
+        {
+          "variant_id": "baseline",
+          "title": "Baseline gold standard",
+          "perturbation_category": "Baseline / near-correct record",
+          "description": "None - identical clinical content with different resource ids.",
+          "expected_clinical_impact": "Optimal; records equivalent",
+          "file": "generated_variants/ESM-A3-001/baseline.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": 1.0,
+            "recall": 1.0,
+            "esm": 1.0,
+            "source": "White Paper Table A3.2, p. 19"
+          }
+        },
+        {
+          "variant_id": "A-representational-drift",
+          "title": "A · Representational drift",
+          "perturbation_category": "Baseline / near-correct record",
+          "description": "Entries reordered; dosage text paraphrased; diabetes coded generically; appointment time written in UTC.",
+          "expected_clinical_impact": "None",
+          "file": "generated_variants/ESM-A3-001/A-representational-drift.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": 1.0,
+            "recall": 1.0,
+            "esm": 1.0,
+            "source": "White Paper Table A3.2, p. 19"
+          }
+        },
+        {
+          "variant_id": "B-critical-omission",
+          "title": "B · Critical omission",
+          "perturbation_category": "Missing entity",
+          "description": "Glimepiride prescription missing (Medications 5 × MedicationRequest 4).",
+          "expected_clinical_impact": "High - therapy gap",
+          "file": "generated_variants/ESM-A3-001/B-critical-omission.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": 1.0,
+            "recall": 0.897,
+            "esm": 0.946,
+            "source": "White Paper Table A3.2, p. 19"
+          }
+        },
+        {
+          "variant_id": "C-dose-error",
+          "title": "C · Dose error",
+          "perturbation_category": "Quantity or dosage error",
+          "description": "Metformin 50 mg instead of 500 mg.",
+          "expected_clinical_impact": "High - ten-fold under-dosing",
+          "file": "generated_variants/ESM-A3-001/C-dose-error.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": 0.983,
+            "recall": 0.983,
+            "esm": 0.983,
+            "source": "White Paper Table A3.2, p. 19"
+          }
+        },
+        {
+          "variant_id": "D-fabrication",
+          "title": "D · Fabrication",
+          "perturbation_category": "Fabricated entity",
+          "description": "Unsupported complaint (Foot swelling) added (Chief complaints 4 × Condition 5).",
+          "expected_clinical_impact": "Moderate - misleading record",
+          "file": "generated_variants/ESM-A3-001/D-fabrication.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": 0.907,
+            "recall": 1.0,
+            "esm": 0.951,
+            "source": "White Paper Table A3.2, p. 19"
+          }
+        },
+        {
+          "variant_id": "E-misfiling",
+          "title": "E · Misfiling",
+          "perturbation_category": "Incorrect Section placement",
+          "description": "Hypertension filed under Chief complaints instead of Medical history.",
+          "expected_clinical_impact": "Low-moderate - content findable but misrepresented",
+          "file": "generated_variants/ESM-A3-001/E-misfiling.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": 0.899,
+            "recall": 0.923,
+            "esm": 0.911,
+            "source": "White Paper Table A3.2, p. 19"
+          }
+        },
+        {
+          "variant_id": "F-wrong-concept",
+          "title": "F · Wrong concept",
+          "perturbation_category": "Incorrect clinical concept",
+          "description": "Type 1 instead of Type 2 diabetes.",
+          "expected_clinical_impact": "High - different disease and therapy",
+          "file": "generated_variants/ESM-A3-001/F-wrong-concept.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": 0.897,
+            "recall": 0.897,
+            "esm": 0.897,
+            "source": "White Paper Table A3.2, p. 19"
+          }
+        },
+        {
+          "variant_id": "G-status-error",
+          "title": "G · Status error",
+          "perturbation_category": "Status or interpretation error",
+          "description": "Penicillin allergy marked inactive (Allergies 2 × AllergyIntolerance 5).",
+          "expected_clinical_impact": "High - allergy may be ignored",
+          "file": "generated_variants/ESM-A3-001/G-status-error.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": 0.987,
+            "recall": 0.987,
+            "esm": 0.987,
+            "source": "White Paper Table A3.2, p. 19"
+          }
+        },
+        {
+          "variant_id": "H-missing-section",
+          "title": "H · Missing Section",
+          "perturbation_category": "Structural or compatibility error",
+          "description": "Allergies Section absent.",
+          "expected_clinical_impact": "High - safety information lost",
+          "file": "generated_variants/ESM-A3-001/H-missing-section.json",
+          "expected": {
+            "gate": "NOT_COMPARABLE",
+            "blocking_code": "B6",
+            "source": "White Paper Table A3.2, p. 19"
+          }
+        },
+        {
+          "variant_id": "I-current-medication-omitted",
+          "title": "I · Current medication omitted",
+          "perturbation_category": "Missing entity",
+          "description": "Levothyroxine statement missing (Medications 5 × MedicationStatement 5).",
+          "expected_clinical_impact": "High - interaction checks miss a current drug",
+          "file": "generated_variants/ESM-A3-001/I-current-medication-omitted.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": 1.0,
+            "recall": 0.871,
+            "esm": 0.931,
+            "source": "White Paper Table A3.2, p. 19"
+          }
+        },
+        {
+          "variant_id": "BCD-combined",
+          "title": "B + C + D",
+          "perturbation_category": "Multiple errors",
+          "description": "Omission, dose error and fabrication together.",
+          "expected_clinical_impact": "High",
+          "file": "generated_variants/ESM-A3-001/BCD-combined.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": 0.88,
+            "recall": 0.88,
+            "esm": 0.88,
+            "source": "White Paper Table A3.2, p. 19"
+          }
+        },
+        {
+          "variant_id": "X1-duplicate-prescription",
+          "title": "X1 · Duplicated prescription",
+          "perturbation_category": "Fabricated entity",
+          "description": "Copy-pasted duplicate Metformin prescription; one copy is matched, the duplicate has no partner.",
+          "expected_clinical_impact": "Precision only",
+          "file": "generated_variants/ESM-A3-001/X1-duplicate-prescription.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": null,
+            "recall": null,
+            "esm": 0.951,
+            "source": "White Paper Table A3.3, p. 20"
+          }
+        },
+        {
+          "variant_id": "X2-empty-field",
+          "title": "X2 · Empty field value",
+          "perturbation_category": "Field deletion",
+          "description": "dosageInstruction.text is an empty string; empty is treated as absent.",
+          "expected_clinical_impact": "Recall only",
+          "file": "generated_variants/ESM-A3-001/X2-empty-field.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": null,
+            "recall": null,
+            "esm": 0.991,
+            "source": "White Paper Table A3.3, p. 20"
+          }
+        },
+        {
+          "variant_id": "X3-over-specific-code",
+          "title": "X3 · Over-specific code",
+          "perturbation_category": "Incorrect clinical concept",
+          "description": "Neuropathy due to T2DM coded where the ground truth says T2DM; more specific than the evidence.",
+          "expected_clinical_impact": "One miss plus one fabrication",
+          "file": "generated_variants/ESM-A3-001/X3-over-specific-code.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": null,
+            "recall": null,
+            "esm": 0.897,
+            "source": "White Paper Table A3.3, p. 20"
+          }
+        },
+        {
+          "variant_id": "X4-extra-field",
+          "title": "X4 · Extra field",
+          "perturbation_category": "Field insertion",
+          "description": "bodySite added on Body weight; not in the ground truth.",
+          "expected_clinical_impact": "Precision only",
+          "file": "generated_variants/ESM-A3-001/X4-extra-field.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": null,
+            "recall": null,
+            "esm": 0.987,
+            "source": "White Paper Table A3.3, p. 20"
+          }
+        },
+        {
+          "variant_id": "X5-unit-recorded-differently",
+          "title": "X5 · Unit recorded differently",
+          "perturbation_category": "Quantity or dosage error",
+          "description": "Metformin 500 mg written as 0.5 g; units are compared as recorded, with no conversion.",
+          "expected_clinical_impact": "Substitution; Precision and Recall",
+          "file": "generated_variants/ESM-A3-001/X5-unit-recorded-differently.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": null,
+            "recall": null,
+            "esm": 0.983,
+            "source": "White Paper Table A3.3, p. 20"
+          }
+        },
+        {
+          "variant_id": "X6-allergy-omitted",
+          "title": "X6 · Allergy omitted",
+          "perturbation_category": "Missing entity",
+          "description": "Penicillin allergy dropped while the Allergies Section is kept (empty).",
+          "expected_clinical_impact": "Safety-critical entity hidden by a low Section score (OQ10)",
+          "file": "generated_variants/ESM-A3-001/X6-allergy-omitted.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": null,
+            "recall": null,
+            "esm": 0.974,
+            "source": "White Paper Appendix A3, p. 20"
+          }
+        },
+        {
+          "variant_id": "X7-timing-as-text",
+          "title": "X7 · Timing as text",
+          "perturbation_category": "Baseline / near-correct record",
+          "description": "Glimepiride frequency written as dosage text instead of structured timing; collapsed and compared as a whole.",
+          "expected_clinical_impact": "None (same content at a coarser structure, OQ4)",
+          "file": "generated_variants/ESM-A3-001/X7-timing-as-text.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": 1.0,
+            "recall": 1.0,
+            "esm": 1.0,
+            "source": "White Paper Table A3.5, p. 22 (expected: no change)"
+          }
+        },
+        {
+          "variant_id": "X8-uncoded-entity",
+          "title": "X8 · Uncoded entity",
+          "perturbation_category": "Incorrect clinical concept",
+          "description": "Burning sensation in feet carries text only and no SNOMED CT code; M1 is NOT COMPUTABLE.",
+          "expected_clinical_impact": "Entity left unmatched and logged (OQ5)",
+          "file": "generated_variants/ESM-A3-001/X8-uncoded-entity.json",
+          "expected": {
+            "gate": "PASS",
+            "precision": null,
+            "recall": null,
+            "esm": null,
+            "source": "White Paper Table A3.5, p. 22 (no numeric value published)"
+          }
+        },
+        {
+          "variant_id": "X9-unresolvable-reference",
+          "title": "X9 · Unresolvable reference",
+          "perturbation_category": "Structural or compatibility error",
+          "description": "Medications points to MedicationRequest/123, which is not in the Bundle.",
+          "expected_clinical_impact": "Not scored",
+          "file": "generated_variants/ESM-A3-001/X9-unresolvable-reference.json",
+          "expected": {
+            "gate": "NOT_COMPARABLE",
+            "blocking_code": "B3",
+            "source": "White Paper 3.2.2 edge cases, p. 5"
+          }
+        },
+        {
+          "variant_id": "X10-unparseable-json",
+          "title": "X10 · Unparseable JSON",
+          "perturbation_category": "Structural or compatibility error",
+          "description": "The generated file is truncated mid-document.",
+          "expected_clinical_impact": "Not scored",
+          "file": "generated_variants/ESM-A3-001/X10-unparseable-json.json",
+          "expected": {
+            "gate": "NOT_COMPARABLE",
+            "blocking_code": "B1",
+            "source": "White Paper Table A3.5, p. 22"
+          }
+        }
+      ],
+      "group": "paper"
+    }
+  ]
+}

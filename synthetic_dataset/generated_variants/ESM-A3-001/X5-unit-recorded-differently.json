@@ -1,0 +1,639 @@
+{
+  "resourceType": "Bundle",
+  "id": "63d3177e-139b-599e-af06-39b9e49dced6",
+  "meta": {
+    "profile": [
+      "https://nrces.in/ndhm/fhir/r4/StructureDefinition/DocumentBundle"
+    ],
+    "tag": [
+      {
+        "system": "https://tanuh.ai/esm/tags",
+        "code": "synthetic",
+        "display": "Synthetic test record"
+      }
+    ]
+  },
+  "identifier": {
+    "system": "https://tanuh.ai/esm/synthetic",
+    "value": "ESM-A3-001:X5"
+  },
+  "type": "document",
+  "timestamp": "2026-11-12T10:30:00+05:30",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:0ed245e8-6cbe-5587-b308-c6fc1754d2ab",
+      "resource": {
+        "resourceType": "Composition",
+        "id": "0ed245e8-6cbe-5587-b308-c6fc1754d2ab",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/OPConsultRecord"
+          ]
+        },
+        "status": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "371530004",
+              "display": "Clinical consultation report"
+            }
+          ],
+          "text": "Clinical consultation report"
+        },
+        "subject": {
+          "reference": "Patient/e491ee24-16f6-51d2-855b-1e1b51ddbd23"
+        },
+        "encounter": {
+          "reference": "Encounter/e9d58701-6fbc-5251-b05f-5e1f179ecb5f"
+        },
+        "date": "2026-11-12T10:30:00+05:30",
+        "author": [
+          {
+            "reference": "Practitioner/d4e441dc-799a-5dad-9cb2-9a0e7c58a94c"
+          }
+        ],
+        "title": "OP Consultation (synthetic A3 baseline)",
+        "section": [
+          {
+            "title": "Chief complaints",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "422843007",
+                  "display": "Chief complaint section"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "Condition/6a3c418e-8c9e-58cd-9e74-1752ff30ea8e"
+              },
+              {
+                "reference": "Condition/7ecb331c-f161-53e8-954e-7ecfb5af4393"
+              }
+            ]
+          },
+          {
+            "title": "Medical history",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "371529009",
+                  "display": "History and physical report"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "Condition/5a1b594d-aef9-547a-944b-40ad965f9549"
+              },
+              {
+                "reference": "Condition/4826aa6e-c846-51ee-ba74-b2e35849a838"
+              }
+            ]
+          },
+          {
+            "title": "Allergies",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "722446000",
+                  "display": "Allergy record"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "AllergyIntolerance/eaf02be5-ceee-54c1-a48e-76a6e1022cd6"
+              }
+            ]
+          },
+          {
+            "title": "Physical examination",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "425044008",
+                  "display": "Physical exam section"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "Observation/011c6cf2-5759-5d0d-88f0-8f4ce619369a"
+              },
+              {
+                "reference": "Observation/9669347d-7fed-5610-8744-d46eb85b594e"
+              }
+            ]
+          },
+          {
+            "title": "Medications",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "721912009",
+                  "display": "Medication summary document"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "MedicationRequest/2821fc4d-ecf4-536c-8c4a-b487ae3e802c"
+              },
+              {
+                "reference": "MedicationRequest/2664cd20-6925-5197-9ed0-394033d08ee5"
+              },
+              {
+                "reference": "MedicationStatement/8304ac22-74f0-5ab3-be93-7d24540c5de1"
+              }
+            ]
+          },
+          {
+            "title": "Investigation advice",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "721963009",
+                  "display": "Order document"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "ServiceRequest/23418182-7366-58c5-a68d-01d84aa1d0c7"
+              }
+            ]
+          },
+          {
+            "title": "Follow up",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "736271009",
+                  "display": "Outpatient care plan"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "Appointment/a934640c-c97a-5ae3-a288-c41f429457d7"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:e491ee24-16f6-51d2-855b-1e1b51ddbd23",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "e491ee24-16f6-51d2-855b-1e1b51ddbd23",
+        "name": [
+          {
+            "text": "Synthetic Patient"
+          }
+        ],
+        "gender": "unknown"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d4e441dc-799a-5dad-9cb2-9a0e7c58a94c",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "d4e441dc-799a-5dad-9cb2-9a0e7c58a94c",
+        "name": [
+          {
+            "text": "Dr. Synthetic Author"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:e9d58701-6fbc-5251-b05f-5e1f179ecb5f",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "e9d58701-6fbc-5251-b05f-5e1f179ecb5f",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "Patient/e491ee24-16f6-51d2-855b-1e1b51ddbd23"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:6a3c418e-8c9e-58cd-9e74-1752ff30ea8e",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "6a3c418e-8c9e-58cd-9e74-1752ff30ea8e",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "44054006",
+              "display": "Type 2 diabetes mellitus"
+            }
+          ],
+          "text": "Type 2 diabetes mellitus"
+        },
+        "subject": {
+          "reference": "Patient/e491ee24-16f6-51d2-855b-1e1b51ddbd23",
+          "display": "Synthetic Patient"
+        },
+        "onsetDateTime": "2017-08-23"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:7ecb331c-f161-53e8-954e-7ecfb5af4393",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "7ecb331c-f161-53e8-954e-7ecfb5af4393",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "90673000",
+              "display": "Burning sensation in feet"
+            }
+          ],
+          "text": "Burning sensation in feet"
+        },
+        "subject": {
+          "reference": "Patient/e491ee24-16f6-51d2-855b-1e1b51ddbd23",
+          "display": "Synthetic Patient"
+        },
+        "onsetDateTime": "2026-10-02"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:5a1b594d-aef9-547a-944b-40ad965f9549",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "5a1b594d-aef9-547a-944b-40ad965f9549",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "59621000",
+              "display": "Essential hypertension"
+            }
+          ],
+          "text": "Essential hypertension"
+        },
+        "subject": {
+          "reference": "Patient/e491ee24-16f6-51d2-855b-1e1b51ddbd23",
+          "display": "Synthetic Patient"
+        },
+        "onsetDateTime": "2019-03-11"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:4826aa6e-c846-51ee-ba74-b2e35849a838",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "4826aa6e-c846-51ee-ba74-b2e35849a838",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "40930008",
+              "display": "Hypothyroidism"
+            }
+          ],
+          "text": "Hypothyroidism"
+        },
+        "subject": {
+          "reference": "Patient/e491ee24-16f6-51d2-855b-1e1b51ddbd23",
+          "display": "Synthetic Patient"
+        },
+        "onsetDateTime": "2015-06-01"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:eaf02be5-ceee-54c1-a48e-76a6e1022cd6",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "eaf02be5-ceee-54c1-a48e-76a6e1022cd6",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "criticality": "high",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "91936005",
+              "display": "Allergy to penicillin"
+            }
+          ],
+          "text": "Allergy to penicillin"
+        },
+        "patient": {
+          "reference": "Patient/e491ee24-16f6-51d2-855b-1e1b51ddbd23",
+          "display": "Synthetic Patient"
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "coding": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "247472004",
+                    "display": "Urticaria (hives)"
+                  }
+                ],
+                "text": "Urticaria (hives)"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:011c6cf2-5759-5d0d-88f0-8f4ce619369a",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "011c6cf2-5759-5d0d-88f0-8f4ce619369a",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "271649006",
+              "display": "Systolic blood pressure"
+            }
+          ],
+          "text": "Systolic blood pressure"
+        },
+        "valueQuantity": {
+          "value": 148,
+          "unit": "mmHg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mm[Hg]"
+        },
+        "subject": {
+          "reference": "Patient/e491ee24-16f6-51d2-855b-1e1b51ddbd23",
+          "display": "Synthetic Patient"
+        },
+        "interpretation": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                "code": "H",
+                "display": "High"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:9669347d-7fed-5610-8744-d46eb85b594e",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "9669347d-7fed-5610-8744-d46eb85b594e",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "27113001",
+              "display": "Body weight"
+            }
+          ],
+          "text": "Body weight"
+        },
+        "valueQuantity": {
+          "value": 82,
+          "unit": "kg",
+          "system": "http://unitsofmeasure.org",
+          "code": "kg"
+        },
+        "subject": {
+          "reference": "Patient/e491ee24-16f6-51d2-855b-1e1b51ddbd23",
+          "display": "Synthetic Patient"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:2821fc4d-ecf4-536c-8c4a-b487ae3e802c",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "2821fc4d-ecf4-536c-8c4a-b487ae3e802c",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "109081006",
+              "display": "Metformin"
+            }
+          ],
+          "text": "Metformin"
+        },
+        "dosageInstruction": [
+          {
+            "text": "500 mg twice daily after meals",
+            "timing": {
+              "repeat": {
+                "frequency": 2,
+                "period": 1,
+                "periodUnit": "d"
+              }
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 0.5,
+                  "unit": "g",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "g"
+                }
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/e491ee24-16f6-51d2-855b-1e1b51ddbd23",
+          "display": "Synthetic Patient"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:2664cd20-6925-5197-9ed0-394033d08ee5",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "2664cd20-6925-5197-9ed0-394033d08ee5",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "325259007",
+              "display": "Glimepiride"
+            }
+          ],
+          "text": "Glimepiride"
+        },
+        "dosageInstruction": [
+          {
+            "timing": {
+              "repeat": {
+                "frequency": 1,
+                "period": 1,
+                "periodUnit": "d"
+              }
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 1,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/e491ee24-16f6-51d2-855b-1e1b51ddbd23",
+          "display": "Synthetic Patient"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:8304ac22-74f0-5ab3-be93-7d24540c5de1",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "8304ac22-74f0-5ab3-be93-7d24540c5de1",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "768532006",
+              "display": "Levothyroxine"
+            }
+          ],
+          "text": "Levothyroxine"
+        },
+        "subject": {
+          "reference": "Patient/e491ee24-16f6-51d2-855b-1e1b51ddbd23",
+          "display": "Synthetic Patient"
+        },
+        "dosage": [
+          {
+            "text": "50 mcg once daily before breakfast"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:23418182-7366-58c5-a68d-01d84aa1d0c7",
+      "resource": {
+        "resourceType": "ServiceRequest",
+        "id": "23418182-7366-58c5-a68d-01d84aa1d0c7",
+        "status": "active",
+        "intent": "order",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "43396009",
+              "display": "HbA1c measurement"
+            }
+          ],
+          "text": "HbA1c measurement"
+        },
+        "subject": {
+          "reference": "Patient/e491ee24-16f6-51d2-855b-1e1b51ddbd23",
+          "display": "Synthetic Patient"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:a934640c-c97a-5ae3-a288-c41f429457d7",
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "a934640c-c97a-5ae3-a288-c41f429457d7",
+        "status": "booked",
+        "serviceType": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "185389009",
+                "display": "Follow-up visit"
+              }
+            ],
+            "text": "Follow-up visit"
+          }
+        ],
+        "start": "2027-01-12T10:00:00+05:30",
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/e491ee24-16f6-51d2-855b-1e1b51ddbd23",
+              "display": "Synthetic Patient"
+            },
+            "status": "accepted"
+          }
+        ]
+      }
+    }
+  ]
+}

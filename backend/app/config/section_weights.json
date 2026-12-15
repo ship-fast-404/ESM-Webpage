@@ -1,0 +1,27 @@
+{
+  "esm_version": "1.3",
+  "status": "proposed",
+  "artifact": "OPConsultRecord",
+  "provenance": {
+    "document": "ESM White Paper v1.3",
+    "table": "Table 5. OPConsultRecord Section importance scores",
+    "page": 11,
+    "also_in": "Presentation v1.3, slide 12",
+    "typical_resource_types_from": "White Paper Appendix A8, Table A8.1 (page 25)",
+    "section_codes_note": "SNOMED CT section codes are implementation aids taken from the ABDM FHIR IG; they are NOT part of the white paper and are used only to recognise a Section when its title is spelled differently."
+  },
+  "sections": [
+    {"key": "medications", "title": "Medications", "weight": 5, "codes": ["721912009"], "aliases": ["medication", "medication summary"], "typical_resource_types": ["MedicationStatement", "MedicationRequest"], "rationale": "Highest direct patient-safety exposure."},
+    {"key": "chief_complaints", "title": "Chief complaints", "weight": 4, "codes": ["422843007"], "aliases": ["chief complaint", "chief complaint section"], "typical_resource_types": ["Condition"], "rationale": "The reason for the visit; frames the whole encounter."},
+    {"key": "physical_examination", "title": "Physical examination", "weight": 4, "codes": ["425044008"], "aliases": ["physical exam", "physical exam section"], "typical_resource_types": ["Observation"], "rationale": "Objective findings and vital signs used for decisions."},
+    {"key": "investigation_advice", "title": "Investigation advice", "weight": 4, "codes": ["721963009"], "aliases": ["order document", "investigations advice"], "typical_resource_types": ["ServiceRequest"], "rationale": "Orders that must be carried out for diagnosis to proceed."},
+    {"key": "procedure", "title": "Procedure", "weight": 4, "codes": ["371525003"], "aliases": ["procedures", "clinical procedure report"], "typical_resource_types": ["Procedure"], "rationale": "Interventions performed or planned."},
+    {"key": "medical_history", "title": "Medical history", "weight": 3, "codes": ["371529009"], "aliases": ["history and physical report", "past medical history"], "typical_resource_types": ["Condition", "Procedure"], "rationale": "Important context; often already known from prior records."},
+    {"key": "document_reference", "title": "Document reference", "weight": 3, "codes": ["371530004"], "aliases": ["document references", "clinical consultation report"], "typical_resource_types": ["DocumentReference", "Binary"], "rationale": "Links to supporting documents."},
+    {"key": "allergies", "title": "Allergies", "weight": 2, "codes": ["722446000"], "aliases": ["allergy", "allergy record"], "typical_resource_types": ["AllergyIntolerance"], "rationale": "Rated lower as a Section; its entities still score 5 (see OQ10)."},
+    {"key": "family_history", "title": "Family history", "weight": 2, "codes": ["422432008"], "aliases": ["family history section"], "typical_resource_types": ["FamilyMemberHistory"], "rationale": "Contextual."},
+    {"key": "follow_up", "title": "Follow up", "weight": 1, "codes": ["390906007", "736271009"], "aliases": ["follow-up", "followup", "follow-up encounter", "outpatient care plan"], "typical_resource_types": ["Appointment"], "rationale": "Continuity of care."},
+    {"key": "referral", "title": "Referral", "weight": 1, "codes": ["306206005"], "aliases": ["referral to service"], "typical_resource_types": ["ServiceRequest"], "rationale": "Hand-off to other providers."},
+    {"key": "other_observations", "title": "Other observations", "weight": 1, "codes": ["404684003"], "aliases": ["other observation", "clinical finding"], "typical_resource_types": ["Observation"], "rationale": "Catch-all for findings not captured elsewhere."}
+  ]
+}

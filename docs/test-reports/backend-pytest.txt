@@ -1,0 +1,24 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/tanuhfoundation/Desktop/FHIR Metrics webpage/backend
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collected 225 items
+
+tests/test_api.py ...........                                            [  4%]
+tests/test_appendix_a3_scenarios.py .................................... [ 20%]
+............................                                             [ 33%]
+tests/test_edge_cases.py ............                                    [ 38%]
+tests/test_hl7_validator.py ...........                                  [ 43%]
+tests/test_running_example_v1_3.py .......                               [ 46%]
+tests/test_stage_1_compatibility.py ..............                       [ 52%]
+tests/test_stage_2_matching.py ..................                        [ 60%]
+tests/test_stage_3_field_comparison.py ................................. [ 75%]
+.....                                                                    [ 77%]
+tests/test_stage_4_entity_scoring.py ........                            [ 81%]
+tests/test_stage_5_section_aggregation.py ......                         [ 84%]
+tests/test_stage_6_artifact_aggregation.py ......                        [ 86%]
+tests/test_synthetic_patients.py ..............................          [100%]
+
+======================== 225 passed in 67.01s (0:01:07) ========================

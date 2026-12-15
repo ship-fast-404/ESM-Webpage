@@ -1,0 +1,206 @@
+
+> esm-research-platform@1.3.0 test:e2e
+> node e2e/run.mjs
+
+PASS  desktop / loads  status=200
+PASS  desktop / no horizontal overflow  overflow=0
+PASS  desktop /methodology loads  status=200
+PASS  desktop /methodology no horizontal overflow  overflow=0
+PASS  desktop /lab loads  status=200
+PASS  desktop /lab no horizontal overflow  overflow=0
+PASS  desktop /review loads  status=200
+PASS  desktop /review no horizontal overflow  overflow=0
+PASS  desktop /resources loads  status=200
+PASS  desktop /resources no horizontal overflow  overflow=0
+PASS  mobile / loads  status=304
+PASS  mobile / no horizontal overflow  overflow=0
+PASS  mobile /methodology loads  status=304
+PASS  mobile /methodology no horizontal overflow  overflow=0
+PASS  mobile /lab loads  status=304
+PASS  mobile /lab no horizontal overflow  overflow=0
+PASS  mobile /review loads  status=304
+PASS  mobile /review no horizontal overflow  overflow=0
+PASS  mobile /resources loads  status=304
+PASS  mobile /resources no horizontal overflow  overflow=0
+PASS  hero heading  
+PASS  proposal status visible  
+PASS  hero stage chips link to the methodology  
+PASS  overview order: setting, problem, today's checks, the record, the idea, the scores, audience, slides, explore  
+PASS  next steps: four planned pieces of work from the white paper, record-type names kept to the engineers’ lines  
+PASS  each section has eyebrow + modest heading; alignment varies on one grid  
+PASS  alignments share one grid (left edges of the two left headings; right edges of the examples and the right heading)  
+PASS  the headings alone tell the story, in plain words  
+PASS  EMR is spelled out before it is abbreviated, and FHIR terms are confined to the lines for engineers  
+PASS  four explainers, one per idea: consultation to record, the three levels, fact by fact, the three scores  
+PASS  the record explainer names Section, entity and field in plain words; the comparison shows the four results  
+PASS  the score explainer plays by itself: a missed item lowers Recall only  Nothing wrong,Something missed,Something made up,A wrong detail
+PASS  three plain cards introduce today's checks; two cards say who the site is for  
+PASS  About is one paragraph with no sub-headings; Motivation has none either  
+PASS  motivation shows the animated edit examples and the approach matrix  
+PASS  every cited approach links to its source  [{"href":"https://aclanthology.org/P02-1040/","target":"_blank","rel":"noopener noreferrer"},{"href":"https://aclanthology.org/W04-1013/","target":"_blank","rel":"noopener noreferrer"},{"href":"https://arxiv.org/abs/1904.09675","target":"_blank","rel":"noopener noreferrer"},{"href":"https://doi.org/10.4338/ACI-2011-11-RA-0070","target":"_blank","rel":"noopener noreferrer"},{"href":"https://doi.org/10.3389/frai.2025.1691499","target":"_blank","rel":"noopener noreferrer"},{"href":"https://doi.org/10.2196/54419","target":"_blank","rel":"noopener noreferrer"},{"href":"https://arxiv.org/abs/2609.17355","target":"_blank","rel":"noopener noreferrer"}]
+PASS  removed items stay removed  
+PASS  four-stage strip present in the TL;DR  
+PASS  header shows the TANUH, Ministry of Education and IISc logos  
+PASS  no embedded PDF on the overview  
+PASS  white paper is a small link opening in a new tab  
+PASS  presentation PDF link and written summary  
+PASS  idea cards and slide summaries are bullet lists  
+PASS  slideshow shows slide images and steps in order (2 → 4)  /images/slides/slide-02.jpg /images/slides/slide-04.jpg
+PASS  slideshow loops back to the first slide  
+PASS  every walkthrough slide has a recorded narration clip  
+PASS  slideshow voice explanation is off by default and toggles  false,true,false
+PASS  slideshow autoplays with a pause control  
+PASS  hero stage chip navigates to methodology#matching  
+PASS  methodology: levels, four stages, then scope  
+PASS  methodology: the stage-by-stage walkthrough animation is back at the top  
+PASS  methodology: the walkthrough advances through the stages by itself  01Gate → 02Match
+PASS  methodology: the walkthrough has no play or pause control and shows flowing links  
+PASS  methodology: plain page header, not a second hero (white background, modest title, no call-to-action buttons)  
+PASS  methodology: every stage has the same parts (question, one paragraph, example, technical detail, references)  
+PASS  methodology: one paragraph per stage  
+PASS  methodology: classes and types are bullet lists, with almost no tables  
+PASS  methodology: the stage name is the large heading and its question the small line  
+PASS  methodology: every stage heading is centred on the page  
+PASS  methodology: the two columns under every stage heading are level (within 30 px, centred)  ["350/322","425/428","382/412","289/291"]
+PASS  maths is typeset with real subscripts and superscripts, not written as x_y or x^y  
+PASS  methodology: nested-levels diagram sits before the stages  
+PASS  methodology: ResourceType is explained as the kind of an entity, not a level  
+PASS  methodology: the highlight steps through the levels and stops when one is chosen  
+PASS  terminology: no stray variants of the white paper's terms on the page  
+PASS  methodology: no open-questions link under the scope section  
+PASS  methodology: three small diagrams only (levels, gate flow, diabetes code tree) plus the tree  
+PASS  methodology: extra detail from the paper is available on demand  
+PASS  methodology: stepper follows the scroll position  
+PASS  methodology: tree starts at the bottom with a short label  
+PASS  methodology: panel shows values on the left and the calculation on the right  
+PASS  methodology: an entity shows M, S and D with the formula worked through  
+PASS  methodology: Stage 4 text says what Precision and Recall mean  
+PASS  methodology: any box can be selected (a fabricated entity shows P = 0)  
+PASS  methodology: Next walks Fields → Entities → Sections → Record → ESM  Fields,Entities,Sections,Record,ESM
+PASS  methodology: Previous steps back one level  
+PASS  methodology: levels above the selected one are outlines without values (ESM not yet shown at Record)  
+PASS  methodology: Replay restarts from Fields and plays on  Fields → Entities
+PASS  methodology: each level states what it shows  
+PASS  methodology: the worked example still ends at P 0.458, R 0.458, ESM 0.46  
+PASS  methodology: the tree is drawn large and values flow up its branches  
+PASS  methodology: tree and its explanation fit on one screen together  
+PASS  methodology: the equations are available as written in the paper  
+PASS  methodology: no horizontal overflow  
+PASS  methodology: limitations list the four boundaries  
+PASS  methodology at laptop width: no overflow, level selector fits, header does not cover the title  
+PASS  methodology at tablet width: no overflow, level selector fits, header does not cover the title  
+PASS  methodology at mobile width: no overflow, level selector fits, header does not cover the title  
+PASS  mobile menu opens with 5 links + CTA  
+PASS  Escape closes mobile menu  
+PASS  lab: a dropdown lists twenty-five synthetic patients and the white-paper pairs  
+PASS  lab: says synthetic data only and that ESM is proposed  
+PASS  lab: the scores on screen are the service's scores  {"ESM":"0.877","Recall":"0.849","Precision":"0.907"}
+PASS  lab: gate result, code and field counts are stated  
+PASS  lab: four views  
+PASS  lab: (i) on ESM shows the working and the reference  
+PASS  side-by-side: one row per resource pair, grouped by Section, collapsed  
+PASS  side-by-side: short tags only; no scores written on the strips  
+PASS  side-by-side: every strip is a single line of the same height  
+PASS  side-by-side: one (i) per row  
+PASS  side-by-side: (i) shows Recall, Precision, the counts and the field errors  
+PASS  side-by-side: (i) on a missed entity explains Recall 0  
+PASS  side-by-side: opening a row shows both resources as JSON with coloured fields  
+PASS  side-by-side: hovering a coloured field explains the comparison  
+PASS  side-by-side: differences only  
+PASS  side-by-side: expand all and collapse all  
+PASS  side-by-side: Section filter  
+PASS  field details: a code row per entity and a row per field  
+PASS  field details: each Section and each entity is written once, in a merged cell  
+PASS  field details: a Calculation column replaces the Reason column  
+PASS  field details: codes are compared with both SNOMED codes; the reason is on the outcome tag  
+PASS  field details: outcomes shown as tags  
+PASS  field details: outcome filter  
+PASS  field details: only white-paper terms, at two levels, and no metric ids  
+PASS  field details: four numbered steps lead to ESM  
+PASS  step 2: every entity shows w, v, its score and v × score, summing to the Section result  Medical history Type 2 diabetes mellitus 5 0.500 0.000 0.000 – – – – Essential hypertension 5 0.500 1.000 0.500 5 0.500 1.000 0.500 Type 1 diabetes mellitus – – – – 5 0.500 0.000 0.000 SECTION TOTAL m G s = 10 1 Rs = 0.500 m A s = 10 1 Ps = 0.500 
+PASS  step 3: every Section shows W, m, W·m, α, its result and α × result, summing to R and P  0.259 15 60 0.294 1.000 0.294 Medications 5 13 65 0.307 0.938 0.288 13 65 0.319 0.938 0.299 Investigation advice 4 4 16 0.075 0.500 0.038 2 8 0.039 1.000 0.039 Follow up 1 1 1 0.005 1.000 0.005 1 1 0.005 1.000 0.005 RECORD TOTAL 212 1 R = 0.849 204 1 P = 0.907
+PASS  tables: proper grid with a labelled total row per Section and for the record  
+PASS  (i) on every column header: 8 in step 2 and 11 in step 3  
+PASS  header (i) explains the weight and gives its formula  
+PASS  (i) on every v, m, α, Section result and record result  
+PASS  value (i) on a share v shows its own numbers  Metformin · share in Medications FORMULA vg = wτ(g) / m G s WITH THE NUMBERS = 4 / 13 RESULT 0.308 White Paper Eq. 2, p. 7
+PASS  value (i) on a Section mass m shows the weights added up  
+PASS  value (i) on α shows W × m over the total  
+PASS  step 4: ESM is written out with the numbers  
+PASS  field details: symbols are typeset  
+PASS  note: Recall on the clinician's side, ESM in the middle, Precision on the AI's side, with the service's values  
+PASS  note: the layout is symmetric about the centre line  
+PASS  note: every item is listed once, Section by Section  
+PASS  note: plain words, no FHIR names, no formulas and no (i) buttons  
+PASS  note: missed and fabricated items leave a marked gap on the other side  
+PASS  note: 'differences only' hides the matching details but keeps every item  38 → 2
+PASS  note: no horizontal page overflow  
+PASS  metric tree: fields at the bottom, then entities, Sections, record, ESM at the top  634 < 706 < 780 < 868 < 986
+PASS  metric tree: boxes for ESM, Recall, Precision and every Section, joined by arrows  
+PASS  metric tree: opens on a Section with an error and one of its entities  
+PASS  metric tree: selecting a Section lists its entities and shows its calculation  
+PASS  metric tree: selecting an entity lists its code and fields  
+PASS  metric tree: selecting a field shows both values and the comparator  
+PASS  metric tree: the code box explains rule M1  
+PASS  metric tree: Recall, Precision and ESM boxes show the record-level working  
+PASS  lab: all ten patient cases pass the gate and are scored  0.855 0.955 0.897 0.865 0.940 0.975 0.895 0.802 0.877 1.000
+PASS  lab: the reordered-only record scores 1.000  
+PASS  lab: no horizontal overflow on a phone  
+PASS  running example: P 0.458, R 0.458, ESM 0.458  
+PASS  running example: the dropdown shows the chosen pair and the paper's value is cited  
+PASS  running example: (i) shows 2 × 0.458 × 0.458 / (0.458 + 0.458)  
+PASS  running example, side-by-side: rows are pair, fabricated, pair, pair, missed  
+PASS  running example, field details: codes compared (parent accepted, unrelated rejected)  
+PASS  running example, field details: field outcomes match the white paper (Tables 3c-3e)  
+PASS  running example, metric tree: Medications Rₛ 0.250 and ESM 0.458 at the top  
+PASS  gate fail: not comparable, no score, reason names the Section  
+PASS  gate fail: no comparators, files shown as received  
+PASS  misfiling scenario: P 0.899 R 0.923 ESM 0.911  
+PASS  misfiling scenario: the entity is flagged in both Sections  
+PASS  upload panel says records go through the validator  
+PASS  upload warning shown  
+PASS  upload requires confirmation, then scores 0.458 with all four views  [true,"0.458,0.458,0.458","Side-by-side FHIR,Field details,Metric tree,Note"]
+PASS  desktop both PDFs render to canvas  [[900,1272],[900,506],[300,150]]
+PASS  desktop page counts 26 and 13  
+PASS  desktop no horizontal overflow with viewer  
+PASS  next page → 2  
+PASS  zoom in enlarges page  900→1125
+PASS  jump-to reference → page 25  
+PASS  download link serves the PDF  [200,"%PDF-",1494005]
+PASS  open-in-new-tab link  
+PASS  importance tables loaded from backend  
+PASS  resources holds only the two documents and the scores  
+PASS  mobile both PDFs render to canvas  [[644,910],[644,362],[300,150]]
+PASS  mobile page counts 26 and 13  
+PASS  mobile no horizontal overflow with viewer  
+PASS  citation deep link opens slide 11  
+PASS  PDF failure shows error and fallback links  
+PASS  stage 1: the gate flow has dotted arrows that move, exactly one in focus, and a caption  
+PASS  stage 1: the flow steps through its explanation by itself  
+PASS  stage 2: the diabetes branch is a tree of four codes with the ground truth marked  
+PASS  stage 3: the four comparators are gone and the Metformin example is shown field by field  
+PASS  stage 3: at the end it counts M 2, S 1, D 1 and shows P 2/3 and R 2/4  
+PASS  stage 2: the tour can point the tree at the pair from the example (parent code, accepted)  
+PASS  reduced motion: the Metformin example shows every outcome and the result at once  
+PASS  tour: a recorded clip exists for each of the eight parts  
+PASS  tour: starts at part 1 with play, mute, auto-scroll and close controls  1 / 8 Overview
+PASS  tour: the next part scrolls the page to its section  top=224
+PASS  tour: muting shows the words as a caption instead  
+PASS  tour: scrolling by hand turns auto-scroll off and the page then stays put  1148 → 1148
+PASS  tour: auto-scroll can be switched back on and returns to the current part  
+PASS  tour: the tree part moves the aggregation tree to its first level  7 / 8 The tree
+PASS  tour: closing it returns to the Listen button  
+PASS  opening animation draws the ESM mark with the site name, and a click skips it  shown=true skipped=true
+PASS  opening animation plays again on every refresh  
+PASS  opening animation is skipped under reduced motion  
+PASS  theme switch turns the site dark and the choice is remembered  light|rgb(246, 242, 233)|rgb(253, 251, 245) → dark|rgb(11, 17, 23)|rgb(20, 28, 36) → dark|rgb(11, 17, 23)|rgb(11, 17, 23)
+PASS  dark theme has no horizontal overflow  
+PASS  open review is a short summary with no on-site form  
+PASS  open review points to the external form, or says it is coming  
+PASS  reduced motion: no content left at opacity 0  hidden=0
+PASS  reduced motion: scores shown immediately  
+PASS  first Tab reaches skip link  
+PASS  Tab order walks nav then hero CTAs  TANUH ESMEMR Similarity Metric | Overview | Methodology | Evaluation Lab | Open Review | Resources | Dark theme | Try a Case | Explore the Methodology | Try a Synthetic Case | CompatibilityGate | ResourceMatching
+
+199/199 passed
+console errors: 0

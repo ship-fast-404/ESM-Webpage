@@ -1,0 +1,303 @@
+{
+  "resourceType": "Bundle",
+  "id": "2ab6d724-4ce6-573a-a927-a4b324c390da",
+  "meta": {
+    "profile": [
+      "https://nrces.in/ndhm/fhir/r4/StructureDefinition/DocumentBundle"
+    ],
+    "tag": [
+      {
+        "system": "https://tanuh.ai/esm/tags",
+        "code": "synthetic",
+        "display": "Synthetic test record"
+      }
+    ]
+  },
+  "identifier": {
+    "system": "https://tanuh.ai/esm/synthetic",
+    "value": "ESM-RUN-001:G"
+  },
+  "type": "document",
+  "timestamp": "2026-11-12T10:30:00+05:30",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:4a612d91-e5a8-5019-a757-5f395d429ba3",
+      "resource": {
+        "resourceType": "Composition",
+        "id": "4a612d91-e5a8-5019-a757-5f395d429ba3",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/OPConsultRecord"
+          ]
+        },
+        "status": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "371530004",
+              "display": "Clinical consultation report"
+            }
+          ],
+          "text": "Clinical consultation report"
+        },
+        "subject": {
+          "reference": "Patient/c0fcafbb-c1a8-59a2-8412-21bdd0af6f52"
+        },
+        "encounter": {
+          "reference": "Encounter/342d2005-f7a6-52a8-ae1d-7f2a850b4652"
+        },
+        "date": "2026-11-12T10:30:00+05:30",
+        "author": [
+          {
+            "reference": "Practitioner/b247072c-bb52-5a44-9038-1bc1ecee8800"
+          }
+        ],
+        "title": "OP Consultation (synthetic running example)",
+        "section": [
+          {
+            "title": "Chief complaints",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "422843007",
+                  "display": "Chief complaint section"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "Condition/c8a8dee3-63d1-5b34-bab7-979acfe71fd2"
+              }
+            ]
+          },
+          {
+            "title": "Physical examination",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "425044008",
+                  "display": "Physical exam section"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "Observation/d15b0a58-3b5e-5c44-9a75-66e34cd62f89"
+              }
+            ]
+          },
+          {
+            "title": "Medications",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "721912009",
+                  "display": "Medication summary document"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "MedicationRequest/94353f52-d851-559e-b98e-357c9168fc92"
+              },
+              {
+                "reference": "MedicationRequest/569786f4-0031-5827-b888-786a1c1509d0"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:c0fcafbb-c1a8-59a2-8412-21bdd0af6f52",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "c0fcafbb-c1a8-59a2-8412-21bdd0af6f52",
+        "name": [
+          {
+            "text": "Synthetic Patient"
+          }
+        ],
+        "gender": "unknown"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:b247072c-bb52-5a44-9038-1bc1ecee8800",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "b247072c-bb52-5a44-9038-1bc1ecee8800",
+        "name": [
+          {
+            "text": "Dr. Synthetic Author"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:342d2005-f7a6-52a8-ae1d-7f2a850b4652",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "342d2005-f7a6-52a8-ae1d-7f2a850b4652",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "Patient/c0fcafbb-c1a8-59a2-8412-21bdd0af6f52"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:c8a8dee3-63d1-5b34-bab7-979acfe71fd2",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "c8a8dee3-63d1-5b34-bab7-979acfe71fd2",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "44054006",
+              "display": "Type 2 diabetes mellitus"
+            }
+          ],
+          "text": "Type 2 diabetes mellitus"
+        },
+        "onsetDateTime": "2017-08-23",
+        "note": [
+          {
+            "text": "Poorly controlled, reports increased thirst"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d15b0a58-3b5e-5c44-9a75-66e34cd62f89",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "d15b0a58-3b5e-5c44-9a75-66e34cd62f89",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "271649006",
+              "display": "Systolic blood pressure"
+            }
+          ],
+          "text": "Systolic blood pressure"
+        },
+        "valueQuantity": {
+          "value": 148,
+          "unit": "mmHg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mm[Hg]"
+        },
+        "interpretation": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                "code": "H",
+                "display": "High"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:94353f52-d851-559e-b98e-357c9168fc92",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "94353f52-d851-559e-b98e-357c9168fc92",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "109081006",
+              "display": "Metformin"
+            }
+          ],
+          "text": "Metformin"
+        },
+        "dosageInstruction": [
+          {
+            "timing": {
+              "repeat": {
+                "frequency": 2,
+                "period": 1,
+                "periodUnit": "d"
+              }
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 500,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:569786f4-0031-5827-b888-786a1c1509d0",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "569786f4-0031-5827-b888-786a1c1509d0",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "325259007",
+              "display": "Glimepiride"
+            }
+          ],
+          "text": "Glimepiride"
+        },
+        "dosageInstruction": [
+          {
+            "timing": {
+              "repeat": {
+                "frequency": 1,
+                "period": 1,
+                "periodUnit": "d"
+              }
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 1,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

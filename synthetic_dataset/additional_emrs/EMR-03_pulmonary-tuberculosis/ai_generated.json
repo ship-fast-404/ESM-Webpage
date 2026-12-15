@@ -1,0 +1,592 @@
+{
+  "resourceType": "Bundle",
+  "id": "fc2328cc-d635-5e9f-a71a-4b225991e46a",
+  "meta": {
+    "profile": [
+      "https://nrces.in/ndhm/fhir/r4/StructureDefinition/DocumentBundle"
+    ],
+    "tag": [
+      {
+        "system": "https://tanuh.ai/esm/tags",
+        "code": "synthetic",
+        "display": "Synthetic test record"
+      }
+    ]
+  },
+  "identifier": {
+    "system": "https://tanuh.ai/esm/synthetic",
+    "value": "ESM-ADD-003:A"
+  },
+  "type": "document",
+  "timestamp": "2026-11-12T10:30:00+05:30",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:16f14ff9-2866-54d6-a4b9-8fe95a0a07a0",
+      "resource": {
+        "resourceType": "Composition",
+        "id": "16f14ff9-2866-54d6-a4b9-8fe95a0a07a0",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/OPConsultRecord"
+          ]
+        },
+        "status": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "371530004",
+              "display": "Clinical consultation report"
+            }
+          ],
+          "text": "Clinical consultation report"
+        },
+        "subject": {
+          "reference": "Patient/393a2b3a-1745-529f-bb29-c236329c47e2"
+        },
+        "encounter": {
+          "reference": "Encounter/85f3df4c-33b9-5467-b908-efc5f2d5af79"
+        },
+        "date": "2026-11-12T10:30:00+05:30",
+        "author": [
+          {
+            "reference": "Practitioner/6e5b1342-b358-5b01-ba9c-784ec57ed457"
+          }
+        ],
+        "title": "OP Consultation (synthetic patient E-03)",
+        "section": [
+          {
+            "title": "Chief complaints",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "422843007",
+                  "display": "Chief complaint section"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "Condition/8a472848-adc5-5c6d-87f4-ad91295673bb"
+              },
+              {
+                "reference": "Condition/0845f56b-b0df-50c1-adbf-ff9df1b9d280"
+              },
+              {
+                "reference": "Condition/632c2e34-5def-5c4c-94a3-4f14c695f701"
+              }
+            ]
+          },
+          {
+            "title": "Physical examination",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "425044008",
+                  "display": "Physical exam section"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "Observation/40434f91-40b1-5f22-ba3b-37a598df02fe"
+              },
+              {
+                "reference": "Observation/0f549e9d-b69d-505e-8631-fa407079b3a7"
+              },
+              {
+                "reference": "Observation/5a4bf82a-9655-5a0b-876b-f9eb359d7d06"
+              }
+            ]
+          },
+          {
+            "title": "Medications",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "721912009",
+                  "display": "Medication summary document"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "MedicationRequest/0ed8c3d8-bb6f-5938-b4d6-df7ff4c398fb"
+              },
+              {
+                "reference": "MedicationRequest/4d2473db-0fa3-5533-a8d2-b5b6f771f2c0"
+              },
+              {
+                "reference": "MedicationRequest/74cd05d6-941d-5144-9e16-018cb61bc723"
+              }
+            ]
+          },
+          {
+            "title": "Investigation advice",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "721963009",
+                  "display": "Order document"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "ServiceRequest/54bbd6ae-ead3-590b-9d09-a14c9c199d7e"
+              },
+              {
+                "reference": "ServiceRequest/f8525874-cdec-57e8-9ae5-30703430080f"
+              }
+            ]
+          },
+          {
+            "title": "Follow up",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "736271009",
+                  "display": "Outpatient care plan"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "Appointment/1e200a6a-095f-5ff8-aa40-a71f5f50e080"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:393a2b3a-1745-529f-bb29-c236329c47e2",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "393a2b3a-1745-529f-bb29-c236329c47e2",
+        "name": [
+          {
+            "text": "Synthetic Patient E-03"
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1993-03-27"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:6e5b1342-b358-5b01-ba9c-784ec57ed457",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "6e5b1342-b358-5b01-ba9c-784ec57ed457",
+        "name": [
+          {
+            "text": "Dr. Synthetic Author"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:85f3df4c-33b9-5467-b908-efc5f2d5af79",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "85f3df4c-33b9-5467-b908-efc5f2d5af79",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "Patient/393a2b3a-1745-529f-bb29-c236329c47e2"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:8a472848-adc5-5c6d-87f4-ad91295673bb",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "8a472848-adc5-5c6d-87f4-ad91295673bb",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "154283005",
+              "display": "Pulmonary tuberculosis"
+            }
+          ],
+          "text": "Pulmonary tuberculosis"
+        },
+        "subject": {
+          "reference": "Patient/393a2b3a-1745-529f-bb29-c236329c47e2",
+          "display": "Synthetic Patient"
+        },
+        "onsetDateTime": "2026-11-05"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:0845f56b-b0df-50c1-adbf-ff9df1b9d280",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "0845f56b-b0df-50c1-adbf-ff9df1b9d280",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "49727002",
+              "display": "Cough"
+            }
+          ],
+          "text": "Cough"
+        },
+        "subject": {
+          "reference": "Patient/393a2b3a-1745-529f-bb29-c236329c47e2",
+          "display": "Synthetic Patient"
+        },
+        "onsetDateTime": "2026-09-28"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:632c2e34-5def-5c4c-94a3-4f14c695f701",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "632c2e34-5def-5c4c-94a3-4f14c695f701",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "89362005",
+              "display": "Weight loss"
+            }
+          ],
+          "text": "Weight loss"
+        },
+        "subject": {
+          "reference": "Patient/393a2b3a-1745-529f-bb29-c236329c47e2",
+          "display": "Synthetic Patient"
+        },
+        "onsetDateTime": "2026-09-01"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:40434f91-40b1-5f22-ba3b-37a598df02fe",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "40434f91-40b1-5f22-ba3b-37a598df02fe",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "27113001",
+              "display": "Body weight"
+            }
+          ],
+          "text": "Body weight"
+        },
+        "valueQuantity": {
+          "value": 52,
+          "unit": "kg",
+          "system": "http://unitsofmeasure.org",
+          "code": "kg"
+        },
+        "subject": {
+          "reference": "Patient/393a2b3a-1745-529f-bb29-c236329c47e2",
+          "display": "Synthetic Patient"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:0f549e9d-b69d-505e-8631-fa407079b3a7",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "0f549e9d-b69d-505e-8631-fa407079b3a7",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "386725007",
+              "display": "Body temperature"
+            }
+          ],
+          "text": "Body temperature"
+        },
+        "valueQuantity": {
+          "value": 37.8,
+          "unit": "Cel",
+          "system": "http://unitsofmeasure.org",
+          "code": "Cel"
+        },
+        "subject": {
+          "reference": "Patient/393a2b3a-1745-529f-bb29-c236329c47e2",
+          "display": "Synthetic Patient"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:5a4bf82a-9655-5a0b-876b-f9eb359d7d06",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "5a4bf82a-9655-5a0b-876b-f9eb359d7d06",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "431314004",
+              "display": "Peripheral oxygen saturation"
+            }
+          ],
+          "text": "Peripheral oxygen saturation"
+        },
+        "valueQuantity": {
+          "value": 96,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        },
+        "subject": {
+          "reference": "Patient/393a2b3a-1745-529f-bb29-c236329c47e2",
+          "display": "Synthetic Patient"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:0ed8c3d8-bb6f-5938-b4d6-df7ff4c398fb",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "0ed8c3d8-bb6f-5938-b4d6-df7ff4c398fb",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "387472004",
+              "display": "Isoniazid"
+            }
+          ],
+          "text": "Isoniazid"
+        },
+        "dosageInstruction": [
+          {
+            "timing": {
+              "repeat": {
+                "frequency": 1,
+                "period": 1,
+                "periodUnit": "d"
+              }
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 300,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/393a2b3a-1745-529f-bb29-c236329c47e2",
+          "display": "Synthetic Patient"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:4d2473db-0fa3-5533-a8d2-b5b6f771f2c0",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "4d2473db-0fa3-5533-a8d2-b5b6f771f2c0",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "387159009",
+              "display": "Rifampicin"
+            }
+          ],
+          "text": "Rifampicin"
+        },
+        "dosageInstruction": [
+          {
+            "timing": {
+              "repeat": {
+                "frequency": 1,
+                "period": 1,
+                "periodUnit": "d"
+              }
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 600,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/393a2b3a-1745-529f-bb29-c236329c47e2",
+          "display": "Synthetic Patient"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:74cd05d6-941d-5144-9e16-018cb61bc723",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "74cd05d6-941d-5144-9e16-018cb61bc723",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "387076005",
+              "display": "Pyrazinamide"
+            }
+          ],
+          "text": "Pyrazinamide"
+        },
+        "dosageInstruction": [
+          {
+            "timing": {
+              "repeat": {
+                "frequency": 1,
+                "period": 1,
+                "periodUnit": "d"
+              }
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 1500,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/393a2b3a-1745-529f-bb29-c236329c47e2",
+          "display": "Synthetic Patient"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:54bbd6ae-ead3-590b-9d09-a14c9c199d7e",
+      "resource": {
+        "resourceType": "ServiceRequest",
+        "id": "54bbd6ae-ead3-590b-9d09-a14c9c199d7e",
+        "status": "active",
+        "intent": "order",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "399208008",
+              "display": "Plain chest X-ray"
+            }
+          ],
+          "text": "Plain chest X-ray"
+        },
+        "subject": {
+          "reference": "Patient/393a2b3a-1745-529f-bb29-c236329c47e2",
+          "display": "Synthetic Patient"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f8525874-cdec-57e8-9ae5-30703430080f",
+      "resource": {
+        "resourceType": "ServiceRequest",
+        "id": "f8525874-cdec-57e8-9ae5-30703430080f",
+        "status": "active",
+        "intent": "order",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "26958001",
+              "display": "Liver function test"
+            }
+          ],
+          "text": "Liver function test"
+        },
+        "subject": {
+          "reference": "Patient/393a2b3a-1745-529f-bb29-c236329c47e2",
+          "display": "Synthetic Patient"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:1e200a6a-095f-5ff8-aa40-a71f5f50e080",
+      "resource": {
+        "resourceType": "Appointment",
+        "id": "1e200a6a-095f-5ff8-aa40-a71f5f50e080",
+        "status": "booked",
+        "serviceType": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "185389009",
+                "display": "Follow-up visit"
+              }
+            ],
+            "text": "Follow-up visit"
+          }
+        ],
+        "start": "2026-12-12T11:00:00+05:30",
+        "participant": [
+          {
+            "actor": {
+              "reference": "Patient/393a2b3a-1745-529f-bb29-c236329c47e2",
+              "display": "Synthetic Patient"
+            },
+            "status": "accepted"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "provenance": "White Paper Appendix A6, Q1 (page 24): spellings and spoken forms of the same unit are normalised to one UCUM code. Units are never converted (500 mg vs 0.5 g is a mismatch). This alias table is this implementation's pinned list; it is not a full UCUM library.",
+  "aliases": {
+    "mg": ["mg", "milligram", "milligrams", "mgs"],
+    "g": ["g", "gram", "grams", "gm", "gms"],
+    "ug": ["ug", "mcg", "microgram", "micrograms", "µg", "μg"],
+    "kg": ["kg", "kilogram", "kilograms", "kgs"],
+    "mL": ["ml", "millilitre", "millilitres", "milliliter", "milliliters"],
+    "L": ["l", "litre", "litres", "liter", "liters"],
+    "mm[Hg]": ["mm[hg]", "mmhg", "mm hg", "millimetre of mercury", "millimeter of mercury", "millimetres of mercury", "millimeters of mercury"],
+    "mm/h": ["mm/h", "mm/hr", "mm per hour", "millimetre per hour", "millimeter per hour"],
+    "cm": ["cm", "centimetre", "centimetres", "centimeter", "centimeters"],
+    "/min": ["/min", "per minute", "bpm", "beats per minute", "beats/min", "breaths per minute"],
+    "Cel": ["cel", "celsius", "°c", "degree celsius", "degrees celsius"],
+    "[degF]": ["[degf]", "fahrenheit", "°f", "degree fahrenheit", "degrees fahrenheit"],
+    "%": ["%", "percent", "per cent"],
+    "mg/dL": ["mg/dl", "milligram per decilitre", "milligrams per decilitre", "milligram per deciliter", "milligrams per deciliter"],
+    "mmol/L": ["mmol/l", "millimole per litre", "millimoles per litre", "millimole per liter"],
+    "{tbl}": ["{tbl}", "tablet", "tablets", "tab", "tabs"],
+    "[IU]": ["[iu]", "iu", "international unit", "international units", "unit", "units"],
+    "d": ["d", "day", "days"],
+    "h": ["h", "hour", "hours", "hr", "hrs"],
+    "wk": ["wk", "week", "weeks"],
+    "mo": ["mo", "month", "months"]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "esm_version": "1.3",
+  "status": "proposed",
+  "scale": "1-5 (5 = highest importance); normalised wherever used, so only ratios matter",
+  "provenance": {
+    "document": "ESM White Paper v1.3",
+    "table": "Table 4. ResourceType importance scores",
+    "page": 10,
+    "also_in": "Presentation v1.3, slide 12",
+    "rated_by": "Project clinical team (single clinical rater; multi-clinician elicitation planned, OQ7)"
+  },
+  "weights": [
+    {"resource_type": "Condition", "weight": 5, "rationale": "Diagnoses and problems drive treatment, billing and follow-up; a missed or invented diagnosis changes care."},
+    {"resource_type": "Observation", "weight": 5, "rationale": "Vital signs, findings and results underpin diagnosis; a fabricated value is indistinguishable from a real one downstream."},
+    {"resource_type": "AllergyIntolerance", "weight": 5, "rationale": "Directly safety-critical: an omitted allergy can lead to a harmful prescription."},
+    {"resource_type": "Procedure", "weight": 5, "rationale": "Determines what was done to the patient; errors affect subsequent care and medico-legal record."},
+    {"resource_type": "MedicationStatement", "weight": 5, "rationale": "Current medications drive interaction and duplication checks."},
+    {"resource_type": "MedicationRequest", "weight": 4, "rationale": "Prescriptions are acted upon directly by pharmacist and patient."},
+    {"resource_type": "FamilyMemberHistory", "weight": 3, "rationale": "Contextual risk information; rarely acted upon within the encounter."},
+    {"resource_type": "ServiceRequest", "weight": 2, "rationale": "Missed investigations delay diagnosis; less immediately harmful than a medication error."},
+    {"resource_type": "Appointment", "weight": 1, "rationale": "Supports continuity of care; errors are usually recoverable."}
+  ]
+}

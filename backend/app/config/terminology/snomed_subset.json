@@ -1,0 +1,1252 @@
+{
+  "name": "ESM synthetic SNOMED CT subset",
+  "release": "local-synthetic-subset-2026-12",
+  "system": "http://snomed.info/sct",
+  "disclaimer": "This is NOT a SNOMED CT release. It is a small, hand-built subset that lets the synthetic cases run without a licensed terminology server. Entries marked source='white-paper' or 'presentation' are quoted from the ESM v1.3 documents. Entries marked source='unverified' were added from memory for the synthetic dataset and must be checked against an official SNOMED CT release before any real use. Only the is-a edges listed here are known to the matcher.",
+  "concepts": [
+    {
+      "code": "64572001",
+      "display": "Disease",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "126877002",
+      "display": "Disorder of glucose metabolism",
+      "parents": [
+        "64572001"
+      ],
+      "source": "unverified"
+    },
+    {
+      "code": "73211009",
+      "display": "Diabetes mellitus",
+      "parents": [
+        "126877002"
+      ],
+      "source": "white-paper"
+    },
+    {
+      "code": "44054006",
+      "display": "Type 2 diabetes mellitus",
+      "parents": [
+        "73211009"
+      ],
+      "source": "white-paper"
+    },
+    {
+      "code": "46635009",
+      "display": "Type 1 diabetes mellitus",
+      "parents": [
+        "73211009"
+      ],
+      "source": "unverified"
+    },
+    {
+      "code": "422088007",
+      "display": "Neuropathy due to type 2 diabetes mellitus",
+      "parents": [
+        "44054006"
+      ],
+      "source": "unverified"
+    },
+    {
+      "code": "297142003",
+      "display": "Foot swelling",
+      "parents": [],
+      "source": "presentation"
+    },
+    {
+      "code": "90673000",
+      "display": "Burning sensation in feet",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "38341003",
+      "display": "Hypertensive disorder",
+      "parents": [
+        "64572001"
+      ],
+      "source": "unverified"
+    },
+    {
+      "code": "59621000",
+      "display": "Essential hypertension",
+      "parents": [
+        "38341003"
+      ],
+      "source": "unverified"
+    },
+    {
+      "code": "40930008",
+      "display": "Hypothyroidism",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "91936005",
+      "display": "Allergy to penicillin",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "271649006",
+      "display": "Systolic blood pressure",
+      "parents": [],
+      "source": "white-paper"
+    },
+    {
+      "code": "27113001",
+      "display": "Body weight",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "109081006",
+      "display": "Metformin",
+      "parents": [],
+      "source": "white-paper"
+    },
+    {
+      "code": "325259007",
+      "display": "Glimepiride",
+      "parents": [],
+      "source": "presentation"
+    },
+    {
+      "code": "768532006",
+      "display": "Levothyroxine",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "43396009",
+      "display": "HbA1c measurement",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "185389009",
+      "display": "Follow-up visit",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "368209003",
+      "display": "Right upper arm",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "247472004",
+      "display": "Urticaria (hives)",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "195967001",
+      "display": "Asthma",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "56018004",
+      "display": "Wheezing",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "61582004",
+      "display": "Allergic rhinitis",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "431314004",
+      "display": "Peripheral oxygen saturation",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "86290005",
+      "display": "Respiratory rate",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "372897005",
+      "display": "Salbutamol",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "395726003",
+      "display": "Budesonide",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "127783003",
+      "display": "Spirometry",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "25064002",
+      "display": "Headache",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "55822004",
+      "display": "Hyperlipidemia",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "271650006",
+      "display": "Diastolic blood pressure",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "386864001",
+      "display": "Amlodipine",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "373444002",
+      "display": "Atorvastatin",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "16254007",
+      "display": "Lipid panel",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "29303009",
+      "display": "Electrocardiographic procedure",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "113075003",
+      "display": "Serum creatinine measurement",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "37796009",
+      "display": "Migraine",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "422587007",
+      "display": "Nausea",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "293586001",
+      "display": "Allergy to aspirin",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "364075005",
+      "display": "Heart rate",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "395892000",
+      "display": "Sumatriptan",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "387517004",
+      "display": "Paracetamol",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "404640003",
+      "display": "Dizziness",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "84229001",
+      "display": "Fatigue",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "87522002",
+      "display": "Iron deficiency anemia",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "387402000",
+      "display": "Ferrous sulfate",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "63718003",
+      "display": "Folic acid",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "26604007",
+      "display": "Complete blood count",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "489004",
+      "display": "Ferritin measurement",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "386661006",
+      "display": "Fever",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "49727002",
+      "display": "Cough",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "54150009",
+      "display": "Upper respiratory infection",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "386725007",
+      "display": "Body temperature",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "372523007",
+      "display": "Cetirizine",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "235595009",
+      "display": "Gastroesophageal reflux disease",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "16331000",
+      "display": "Heartburn",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "60621009",
+      "display": "Body mass index",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "395821003",
+      "display": "Pantoprazole",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "30989003",
+      "display": "Knee pain",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "396275006",
+      "display": "Osteoarthritis",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "239873007",
+      "display": "Osteoarthritis of knee",
+      "parents": [
+        "396275006"
+      ],
+      "source": "unverified"
+    },
+    {
+      "code": "7034005",
+      "display": "Diclofenac",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "74016001",
+      "display": "Radiography of knee",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "49650001",
+      "display": "Dysuria",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "68566005",
+      "display": "Urinary tract infectious disease",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "91939003",
+      "display": "Allergy to sulfonamide",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "373543005",
+      "display": "Nitrofurantoin",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "372687004",
+      "display": "Amoxicillin",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "117010004",
+      "display": "Urine culture",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "709044004",
+      "display": "Chronic kidney disease",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "433144002",
+      "display": "Chronic kidney disease stage 3",
+      "parents": [
+        "709044004"
+      ],
+      "source": "unverified"
+    },
+    {
+      "code": "387069000",
+      "display": "Telmisartan",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "35489007",
+      "display": "Depressive disorder",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "193462001",
+      "display": "Insomnia",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "400447003",
+      "display": "Escitalopram",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "414545008",
+      "display": "Ischemic heart disease",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "194828000",
+      "display": "Angina pectoris",
+      "parents": [
+        "414545008"
+      ],
+      "source": "unverified"
+    },
+    {
+      "code": "29857009",
+      "display": "Chest pain",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "49436004",
+      "display": "Atrial fibrillation",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "80313002",
+      "display": "Palpitations",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "84114007",
+      "display": "Heart failure",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "267036007",
+      "display": "Dyspnea",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "26237000",
+      "display": "Ankle edema",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "13645005",
+      "display": "Chronic obstructive pulmonary disease",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "233604007",
+      "display": "Pneumonia",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "154283005",
+      "display": "Pulmonary tuberculosis",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "84757009",
+      "display": "Epilepsy",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "91175000",
+      "display": "Seizure",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "279039007",
+      "display": "Low back pain",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "23056005",
+      "display": "Sciatica",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "90560007",
+      "display": "Gout",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "57676002",
+      "display": "Joint pain",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "24079001",
+      "display": "Atopic dermatitis",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "271807003",
+      "display": "Skin rash",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "418290006",
+      "display": "Itching",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "25374005",
+      "display": "Gastroenteritis",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "62315008",
+      "display": "Diarrhea",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "422400008",
+      "display": "Vomiting",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "21522001",
+      "display": "Abdominal pain",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "14760008",
+      "display": "Constipation",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "13200003",
+      "display": "Peptic ulcer",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "38362002",
+      "display": "Dengue",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "61462000",
+      "display": "Malaria",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "4834000",
+      "display": "Typhoid fever",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "197480006",
+      "display": "Anxiety disorder",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "21897009",
+      "display": "Generalized anxiety disorder",
+      "parents": [
+        "197480006"
+      ],
+      "source": "unverified"
+    },
+    {
+      "code": "34486009",
+      "display": "Hyperthyroidism",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "69878008",
+      "display": "Polycystic ovary syndrome",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "11687002",
+      "display": "Gestational diabetes mellitus",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "3110003",
+      "display": "Acute otitis media",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "16001004",
+      "display": "Earache",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "9826008",
+      "display": "Conjunctivitis",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "473460002",
+      "display": "Allergic conjunctivitis",
+      "parents": [
+        "9826008"
+      ],
+      "source": "unverified"
+    },
+    {
+      "code": "162397003",
+      "display": "Sore throat",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "17741008",
+      "display": "Acute tonsillitis",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "399153001",
+      "display": "Vertigo",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "414916001",
+      "display": "Obesity",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "190634004",
+      "display": "Vitamin B12 deficiency",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "64859006",
+      "display": "Osteoporosis",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "266569009",
+      "display": "Benign prostatic hyperplasia",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "162116003",
+      "display": "Increased frequency of urination",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "95570007",
+      "display": "Kidney stone",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "247355005",
+      "display": "Flank pain",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "128045006",
+      "display": "Cellulitis",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "371087003",
+      "display": "Diabetic foot ulcer",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "230690007",
+      "display": "Cerebrovascular accident",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "49049000",
+      "display": "Parkinson's disease",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "26079004",
+      "display": "Tremor",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "197321007",
+      "display": "Fatty liver",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "10743008",
+      "display": "Irritable bowel syndrome",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "128869009",
+      "display": "Scabies",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "89362005",
+      "display": "Weight loss",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "28442001",
+      "display": "Polyuria",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "81680005",
+      "display": "Neck pain",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "398057008",
+      "display": "Tension-type headache",
+      "parents": [
+        "25064002"
+      ],
+      "source": "unverified"
+    },
+    {
+      "code": "271062006",
+      "display": "Fasting blood glucose level",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "50373000",
+      "display": "Body height",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "441689006",
+      "display": "Hemoglobin concentration",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "387458008",
+      "display": "Aspirin",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "372826007",
+      "display": "Metoprolol",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "386868003",
+      "display": "Bisoprolol",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "386872004",
+      "display": "Ramipril",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "387475002",
+      "display": "Furosemide",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "372756006",
+      "display": "Warfarin",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "698090000",
+      "display": "Apixaban",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "700067006",
+      "display": "Rosuvastatin",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "423307000",
+      "display": "Sitagliptin",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "409169002",
+      "display": "Tiotropium",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "387531004",
+      "display": "Azithromycin",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "372840008",
+      "display": "Ciprofloxacin",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "387536009",
+      "display": "Cefixime",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "372781002",
+      "display": "Cefalexin",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "387487009",
+      "display": "Clarithromycin",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "387207008",
+      "display": "Ibuprofen",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "372588000",
+      "display": "Naproxen",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "387413002",
+      "display": "Colchicine",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "387137007",
+      "display": "Omeprazole",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "372487007",
+      "display": "Ondansetron",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "387336002",
+      "display": "Zinc sulfate",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "387000003",
+      "display": "Levetiracetam",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "387481005",
+      "display": "Sodium valproate",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "372594008",
+      "display": "Sertraline",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "387383007",
+      "display": "Clonazepam",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "395831005",
+      "display": "Carbimazole",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "372772003",
+      "display": "Propranolol",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "387307005",
+      "display": "Calcium carbonate",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "391730008",
+      "display": "Alendronic acid",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "372509000",
+      "display": "Tamsulosin",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "386963006",
+      "display": "Finasteride",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "373728005",
+      "display": "Montelukast",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "373468005",
+      "display": "Chloroquine",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "418067008",
+      "display": "Betahistine",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "387472004",
+      "display": "Isoniazid",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "387159009",
+      "display": "Rifampicin",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "387076005",
+      "display": "Pyrazinamide",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "387129004",
+      "display": "Ethambutol",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "387086006",
+      "display": "Levodopa",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "410457007",
+      "display": "Permethrin",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "396458002",
+      "display": "Hydrocortisone",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "273945008",
+      "display": "Lactulose",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "419382002",
+      "display": "Cyanocobalamin",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "419830008",
+      "display": "Mebeverine",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "40701008",
+      "display": "Echocardiography",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "399208008",
+      "display": "Plain chest X-ray",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "35650009",
+      "display": "Thyroid function test",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "26958001",
+      "display": "Liver function test",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "440685005",
+      "display": "INR measurement",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "86228006",
+      "display": "Serum uric acid measurement",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "45036003",
+      "display": "Ultrasonography of abdomen",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "268445003",
+      "display": "Ultrasonography of pelvis",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "241489002",
+      "display": "Ultrasonography of kidneys, ureters and bladder",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "54550000",
+      "display": "Electroencephalogram",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "168632008",
+      "display": "Radiography of lumbar spine",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "27171005",
+      "display": "Urinalysis",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "104245003",
+      "display": "Vitamin D measurement",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "14598005",
+      "display": "Vitamin B12 measurement",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "312681000",
+      "display": "Bone density scan",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "63476009",
+      "display": "Prostate specific antigen measurement",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "30088009",
+      "display": "Blood culture",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "104187007",
+      "display": "Malaria smear",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "91935009",
+      "display": "Allergy to peanut",
+      "parents": [],
+      "source": "unverified"
+    },
+    {
+      "code": "80146002",
+      "display": "Appendectomy",
+      "parents": [],
+      "source": "unverified"
+    }
+  ]
+}

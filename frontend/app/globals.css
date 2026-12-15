@@ -1,0 +1,217 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Palette. Light is the default; the dark set is applied by <html data-theme="dark"> (set before paint in app/layout.tsx). */
+:root {
+  color-scheme: light;
+  /* Light theme: warm off-white, not pure white. Page = cream, cards = a lighter ivory. */
+  --c-paper: 246 242 233; --c-surface: 253 251 245; --c-band: 249 246 238;
+  --c-ink: 41 46 56; --c-ink-strong: 15 23 42; --c-ink-soft: 74 81 96; --c-ink-mute: 104 108 116; --c-line: 228 222 209;
+  --c-teal-deep: 17 111 121; --c-teal: 21 153 141; --c-teal-soft: 227 241 240; --c-teal-mist: 240 247 246;
+  --c-outcome-m: 17 111 121; --c-outcome-s: 180 83 9; --c-outcome-d: 190 18 60; --c-outcome-i: 91 75 196;
+  /* One brand colour, teal, in every place that is not carrying a meaning (outcome colours are separate). */
+  --c-brand-fill: 17 111 121; --c-brand-fill-hover: 12 86 95;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --c-paper: 11 17 23; --c-surface: 20 28 36; --c-band: 15 22 29;
+  --c-ink: 226 232 238; --c-ink-strong: 244 247 250; --c-ink-soft: 176 187 198; --c-ink-mute: 134 146 158; --c-line: 44 55 67;
+  --c-teal-deep: 94 208 196; --c-teal: 45 180 168; --c-teal-soft: 19 52 56; --c-teal-mist: 16 36 41;
+  --c-outcome-m: 94 208 196; --c-outcome-s: 240 164 65; --c-outcome-d: 251 113 133; --c-outcome-i: 167 160 245;
+  --c-brand-fill: 21 127 136; --c-brand-fill-hover: 26 148 156;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  body { @apply bg-paper text-ink antialiased; font-feature-settings: "ss01", "cv11"; }
+  h1, h2, h3 { @apply font-serif font-semibold tracking-tight text-ink; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { @apply outline-none ring-2 ring-teal ring-offset-2 ring-offset-paper; }
+  ::selection { background: #15998d33; }
+  table { font-variant-numeric: tabular-nums; }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-content px-5 sm:px-8; }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.16em] text-teal-deep; }
+  /* The brand colour: as text, as the fill of the main buttons, and as a thin bar. One teal, no gradients. */
+  .eyebrow { display: inline-block; }
+  .text-brand, .eyebrow { color: rgb(var(--c-teal-deep)); }
+  .card, .lab-table { box-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 14px 34px -24px rgb(15 23 42 / 0.25); }
+  .btn-primary, .btn.bg-teal-deep { background-color: rgb(var(--c-brand-fill)); box-shadow: 0 10px 24px -16px rgb(var(--c-brand-fill) / 0.9); transition: background-color 0.2s ease, box-shadow 0.3s ease; }
+  .btn-primary:hover, .btn.bg-teal-deep:hover { background-color: rgb(var(--c-brand-fill-hover)); }
+  .brand-bar { display: block; height: 3px; background-color: rgb(var(--c-teal)); }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-teal-deep text-white hover:bg-ink; }
+  .btn-secondary { @apply btn border border-ink-line bg-surface text-ink hover:border-teal hover:text-teal-deep; }
+  .btn-ghost { @apply btn px-3 text-ink-soft hover:bg-teal-soft hover:text-teal-deep; }
+  .card { @apply rounded-2xl border border-ink-line bg-surface; }
+  .panel-dark { @apply rounded-2xl bg-[#292E38] text-white; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-ink-line bg-surface px-2.5 py-0.5 text-xs font-medium text-ink-soft; }
+  .th { @apply px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wider text-ink-mute; }
+  .th-math { @apply px-3 py-2.5 text-left font-mono text-xs font-medium text-ink-mute; }
+  .td { @apply px-3 py-3 align-top text-sm; }
+  .input { @apply w-full rounded-lg border border-ink-line bg-surface px-3 py-2 text-sm text-ink placeholder:text-ink-mute focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/30; }
+  .label { @apply mb-1.5 block text-sm font-medium text-ink; }
+  .eq { @apply font-mono text-[0.82rem] leading-relaxed; }
+  /* Evaluation Lab calculation tables: a full grid, numbers right-aligned */
+  .lab-table { @apply w-full border-collapse bg-surface text-sm; }
+  .lab-table th, .lab-table td { @apply border border-ink-line px-3 py-2 align-middle; }
+  .lab-table thead th { @apply bg-paper text-xs font-bold text-ink-soft; }
+  .lab-table tr > :first-child { border-left: 0; } .lab-table tr > :last-child { border-right: 0; }
+  .lab-table thead tr:first-child > * { border-top: 0; } .lab-table > :last-child > tr:last-child > * { border-bottom: 0; }
+  .lab-table .n { @apply whitespace-nowrap text-right font-mono text-[13px] tabular-nums; }
+  /* Typeset mathematics (components/ui/Mx.tsx) */
+  .mx { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", "Times New Roman", Times, serif; font-size: 1.14em; letter-spacing: 0; font-weight: inherit; }
+  .mx sub, .mx sup { font-size: 0.68em; line-height: 0; }
+  .mx-ss { display: inline-flex; flex-direction: column; vertical-align: 0.66em; margin-left: 0.04em; font-size: 0.66em; line-height: 1.02; text-align: left; }
+}
+
+/* Reduced motion: content is never hidden behind an animation. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+
+.react-pdf__Page__canvas { margin: 0 auto; box-shadow: 0 2px 18px -6px rgba(41, 46, 56, 0.35); }
+
+/* Landing page */
+.hero-surface {
+  background-color: #1f232b;
+  background-image:
+    radial-gradient(60rem 30rem at 85% -10%, rgba(21, 153, 141, 0.22), transparent 60%),
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: auto, 56px 56px, 56px 56px;
+}
+.display { @apply font-serif font-semibold tracking-tight; text-wrap: balance; }
+
+.hero-light {
+  background-color: #fbf8f0;
+  background-image:
+    radial-gradient(46rem 30rem at 88% 22%, rgba(15, 181, 166, 0.18), transparent 62%);
+}
+
+/* Overview: the four stages light up in turn (pure CSS, so it stops with prefers-reduced-motion). */
+@keyframes stage-pulse {
+  0%, 22% { background-color: #116f79; border-color: #116f79; color: #fff; }
+  28%, 100% { background-color: rgb(var(--c-surface)); border-color: rgb(var(--c-line)); color: rgb(var(--c-ink-soft)); }
+}
+.stage-pulse { animation: stage-pulse 8s infinite; }
+/* Dotted arrows whose dots travel along them (Methodology diagrams). Static under reduced motion. */
+.flow-dash { stroke-dasharray: 1.5 7; stroke-linecap: round; animation: flow-dash 0.7s linear infinite; }
+@keyframes flow-dash { to { stroke-dashoffset: -8.5; } }
+@keyframes stage-flow { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+.stage-flow { animation: stage-flow 2s linear infinite; }
+
+/* ------------------------------------------------------------------------------------------------
+   Dark theme. Token colours switch through the variables above. The rules below cover the classes
+   that name a fixed colour (white cards, navy text, pastel notices, SVG fills), in one place.
+   ------------------------------------------------------------------------------------------------ */
+@layer components {
+  /* "White" surfaces follow the theme's surface colour: ivory in light, slate in dark. */
+  :root .bg-white, :root .hover\:bg-white:hover { background-color: rgb(var(--c-surface)); }
+  :root :is(.bg-white\/95, .bg-white\/90, .bg-white\/85, .bg-white\/80) { background-color: rgb(var(--c-surface) / 0.88); }
+  :root :is(.bg-white\/70, .bg-white\/60, .bg-white\/45, .bg-white\/35) { background-color: rgb(var(--c-surface) / 0.6); }
+  svg :is(rect, circle, path):is([fill="#fff" i], [fill="#ffffff" i]) { fill: rgb(var(--c-surface)); }
+  [data-theme="dark"] .border-white { border-color: rgb(var(--c-line)); }
+  [data-theme="dark"] .bg-\[\#F9FAFB\] { background-color: rgb(var(--c-band)); }
+  [data-theme="dark"] :is(.text-\[\#0F172A\], .text-\[\#0F2F3A\]) { color: rgb(var(--c-ink-strong)); }
+  [data-theme="dark"] .border-\[\#0F172A\] { border-color: rgb(var(--c-ink-soft)); }
+  /* Filled buttons and dark panels keep white text, so their fill stays dark enough for it. */
+  [data-theme="dark"] .bg-teal-deep, [data-theme="dark"] .btn-primary { background-color: #157f88; }
+  [data-theme="dark"] :is(.bg-ink, .bg-ink\/80, .bg-\[\#0F172A\], .panel-dark), [data-theme="dark"] .hover\:bg-ink:hover, [data-theme="dark"] .focus\:bg-ink:focus, [data-theme="dark"] .btn-primary:hover, [data-theme="dark"] .hover\:bg-\[\#0F2F3A\]:hover { background-color: #26313d; }
+  /* Pastel notices and tags */
+  [data-theme="dark"] :is(.bg-amber-50, .bg-amber-100) { background-color: rgb(245 158 11 / 0.14); }
+  [data-theme="dark"] :is(.bg-rose-50, .bg-rose-100) { background-color: rgb(244 63 94 / 0.14); }
+  [data-theme="dark"] .bg-indigo-50 { background-color: rgb(129 140 248 / 0.14); }
+  [data-theme="dark"] :is(.text-amber-600, .text-amber-700, .text-amber-800, .text-amber-900) { color: #f5b455; }
+  [data-theme="dark"] :is(.text-rose-700, .text-rose-800, .text-rose-900) { color: #fda4af; }
+  [data-theme="dark"] .text-indigo-800 { color: #c7d2fe; }
+  [data-theme="dark"] :is(.border-amber-200, .border-amber-300) { border-color: rgb(245 158 11 / 0.4); }
+  [data-theme="dark"] :is(.border-rose-200, .border-rose-300) { border-color: rgb(244 63 94 / 0.4); }
+  [data-theme="dark"] .border-indigo-200 { border-color: rgb(129 140 248 / 0.4); }
+  [data-theme="dark"] .hero-light {
+    background-color: #0b1117;
+    background-image:
+      radial-gradient(46rem 30rem at 88% 22%, rgba(45, 180, 168, 0.16), transparent 62%);
+  }
+  /* Diagrams drawn in SVG carry their colours as attributes. */
+  [data-theme="dark"] svg [fill="#292E38" i] { fill: rgb(var(--c-ink)); }
+  [data-theme="dark"] svg [fill="#4A5160" i] { fill: rgb(var(--c-ink-soft)); }
+  [data-theme="dark"] svg [fill="#6B7280" i] { fill: rgb(var(--c-ink-mute)); }
+  [data-theme="dark"] svg text[fill="#116F79" i] { fill: rgb(var(--c-teal-deep)); }
+  [data-theme="dark"] svg [fill="#F0F7F6" i] { fill: #101f24; }
+  [data-theme="dark"] svg [fill="#E3F1F0" i] { fill: #13343a; }
+  [data-theme="dark"] svg [fill="#BFE3DF" i] { fill: #1a4f55; }
+  [data-theme="dark"] svg [fill="#FFF1F2" i] { fill: #3a1a22; }
+  [data-theme="dark"] svg [stroke="#DDE2E6" i] { stroke: rgb(var(--c-line)); }
+  /* The partner logos are drawn for a light background, so they sit on a light plate. */
+  [data-theme="dark"] .logo-plate { background-color: #fff; border-radius: 0.6rem; padding: 0.2rem 0.4rem; }
+  [data-theme="dark"] .logo-plate .bg-ink-line { background-color: #dde2e6; }
+}
+
+/* ------------------------------------------------------------------------------------------------
+   Opening animation (components/layout/Intro.tsx). Plays once per browser session, never under
+   reduced motion, and removes itself even if JavaScript does not run.
+   ------------------------------------------------------------------------------------------------ */
+.intro { display: none; }
+html[data-intro="play"] .intro, html[data-intro="skip"] .intro {
+  position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden;
+  background: rgb(var(--c-paper)); cursor: pointer; animation: intro-out 0.7s ease 3.6s forwards;
+}
+html[data-intro="skip"] .intro { animation: intro-out 0.3s ease forwards; }
+/* backdrop: a faint grid that fades towards the edges, and a slow glow behind the mark */
+.intro-grid {
+  position: absolute; inset: 0; opacity: 0.5; animation: intro-fade 1.2s ease both;
+  background-image: linear-gradient(rgb(var(--c-line) / 0.55) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--c-line) / 0.55) 1px, transparent 1px);
+  background-size: 44px 44px; mask-image: radial-gradient(closest-side, #000 20%, transparent 100%); -webkit-mask-image: radial-gradient(closest-side, #000 20%, transparent 100%);
+}
+.intro-glow {
+  position: absolute; left: 50%; top: 46%; width: 46rem; height: 30rem; transform: translate(-50%, -50%); border-radius: 9999px; filter: blur(30px);
+  background: radial-gradient(closest-side, rgba(21, 180, 168, 0.24), transparent 75%); animation: intro-glow 3.6s ease both;
+}
+.intro-stage { position: relative; width: min(30rem, 78vw); }
+.intro-svg { position: relative; display: block; width: 100%; height: auto; overflow: visible; }
+/* 1. two outlines, one per record, draw themselves apart */
+.intro-ghost path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: intro-draw 0.95s cubic-bezier(0.6, 0, 0.2, 1) forwards; }
+.intro-ghost { opacity: 0.85; mix-blend-mode: multiply; }
+[data-theme="dark"] .intro-ghost { mix-blend-mode: screen; }
+/* 2. ...then slide together and hand over to the finished mark */
+.intro-ghost-a { animation: intro-join-a 1.75s cubic-bezier(0.7, 0, 0.2, 1) both; }
+.intro-ghost-b { animation: intro-join-b 1.75s cubic-bezier(0.7, 0, 0.2, 1) both; }
+.intro-final { opacity: 0; transform-origin: 189px 70px; animation: intro-lock 0.6s cubic-bezier(0.2, 1.4, 0.3, 1) 1.62s forwards; filter: drop-shadow(0 10px 22px rgba(21, 153, 141, 0.35)); }
+.intro-shine { animation: intro-shine 0.9s ease-in-out 1.95s both; }
+.intro-ring {
+  position: absolute; left: 50%; top: 50%; width: 8rem; height: 8rem; margin: -4rem 0 0 -4rem; border-radius: 9999px; opacity: 0;
+  border: 2px solid rgb(var(--c-teal) / 0.7); animation: intro-ring 1s ease-out 1.62s forwards;
+}
+.intro-speck {
+  position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px; border-radius: 9999px; opacity: 0;
+  background: rgb(var(--c-teal)); animation: intro-speck 0.7s cubic-bezier(0.5, 0, 0.9, 0.5) both;
+}
+.intro-speck:nth-child(even) { width: 5px; height: 5px; }
+/* 3. the name and the four stages */
+.intro-sub { position: relative; animation: intro-track 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 1.9s both; }
+.intro-stages { position: relative; }
+.intro-step {
+  border-radius: 9999px; border: 1px solid rgb(var(--c-line)); background: rgb(var(--c-surface)); padding: 0.3rem 0.8rem;
+  font-size: 0.72rem; font-weight: 600; color: rgb(var(--c-teal-deep)); animation: intro-pop 0.45s cubic-bezier(0.2, 1.5, 0.3, 1) both;
+}
+.intro-link { display: block; width: 1.25rem; height: 2px; border-radius: 2px; background: rgb(var(--c-teal)); transform-origin: left; animation: intro-line 0.3s ease both; }
+.intro-skip { position: absolute; right: 1.5rem; bottom: 1.5rem; animation: intro-fade 0.5s ease 0.4s both; }
+@keyframes intro-draw { to { stroke-dashoffset: 0; } }
+@keyframes intro-join-a { 0%, 55% { transform: translate(-46px, -10px); filter: blur(0.6px); } 92% { transform: none; filter: none; opacity: 0.85; } 100% { transform: none; opacity: 0; } }
+@keyframes intro-join-b { 0%, 55% { transform: translate(46px, 10px); filter: blur(0.6px); } 92% { transform: none; filter: none; opacity: 0.85; } 100% { transform: none; opacity: 0; } }
+@keyframes intro-lock { from { opacity: 0; transform: scale(1.09); } to { opacity: 1; transform: scale(1); } }
+@keyframes intro-shine { from { transform: translateX(0); } to { transform: translateX(520px); } }
+@keyframes intro-ring { 0% { opacity: 0.9; transform: scale(0.6); } 100% { opacity: 0; transform: scale(5); } }
+@keyframes intro-speck { 0% { opacity: 0; transform: translate(var(--x), var(--y)) scale(1.4); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(0, 0) scale(0.3); } }
+@keyframes intro-track { from { opacity: 0; letter-spacing: 0.9em; filter: blur(4px); } to { opacity: 1; filter: none; } }
+@keyframes intro-pop { from { opacity: 0; transform: translateY(8px) scale(0.8); } to { opacity: 1; transform: none; } }
+@keyframes intro-glow { 0% { opacity: 0; transform: translate(-50%, -50%) scale(0.7); } 45% { opacity: 0.7; } 55% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); } 100% { opacity: 0.85; transform: translate(-50%, -50%) scale(1); } }
+@keyframes intro-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes intro-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes intro-out { to { opacity: 0; visibility: hidden; transform: scale(1.04); } }

@@ -1,0 +1,157 @@
+{
+  "esm_version": "1.3",
+  "status": "implementation proposal",
+  "provenance": {
+    "document": "ESM White Paper v1.3",
+    "rule": "Section 3.2.1 'Evaluatable fields' (page 4): fields are taken from the HL7 FHIR R4 element definitions, excluding bookkeeping elements (id, meta, identifier), the generated narrative Resource.text and the identifying code itself.",
+    "note": "The white paper does not publish a pinned field catalogue. The list below is this implementation's catalogue: it contains every field the paper uses in its running example (Tables 3c-3e) and Appendix A3 baseline (Table A3.1), plus a conservative set of further FHIR R4 elements. It must be reviewed and pinned before ESM scores are compared across implementations (Appendix A4.2)."
+  },
+  "excluded_everywhere": ["id", "meta", "identifier", "text", "implicitRules", "language", "contained", "extension", "modifierExtension"],
+  "datatype_to_comparator": {
+    "quantity": "Q1",
+    "status": "Q2",
+    "interpretation": "Q3",
+    "coded": "Q4",
+    "number": "Q4",
+    "date": "Q4",
+    "text": "Q4",
+    "reference": "Q4",
+    "timing": "Q4",
+    "composite": "Q4"
+  },
+  "resource_types": {
+    "Condition": {
+      "identifying_code": ["code"],
+      "fields": [
+        {"name": "clinicalStatus", "paths": ["clinicalStatus"], "datatype": "status"},
+        {"name": "verificationStatus", "paths": ["verificationStatus"], "datatype": "status"},
+        {"name": "category", "paths": ["category"], "datatype": "coded"},
+        {"name": "severity", "paths": ["severity"], "datatype": "coded"},
+        {"name": "bodySite", "paths": ["bodySite"], "datatype": "coded"},
+        {"name": "subject", "paths": ["subject"], "datatype": "reference"},
+        {"name": "onsetDateTime", "paths": ["onsetDateTime"], "datatype": "date"},
+        {"name": "abatementDateTime", "paths": ["abatementDateTime"], "datatype": "date"},
+        {"name": "recordedDate", "paths": ["recordedDate"], "datatype": "date"},
+        {"name": "note", "paths": ["note[*].text"], "datatype": "text"}
+      ]
+    },
+    "Observation": {
+      "identifying_code": ["code"],
+      "fields": [
+        {"name": "status", "paths": ["status"], "datatype": "status"},
+        {"name": "category", "paths": ["category"], "datatype": "coded"},
+        {"name": "subject", "paths": ["subject"], "datatype": "reference"},
+        {"name": "effectiveDateTime", "paths": ["effectiveDateTime"], "datatype": "date"},
+        {"name": "valueQuantity", "paths": ["valueQuantity", "valueString"], "datatype": "quantity"},
+        {"name": "valueCodeableConcept", "paths": ["valueCodeableConcept"], "datatype": "coded"},
+        {"name": "valueInteger", "paths": ["valueInteger"], "datatype": "number"},
+        {"name": "interpretation", "paths": ["interpretation"], "datatype": "interpretation"},
+        {"name": "bodySite", "paths": ["bodySite"], "datatype": "coded"},
+        {"name": "method", "paths": ["method"], "datatype": "coded"},
+        {"name": "referenceRange", "paths": ["referenceRange"], "datatype": "composite"},
+        {"name": "component", "paths": ["component"], "datatype": "composite"},
+        {"name": "note", "paths": ["note[*].text"], "datatype": "text"}
+      ]
+    },
+    "AllergyIntolerance": {
+      "identifying_code": ["code"],
+      "fields": [
+        {"name": "clinicalStatus", "paths": ["clinicalStatus"], "datatype": "status"},
+        {"name": "verificationStatus", "paths": ["verificationStatus"], "datatype": "status"},
+        {"name": "type", "paths": ["type"], "datatype": "status"},
+        {"name": "category", "paths": ["category"], "datatype": "status"},
+        {"name": "criticality", "paths": ["criticality"], "datatype": "status"},
+        {"name": "subject", "paths": ["patient"], "datatype": "reference", "note": "FHIR R4 names this element AllergyIntolerance.patient; the white paper (Table A3.1) lists it as 'subject'."},
+        {"name": "onsetDateTime", "paths": ["onsetDateTime"], "datatype": "date"},
+        {"name": "recordedDate", "paths": ["recordedDate"], "datatype": "date"},
+        {"name": "reaction", "paths": ["reaction"], "datatype": "composite"},
+        {"name": "note", "paths": ["note[*].text"], "datatype": "text"}
+      ]
+    },
+    "Procedure": {
+      "identifying_code": ["code"],
+      "fields": [
+        {"name": "status", "paths": ["status"], "datatype": "status"},
+        {"name": "category", "paths": ["category"], "datatype": "coded"},
+        {"name": "subject", "paths": ["subject"], "datatype": "reference"},
+        {"name": "performedDateTime", "paths": ["performedDateTime"], "datatype": "date"},
+        {"name": "performedPeriod", "paths": ["performedPeriod"], "datatype": "composite"},
+        {"name": "bodySite", "paths": ["bodySite"], "datatype": "coded"},
+        {"name": "outcome", "paths": ["outcome"], "datatype": "coded"},
+        {"name": "reasonCode", "paths": ["reasonCode"], "datatype": "coded"},
+        {"name": "complication", "paths": ["complication"], "datatype": "coded"},
+        {"name": "followUp", "paths": ["followUp"], "datatype": "coded"},
+        {"name": "note", "paths": ["note[*].text"], "datatype": "text"}
+      ]
+    },
+    "MedicationStatement": {
+      "identifying_code": ["medicationCodeableConcept", "medicationReference->code"],
+      "fields": [
+        {"name": "status", "paths": ["status"], "datatype": "status"},
+        {"name": "subject", "paths": ["subject"], "datatype": "reference"},
+        {"name": "effectiveDateTime", "paths": ["effectiveDateTime"], "datatype": "date"},
+        {"name": "effectivePeriod", "paths": ["effectivePeriod"], "datatype": "composite"},
+        {"name": "dateAsserted", "paths": ["dateAsserted"], "datatype": "date"},
+        {"name": "reasonCode", "paths": ["reasonCode"], "datatype": "coded"},
+        {"name": "dosage", "paths": ["dosage"], "datatype": "composite"},
+        {"name": "note", "paths": ["note[*].text"], "datatype": "text"}
+      ]
+    },
+    "MedicationRequest": {
+      "identifying_code": ["medicationCodeableConcept", "medicationReference->code"],
+      "fields": [
+        {"name": "status", "paths": ["status"], "datatype": "status"},
+        {"name": "intent", "paths": ["intent"], "datatype": "status"},
+        {"name": "priority", "paths": ["priority"], "datatype": "status"},
+        {"name": "subject", "paths": ["subject"], "datatype": "reference"},
+        {"name": "authoredOn", "paths": ["authoredOn"], "datatype": "date"},
+        {"name": "reasonCode", "paths": ["reasonCode"], "datatype": "coded"},
+        {"name": "doseQuantity", "paths": ["dosageInstruction[*].doseAndRate[*].doseQuantity"], "datatype": "quantity"},
+        {"name": "timing", "paths": ["dosageInstruction[*].timing"], "datatype": "timing", "collapse_group": "dosageInstruction"},
+        {"name": "text", "paths": ["dosageInstruction[*].text"], "datatype": "text", "collapse_group": "dosageInstruction"},
+        {"name": "route", "paths": ["dosageInstruction[*].route"], "datatype": "coded"},
+        {"name": "note", "paths": ["note[*].text"], "datatype": "text"}
+      ]
+    },
+    "FamilyMemberHistory": {
+      "identifying_code": ["condition[*].code"],
+      "identifying_code_note": "Assumption: the white paper does not state which element identifies a FamilyMemberHistory; this implementation uses the first condition code.",
+      "fields": [
+        {"name": "status", "paths": ["status"], "datatype": "status"},
+        {"name": "subject", "paths": ["patient"], "datatype": "reference"},
+        {"name": "relationship", "paths": ["relationship"], "datatype": "coded"},
+        {"name": "sex", "paths": ["sex"], "datatype": "coded"},
+        {"name": "deceasedBoolean", "paths": ["deceasedBoolean"], "datatype": "number"},
+        {"name": "note", "paths": ["note[*].text"], "datatype": "text"}
+      ]
+    },
+    "ServiceRequest": {
+      "identifying_code": ["code"],
+      "fields": [
+        {"name": "status", "paths": ["status"], "datatype": "status"},
+        {"name": "intent", "paths": ["intent"], "datatype": "status"},
+        {"name": "priority", "paths": ["priority"], "datatype": "status"},
+        {"name": "subject", "paths": ["subject"], "datatype": "reference"},
+        {"name": "category", "paths": ["category"], "datatype": "coded"},
+        {"name": "occurrenceDateTime", "paths": ["occurrenceDateTime"], "datatype": "date"},
+        {"name": "authoredOn", "paths": ["authoredOn"], "datatype": "date"},
+        {"name": "reasonCode", "paths": ["reasonCode"], "datatype": "coded"},
+        {"name": "bodySite", "paths": ["bodySite"], "datatype": "coded"},
+        {"name": "note", "paths": ["note[*].text"], "datatype": "text"}
+      ]
+    },
+    "Appointment": {
+      "identifying_code": ["serviceType[*]", "appointmentType"],
+      "identifying_code_note": "Assumption: Appointment has no 'code' element; this implementation identifies it by serviceType, falling back to appointmentType.",
+      "fields": [
+        {"name": "status", "paths": ["status"], "datatype": "status"},
+        {"name": "start", "paths": ["start"], "datatype": "date"},
+        {"name": "end", "paths": ["end"], "datatype": "date"},
+        {"name": "minutesDuration", "paths": ["minutesDuration"], "datatype": "number"},
+        {"name": "reasonCode", "paths": ["reasonCode"], "datatype": "coded"},
+        {"name": "description", "paths": ["description"], "datatype": "text"},
+        {"name": "comment", "paths": ["comment"], "datatype": "text"}
+      ]
+    }
+  }
+}

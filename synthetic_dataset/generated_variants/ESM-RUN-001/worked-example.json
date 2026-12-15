@@ -1,0 +1,291 @@
+{
+  "resourceType": "Bundle",
+  "id": "b1606c84-ee12-5b3b-92e9-d766a54c9fb2",
+  "meta": {
+    "profile": [
+      "https://nrces.in/ndhm/fhir/r4/StructureDefinition/DocumentBundle"
+    ],
+    "tag": [
+      {
+        "system": "https://tanuh.ai/esm/tags",
+        "code": "synthetic",
+        "display": "Synthetic test record"
+      }
+    ]
+  },
+  "identifier": {
+    "system": "https://tanuh.ai/esm/synthetic",
+    "value": "ESM-RUN-001:A"
+  },
+  "type": "document",
+  "timestamp": "2026-11-12T10:30:00+05:30",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:1211b3b3-332d-5aa8-8424-3b5d447ca904",
+      "resource": {
+        "resourceType": "Composition",
+        "id": "1211b3b3-332d-5aa8-8424-3b5d447ca904",
+        "meta": {
+          "profile": [
+            "https://nrces.in/ndhm/fhir/r4/StructureDefinition/OPConsultRecord"
+          ]
+        },
+        "status": "final",
+        "type": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "371530004",
+              "display": "Clinical consultation report"
+            }
+          ],
+          "text": "Clinical consultation report"
+        },
+        "subject": {
+          "reference": "Patient/3ad0a815-fc48-5f3b-a46f-694b30f0e18e"
+        },
+        "encounter": {
+          "reference": "Encounter/027f1fb8-c819-5057-940c-4f8cff140def"
+        },
+        "date": "2026-11-12T10:30:00+05:30",
+        "author": [
+          {
+            "reference": "Practitioner/d8859902-2d62-58fb-8c79-e4773c236540"
+          }
+        ],
+        "title": "OP Consultation (synthetic running example)",
+        "section": [
+          {
+            "title": "Chief complaints",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "422843007",
+                  "display": "Chief complaint section"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "Condition/da7fe71d-d65d-5a06-be0b-7ba5c7c7406d"
+              },
+              {
+                "reference": "Condition/ed030149-61be-5791-83a8-48514b4f6e80"
+              }
+            ]
+          },
+          {
+            "title": "Physical examination",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "425044008",
+                  "display": "Physical exam section"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "Observation/fdaa37d6-fb1a-5174-b6b3-bf358b041144"
+              }
+            ]
+          },
+          {
+            "title": "Medications",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "721912009",
+                  "display": "Medication summary document"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "MedicationRequest/e07727d3-014b-5d06-88b2-cd9a844d1894"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:3ad0a815-fc48-5f3b-a46f-694b30f0e18e",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "3ad0a815-fc48-5f3b-a46f-694b30f0e18e",
+        "name": [
+          {
+            "text": "Synthetic Patient"
+          }
+        ],
+        "gender": "unknown"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d8859902-2d62-58fb-8c79-e4773c236540",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "d8859902-2d62-58fb-8c79-e4773c236540",
+        "name": [
+          {
+            "text": "Dr. Synthetic Author"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:027f1fb8-c819-5057-940c-4f8cff140def",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "027f1fb8-c819-5057-940c-4f8cff140def",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        },
+        "subject": {
+          "reference": "Patient/3ad0a815-fc48-5f3b-a46f-694b30f0e18e"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:da7fe71d-d65d-5a06-be0b-7ba5c7c7406d",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "da7fe71d-d65d-5a06-be0b-7ba5c7c7406d",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "relapse"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "73211009",
+              "display": "Diabetes mellitus"
+            }
+          ],
+          "text": "Diabetes mellitus"
+        },
+        "onsetDateTime": "2017-08-23",
+        "note": [
+          {
+            "text": "Diabetes not well controlled; complains of excessive thirst"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:ed030149-61be-5791-83a8-48514b4f6e80",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "ed030149-61be-5791-83a8-48514b4f6e80",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "297142003",
+              "display": "Foot swelling"
+            }
+          ],
+          "text": "Foot swelling"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:fdaa37d6-fb1a-5174-b6b3-bf358b041144",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "fdaa37d6-fb1a-5174-b6b3-bf358b041144",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "271649006",
+              "display": "Systolic blood pressure"
+            }
+          ],
+          "text": "Systolic blood pressure"
+        },
+        "valueQuantity": {
+          "value": 148,
+          "unit": "mmHg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mm[Hg]"
+        },
+        "interpretation": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                "code": "N",
+                "display": "Normal"
+              }
+            ]
+          }
+        ],
+        "bodySite": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "368209003",
+              "display": "Right upper arm"
+            }
+          ],
+          "text": "Right upper arm"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:e07727d3-014b-5d06-88b2-cd9a844d1894",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "e07727d3-014b-5d06-88b2-cd9a844d1894",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "109081006",
+              "display": "Metformin"
+            }
+          ],
+          "text": "Metformin"
+        },
+        "dosageInstruction": [
+          {
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 50,
+                  "unit": "mg",
+                  "system": "http://unitsofmeasure.org",
+                  "code": "mg"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
