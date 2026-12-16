@@ -61,11 +61,12 @@ export function PresentationPlayer() {
     };
   }, [playing, voice, index, slide.n, go]);
   useEffect(() => () => { audio.current?.pause(); }, []);
-  useEffect(() => {                                                    // warm the next image
+  useEffect(() => {                                                    // warm the next image once the slideshow is in use
+    if (!playing && index === 0) return;
     const next = SLIDES[(index + 1) % SLIDES.length];
-    const image = new window.Image(); image.src = `/images/slides/slide-${String(next.n).padStart(2, "0")}.jpg`;
+    const image = new window.Image(); image.src = `/images/slides/slide-${String(next.n).padStart(2, "0")}.webp`;
     if (voice) { const warm = new Audio(); warm.preload = "auto"; warm.src = clip(next.n); }
-  }, [index, voice]);
+  }, [index, voice, playing]);
 
   const onKey = (event: React.KeyboardEvent) => {
     if (event.key === "ArrowRight") { event.preventDefault(); go(index + 1); }
@@ -80,7 +81,7 @@ export function PresentationPlayer() {
         aria-label={`Presentation walkthrough, ${SLIDES.length} slides. Space plays or pauses; arrow keys change slide. A voice explanation can be turned on below.`}
         className="relative aspect-video w-full overflow-hidden rounded-xl border border-ink-line bg-white">
         <AnimatePresence initial={false}>
-          <motion.img key={slide.n} src={`/images/slides/slide-${String(slide.n).padStart(2, "0")}.jpg`} width={1600} height={900}
+          <motion.img key={slide.n} src={`/images/slides/slide-${String(slide.n).padStart(2, "0")}.webp`} width={1600} height={900} loading="lazy" decoding="async"
             alt={`Slide ${slide.n} of the presentation: ${slide.title}. ${slide.caption}`}
             className="absolute inset-0 h-full w-full object-contain"
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6, ease: "easeInOut" }} />

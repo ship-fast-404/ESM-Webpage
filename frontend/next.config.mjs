@@ -14,7 +14,8 @@ const nextConfig = {
   turbopack: { root: path.join(here, "..") },
   outputFileTracingIncludes: {
     "/api/datasets/**": ["../synthetic_dataset/catalogue.json", "../synthetic_dataset/ground_truth/*.json", "../synthetic_dataset/generated_variants/**/*.json"],
-    "/api/evaluations/**": ["../synthetic_dataset/catalogue.json", "../synthetic_dataset/ground_truth/*.json", "../synthetic_dataset/generated_variants/**/*.json"],
+    "/api/evaluations/**": ["../synthetic_dataset/catalogue.json", "../synthetic_dataset/ground_truth/*.json", "../synthetic_dataset/generated_variants/**/*.json", "./data/validator-reports/*.json"],
+    "/api/config": ["./data/validator-reports/_meta.json"],
     "/api/documents": ["./public/documents/*.pdf"],
   },
 };

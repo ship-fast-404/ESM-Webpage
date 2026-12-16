@@ -28,7 +28,7 @@ export function SiteHeader() {
             Files copied from dpi.tanuh.ai/assets; replace with the official brand files if they differ. */}
         <Link href="/" className="flex shrink-0 items-center gap-4" aria-label="TANUH ESM — home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <span className="logo-plate flex shrink-0"><img src="/images/logos/tanuh.png" alt="TANUH" width={54} height={48} className="h-11 w-auto sm:h-12" /></span>
+          <span className="logo-plate flex shrink-0"><img src="/images/logos/tanuh.webp" alt="TANUH" width={54} height={48} className="h-11 w-auto sm:h-12" /></span>
           <span className="leading-tight"><span className="block text-[17px] font-bold text-[#0F172A]">TANUH <span className="text-brand">ESM</span></span><span className="block text-xs text-teal-deep">EMR Similarity Metric</span></span>
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-1 xl:flex">
@@ -47,9 +47,9 @@ export function SiteHeader() {
             <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
           </button>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <span className="logo-plate ml-4 lg:ml-6 hidden shrink-0 md:flex"><img src="/images/logos/MoE_Logo.svg" alt="Ministry of Education, Government of India" width={103} height={48} className="h-12 w-auto" /></span>
+          <span className="logo-plate ml-4 lg:ml-6 hidden shrink-0 md:flex"><img src="/images/logos/moe.webp" alt="Ministry of Education, Government of India" width={103} height={48} className="h-12 w-auto" /></span>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <span className="logo-plate ml-5 lg:ml-8 hidden shrink-0 md:flex"><img src="/images/logos/IISc_Logo.png" alt="Indian Institute of Science" width={51} height={48} className="h-12 w-auto" /></span>
+          <span className="logo-plate ml-5 lg:ml-8 hidden shrink-0 md:flex"><img src="/images/logos/iisc.webp" alt="Indian Institute of Science" width={51} height={48} className="h-12 w-auto" /></span>
         </div>
       </div>
       <AnimatePresence>
@@ -65,9 +65,9 @@ export function SiteHeader() {
               <li className="pt-2"><Link href="/lab" onClick={() => setOpen(false)} className="btn-primary w-full">Try a Synthetic Case</Link></li>
               <li className="flex items-center justify-center gap-10 pt-5 md:hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <span className="logo-plate flex"><img src="/images/logos/MoE_Logo.svg" alt="Ministry of Education, Government of India" width={103} height={48} className="h-12 w-auto" /></span>
+                <span className="logo-plate flex"><img src="/images/logos/moe.webp" alt="Ministry of Education, Government of India" width={103} height={48} className="h-12 w-auto" /></span>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <span className="logo-plate flex"><img src="/images/logos/IISc_Logo.png" alt="Indian Institute of Science" width={51} height={48} className="h-12 w-auto" /></span>
+                <span className="logo-plate flex"><img src="/images/logos/iisc.webp" alt="Indian Institute of Science" width={51} height={48} className="h-12 w-auto" /></span>
               </li>
             </ul>
           </motion.nav>

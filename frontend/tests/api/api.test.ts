@@ -7,6 +7,7 @@ import { GET as cases } from "@/app/api/datasets/cases/route";
 import { GET as download } from "@/app/api/datasets/cases/[caseId]/variants/[variantId]/download/[side]/route";
 import { GET as records } from "@/app/api/datasets/cases/[caseId]/variants/[variantId]/records/route";
 import { GET as documents } from "@/app/api/documents/route";
+import { GET as evaluateDatasetGet } from "@/app/api/evaluations/dataset/[caseId]/[variantId]/route";
 import { POST as evaluateDataset } from "@/app/api/evaluations/dataset/route";
 import { POST as evaluateUpload } from "@/app/api/evaluations/upload/route";
 import { GET as health } from "@/app/api/health/route";
@@ -142,5 +143,38 @@ describe("API", () => {
       const bytes = readFileSync(path.join(__dirname, "../../public", document.url.replace(/^\//, "")));
       expect(bytes.subarray(0, 5).toString("latin1")).toBe("%PDF-");
     }
+  });
+
+  it("library evaluations by GET equal the POST result and are cached until the next deployment", async () => {
+    const viaGet = await evaluateDatasetGet(get("/"), params({ caseId: "ESM-A3-001", variantId: "C-dose-error" }));
+    const viaPost = await evalDataset("ESM-A3-001", "C-dose-error");
+    const [a, b] = [await viaGet.json(), await viaPost.json()];
+    for (const r of [a, b]) { delete r.evaluation_id; delete r.evaluated_at; }
+    expect(a).toEqual(b);
+    expect(viaGet.headers.get("vercel-cdn-cache-control")).toContain("max-age=31536000");
+    expect(viaPost.headers.get("cache-control")).toBe("no-store");
+    const bad = await evaluateDatasetGet(get("/"), params({ caseId: "..", variantId: "x" }));
+    const missing = await evaluateDatasetGet(get("/"), params({ caseId: "nope", variantId: "x" }));
+    expect([bad.status, missing.status]).toEqual([422, 404]);
+    for (const r of [bad, missing]) {
+      expect(r.headers.get("cache-control")).toBe("no-store");
+      expect(r.headers.get("vercel-cdn-cache-control")).toBeNull();
+    }
+  });
+
+  it("read-only responses are cached at the CDN, uploads never", async () => {
+    const responses = [
+      await cases(get("/api/datasets/cases")), await config(get("/api/config")), await documents(get("/api/documents")),
+      await records(get("/"), params({ caseId: "ESM-RUN-001", variantId: "worked-example" })),
+      await download(get("/"), params({ caseId: "ESM-RUN-001", variantId: "worked-example", side: "generated" })),
+    ];
+    for (const r of responses) {
+      expect(r.status).toBe(200);
+      expect(r.headers.get("vercel-cdn-cache-control")).toContain("max-age=31536000");
+      expect(r.headers.get("cache-control")).toBe("public, max-age=0, must-revalidate");
+    }
+    const upload = await evalUpload({ ground_truth: TRUTH, generated: GENERATED, synthetic_confirmed: true });
+    expect(upload.headers.get("cache-control")).toBe("no-store");
+    expect(upload.headers.get("vercel-cdn-cache-control")).toBeNull();
   });
 });

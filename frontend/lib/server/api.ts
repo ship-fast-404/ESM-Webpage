@@ -12,7 +12,7 @@ import type { CaseInfo, EvaluationResult } from "@/lib/types";
 import { DatasetError, DatasetService } from "./dataset";
 import { listDocuments } from "./documents";
 import { GateValidator, PACKAGE, ValidatorUnavailable, isPrecomputed, liveProblem, liveValidator, validatorInfo } from "./hl7-validator";
-import { HttpError, type Problem, checkString, invalid, json, rateLimit, readJsonBody } from "./http";
+import { DEPLOYMENT_CACHE, HttpError, type Problem, cachedJson, checkString, invalid, json, rateLimit, readJsonBody } from "./http";
 import { logger } from "./log";
 import { getSettings } from "./settings";
 
@@ -73,7 +73,7 @@ export function readConfig() {
   const c = config();
   const terminology = getTerminologyService();
   const lexicon = c.lexicon;
-  return json({
+  return cachedJson({
     esm_version: c.version, status: "proposed", artifact: c.artifact, supported_artifacts: [...SUPPORTED_ARTIFACTS],
     resource_type_weights: c.raw.resource_type_weights, section_weights: c.raw.section_weights,
     field_catalogue: c.raw.field_catalogue, conventions: [...c.conventions.values()],
@@ -86,14 +86,14 @@ export function readConfig() {
 // ---- synthetic case library ---------------------------------------------------------------------
 export function listCases(request: Request) {
   generalLimit(request);
-  return json(dataset().listCases());
+  return cachedJson(dataset().listCases());
 }
 
 /** Raw text of both records (text, not parsed JSON: a variant may be deliberately unparseable). */
 export function getRecords(request: Request, caseId: string, variantId: string) {
   generalLimit(request);
   const [found, variant, truth, generated] = load(caseId, variantId);
-  return json({ case_id: found.case_id, variant_id: variant.variant_id, ground_truth: truth, generated, synthetic: true });
+  return cachedJson({ case_id: found.case_id, variant_id: variant.variant_id, ground_truth: truth, generated, synthetic: true });
 }
 
 export function downloadRecord(request: Request, caseId: string, variantId: string, side: string) {
@@ -102,30 +102,48 @@ export function downloadRecord(request: Request, caseId: string, variantId: stri
   const [, , truth, generated] = load(caseId, variantId);
   const name = side === "ground-truth" ? `${caseId}-ground-truth.json` : `${caseId}-${variantId}.json`;
   return new Response(side === "ground-truth" ? truth : generated, {
-    headers: { "Content-Type": "application/json", "Content-Disposition": `attachment; filename="${name}"`, "Cache-Control": "no-store" },
+    headers: { "Content-Type": "application/json", "Content-Disposition": `attachment; filename="${name}"`, ...DEPLOYMENT_CACHE },
   });
 }
 
 export function documents(request: Request) {
   generalLimit(request);
-  return json({ documents: listDocuments(getSettings().documentsDir) });
+  return cachedJson({ documents: listDocuments(getSettings().documentsDir) });
 }
 
 // ---- evaluations --------------------------------------------------------------------------------
-export async function evaluateDatasetCase(request: Request) {
-  evaluationLimit(request);
-  const body = await readJsonBody(request, bodyLimit());
-  const problems: Problem[] = [];
-  const caseId = checkString(body, "case_id", problems, { min: 1, max: 64, pattern: ID });
-  const variantId = checkString(body, "variant_id", problems, { min: 1, max: 64, pattern: ID });
-  if (problems.length) invalid(problems);
-
-  const [found, variant, truth, generated] = load(caseId!, variantId!);
+async function evaluateLibraryPair(caseId: string, variantId: string): Promise<EvaluationResult> {
+  const [found, variant, truth, generated] = load(caseId, variantId);
   const info: CaseInfo = { source: "dataset", case_id: found.case_id, variant_id: variant.variant_id,
     title: `${found.title} - ${variant.title}`, expected: variant.expected ?? null };
   const result = await run(truth, generated, info);
   log.info(`dataset evaluation case=${caseId} variant=${variantId} status=${result.status}`);
-  return json(result);
+  return result;
+}
+
+function checkIds(body: Record<string, unknown>): [string, string] {
+  const problems: Problem[] = [];
+  const caseId = checkString(body, "case_id", problems, { min: 1, max: 64, pattern: ID });
+  const variantId = checkString(body, "variant_id", problems, { min: 1, max: 64, pattern: ID });
+  if (problems.length) invalid(problems);
+  return [caseId!, variantId!];
+}
+
+/** POST /api/evaluations/dataset — kept for API clients; the site uses the cacheable GET below. */
+export async function evaluateDatasetCase(request: Request) {
+  evaluationLimit(request);
+  const body = await readJsonBody(request, bodyLimit());
+  return json(await evaluateLibraryPair(...checkIds(body)));
+}
+
+/**
+ * GET /api/evaluations/dataset/{case}/{variant}. A library pair always gives the same result in one
+ * deployment, so the CDN keeps the first answer (including its id and timestamp) for everyone.
+ */
+export async function evaluateDatasetCaseCached(request: Request, caseId: string, variantId: string) {
+  const ids = checkIds({ case_id: caseId, variant_id: variantId });
+  evaluationLimit(request);
+  return cachedJson(await evaluateLibraryPair(...ids));
 }
 
 /**

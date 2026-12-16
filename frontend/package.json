@@ -13,7 +13,8 @@
     "predev": "node scripts/copy-pdf-worker.mjs",
     "prebuild": "node scripts/copy-pdf-worker.mjs",
     "setup:validator": "bash scripts/setup-validator.sh",
-    "validator:precompute": "tsx scripts/precompute-validator.ts"
+    "validator:precompute": "tsx scripts/precompute-validator.ts",
+    "images:optimize": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
     "framer-motion": "^15.0.2",

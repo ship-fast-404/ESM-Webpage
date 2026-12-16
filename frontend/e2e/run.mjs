@@ -85,10 +85,10 @@ for (const [name, vp] of [["desktop", desktop], ["mobile", mobile]]) {
     const loaded = await page.$eval("#presentation figure img", (i) => i.complete && i.naturalWidth === 1600);
     await page.click('#presentation button[aria-label="Next slide"]'); await wait(900);
     const second = await page.$$eval("#presentation figure img", (n) => n[n.length - 1].getAttribute("src"));
-    ok("slideshow shows slide images and steps in order (2 → 4)", loaded && first.endsWith("slide-02.jpg") && second.endsWith("slide-04.jpg"), `${first} ${second}`);
+    ok("slideshow shows slide images and steps in order (2 → 4)", loaded && first.endsWith("slide-02.webp") && second.endsWith("slide-04.webp"), `${first} ${second}`);
     await page.click('#presentation button[aria-label="Go to Example · the final score (slide 11)"]'); await wait(600);
     await page.click('#presentation button[aria-label="Next slide"]'); await wait(900);
-    ok("slideshow loops back to the first slide", (await page.$$eval("#presentation figure img", (n) => n[n.length - 1].getAttribute("src"))).endsWith("slide-02.jpg"));
+    ok("slideshow loops back to the first slide", (await page.$$eval("#presentation figure img", (n) => n[n.length - 1].getAttribute("src"))).endsWith("slide-02.webp"));
     const voiceButton = await page.$("#presentation button[data-voice]");
     if (voiceButton) {
       const before = await voiceButton.evaluate((b) => b.getAttribute("aria-pressed"));

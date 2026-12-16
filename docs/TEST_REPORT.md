@@ -5,9 +5,9 @@ Raw output: `test-reports/vitest.txt`, `test-reports/e2e-browser.txt`.
 
 | Suite | Result |
 | --- | --- |
-| Engine and API (`npm test`, Vitest) | **231 passed**, 0 failed (includes the real HL7 validator with `ndhm.in#6.5.0`, and the hosted validator compared with it) |
+| Engine and API (`npm test`, Vitest) | **232 passed**, 0 failed (includes the real HL7 validator with `ndhm.in#6.5.0`); the live comparison with the hosted validator also passes when enabled (`ESM_TEST_VALIDATOR_SERVICE`) |
 | Browser end-to-end (`npm run test:e2e`) | **199 passed**, 0 failed, 0 console errors (run with the Vercel set-up: no Java, hosted validator) |
-| Production build (`next build`) | compiles, type-checks, 5 pages and 8 API routes |
+| Production build (`next build`) | compiles, type-checks, 5 pages and 9 API routes |
 
 ## Port from Python
 

@@ -20,6 +20,20 @@ export class HttpError extends Error {
 export const json = (body: unknown, status = 200, headers: Record<string, string> = {}) =>
   NextResponse.json(body, { status, headers: { "Cache-Control": "no-store", ...headers } });
 
+/**
+ * Headers for a response that depends only on this deployment's code and data (the case library, the
+ * documents, the configuration, a library evaluation). Vercel's CDN keeps it until the next deployment,
+ * which purges the cache, so repeat requests never reach a function; browsers always revalidate.
+ * Errors are never cached (they go through ``json``/``handle`` with ``no-store``).
+ */
+export const DEPLOYMENT_CACHE = {
+  "Cache-Control": "public, max-age=0, must-revalidate",
+  "CDN-Cache-Control": "public, max-age=31536000, immutable",
+  "Vercel-CDN-Cache-Control": "public, max-age=31536000, immutable",
+};
+
+export const cachedJson = (body: unknown) => json(body, 200, DEPLOYMENT_CACHE);
+
 // ---- rate limiting ------------------------------------------------------------------------------
 // Shared by every route bundle in this process (see hl7-validator.ts).
 const store = globalThis as typeof globalThis & { __esmRateLimits?: Map<string, number[]> };

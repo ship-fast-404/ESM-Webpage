@@ -51,7 +51,7 @@ cp .env.example .env.local
 npm run dev               # http://localhost:3000   (or: npm run build && npm start)
 ```
 
-The validator's reports for every synthetic record are stored in `frontend/lib/server/validator-reports.json`,
+The validator's reports for every synthetic record are stored in `frontend/data/validator-reports/`,
 so library cases answer instantly. A new uploaded pair goes through the validator, which takes roughly
 10–30 seconds. Without the validator files the API answers 503 rather than score an unvalidated upload.
 After changing any synthetic record, run `npm run validator:precompute` (the tests fail until you do).
@@ -73,6 +73,11 @@ Project settings:
    work but uploads answer 503.
 3. Redeploy. No other setting is needed; evaluations stay well within the Hobby limits (2 GB, 300 s).
 
+Speed: `frontend/vercel.json` runs the functions in Mumbai (`bom1`), next to the site's users; change
+`regions` if most visitors are elsewhere. Responses that depend only on the deployment (the case library,
+records, documents, configuration and library evaluations) are kept by Vercel's CDN until the next
+deployment, so repeat visits never wait for a function. Uploads are never cached.
+
 On any host that can run Java (a container, a VM), skip step 2 and run `npm run setup:validator`
 before `npm start`: everything is then validated locally and nothing leaves the server.
 
@@ -93,7 +98,7 @@ All configuration is by environment variable. No secrets are needed.
 
 ```bash
 cd frontend
-npm test            # 230 tests, about 80 s (the real-validator tests are skipped if Java or the jar is missing)
+npm test            # 232 tests, about 70 s (the real-validator tests are skipped if Java or the jar is missing)
 npm run test:e2e    # 199 browser checks; needs the app running (npm run build && npm start) and a local Chrome
 ```
 
@@ -112,7 +117,9 @@ The latest results are in [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md).
 │   │   ├── server/       API logic: HL7 validator (local jar, hosted service, stored reports), dataset, limits
 │   │   └── …             API client, types, paper content with page references
 │   ├── public/           PDFs, logos, slide images, narration audio
-│   ├── scripts/          setup-validator.sh, precompute-validator.ts and asset tools
+│   ├── scripts/          setup-validator.sh, precompute-validator.ts, optimize-images.mjs and asset tools
+│   ├── data/             validator reports for the synthetic records (one file per record)
+│   ├── assets/source/    original logos and slide images (the site serves the optimised WebP copies)
 │   ├── tests/            Vitest: engine (tests/esm) and API + validator (tests/api)
 │   ├── vendor/           HL7 validator files (downloaded, not committed)
 │   └── e2e/              browser test suite
@@ -133,7 +140,7 @@ The latest results are in [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md).
 | Terminology concepts | `frontend/lib/esm/config/snomed_subset.json` |
 | Synthetic records | `synthetic_dataset/` (see its README) |
 | The PDFs | `frontend/public/documents/` |
-| Header logos | `frontend/public/images/logos/` and `frontend/components/layout/SiteHeader.tsx` |
+| Header logos or slide images | originals in `frontend/assets/source/`, then `npm run images:optimize`; logos are placed in `frontend/components/layout/SiteHeader.tsx` |
 | Brand colours | `frontend/tailwind.config.ts`, `frontend/app/globals.css` |
 
 ## Verified against the white paper

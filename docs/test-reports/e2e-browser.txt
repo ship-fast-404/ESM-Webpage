@@ -41,7 +41,7 @@ PASS  no embedded PDF on the overview
 PASS  white paper is a small link opening in a new tab  
 PASS  presentation PDF link and written summary  
 PASS  idea cards and slide summaries are bullet lists  
-PASS  slideshow shows slide images and steps in order (2 → 4)  /images/slides/slide-02.jpg /images/slides/slide-04.jpg
+PASS  slideshow shows slide images and steps in order (2 → 4)  /images/slides/slide-02.webp /images/slides/slide-04.webp
 PASS  slideshow loops back to the first slide  
 PASS  every walkthrough slide has a recorded narration clip  
 PASS  slideshow voice explanation is off by default and toggles  false,true,false

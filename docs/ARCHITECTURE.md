@@ -53,7 +53,7 @@ Browser                                    Next.js server (Node.js runtime)
   a one-line wrapper around a function in `lib/server/api.ts`, wrapped by `handle()` which turns errors
   into JSON responses.
 - **HL7 validator** — `hl7-validator.ts`. Each evaluation gets a `GateValidator` that answers in this order:
-  1. **Stored reports** (`validator-reports.json`) for every synthetic record, made with `validator_cli.jar`
+  1. **Stored reports** (`data/validator-reports/<sha256>.json`, read on demand) for every synthetic record, made with `validator_cli.jar`
      by `scripts/precompute-validator.ts`. A test fails if a library record is missing.
   2. **The local jar**, started as a child process (one run at a time, both records in one run), when Java
      and the jar are present.
@@ -61,8 +61,13 @@ Browser                                    Next.js server (Node.js runtime)
      validator-wrapper API) when they are not, as on Vercel. Same engine, same package, terminology server
      off; its reports are identical to the jar's (tested). Uploaded records are sent to it.
   If a record needs a live validator and none is available, `required` mode answers 503.
-- **Serverless** — nothing needs a long-lived process. `next.config.mjs` traces the synthetic dataset and the
-  PDFs into the functions that read them; evaluation routes allow 300 s.
+- **Serverless** — nothing needs a long-lived process. `next.config.mjs` traces the synthetic dataset, the
+  PDFs and the stored reports into the functions that read them; evaluation routes allow 300 s.
+  `vercel.json` places the functions in Mumbai (`bom1`).
+- **Caching** — responses that depend only on the deployment carry `Vercel-CDN-Cache-Control` (one year;
+  every deployment purges the CDN): the case library, records, downloads, documents, `/api/config` and
+  library evaluations, which the Lab requests by `GET /api/evaluations/dataset/{case}/{variant}` (the POST
+  form remains for API clients). Browsers always revalidate. Errors and uploads are `no-store`.
 - **Process-wide state** — the validator caches, rate-limit windows and settings live on `globalThis`,
   because Next.js bundles each route separately.
 

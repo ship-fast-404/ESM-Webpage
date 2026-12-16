@@ -32,8 +32,9 @@ export const api = {
   cases: () => request<CaseLibrary>("/api/datasets/cases"),
   records: (caseId: string, variantId: string) => request<RecordPair>(`/api/datasets/cases/${caseId}/variants/${variantId}/records`),
   downloadUrl: (caseId: string, variantId: string, side: "ground-truth" | "generated") => `${API_URL}/api/datasets/cases/${caseId}/variants/${variantId}/download/${side}`,
+  // GET so the CDN can answer repeat requests for a library pair without running the engine.
   evaluateDataset: (caseId: string, variantId: string) =>
-    request<EvaluationResult>("/api/evaluations/dataset", { method: "POST", body: JSON.stringify({ case_id: caseId, variant_id: variantId }) }),
+    request<EvaluationResult>(`/api/evaluations/dataset/${encodeURIComponent(caseId)}/${encodeURIComponent(variantId)}`),
   evaluateUpload: (groundTruth: string, generated: string, label?: string) =>
     request<EvaluationResult>("/api/evaluations/upload", { method: "POST", body: JSON.stringify({ ground_truth: groundTruth, generated, label, synthetic_confirmed: true }) }),
   config: () => request<EsmConfigResponse>("/api/config"),

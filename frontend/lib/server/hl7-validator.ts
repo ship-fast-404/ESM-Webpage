@@ -10,7 +10,7 @@
  * record leaves the machine. Results are cached in memory by SHA-256 of the record text.
  */
 import { spawn, spawnSync } from "node:child_process";
-import { existsSync, statSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -19,7 +19,6 @@ import type { RecordValidator, ValidatorReport } from "@/lib/esm/gate";
 import type { ValidationIssue } from "@/lib/types";
 import { logger } from "./log";
 import { type Settings, getSettings } from "./settings";
-import precomputed from "./validator-reports.json";
 
 const log = logger("esm.hl7validator");
 export const PACKAGE = "ndhm.in#6.5.0";
@@ -295,10 +294,32 @@ export class RemoteHl7Validator implements RecordValidator {
 // ---- precomputed reports for the synthetic library -------------------------------------------------
 
 type StoredReport = Omit<ValidatorReport, "cached">;
-const library = precomputed as { description: string; validator_version: string; reports: Record<string, StoredReport> };
+type LibraryMeta = { description: string; validator_version: string; records: number };
+
+/** One small file per record (data/validator-reports/<sha256>.json), read only when that record is evaluated. */
+const REPORTS_DIR = path.join(/*turbopackIgnore: true*/ process.cwd(), "data", "validator-reports");
+const stored = new Map<string, StoredReport | null>();
+let meta: LibraryMeta | null = null;
+
+function libraryMeta(): LibraryMeta {
+  if (meta === null) {
+    try { meta = JSON.parse(readFileSync(path.join(REPORTS_DIR, "_meta.json"), "utf8")) as LibraryMeta; }
+    catch { meta = { description: "", validator_version: "", records: 0 }; }
+  }
+  return meta;
+}
+
+function storedReport(key: string): StoredReport | null {
+  if (!/^[0-9a-f]{64}$/.test(key)) return null;
+  if (!stored.has(key)) {
+    try { stored.set(key, JSON.parse(readFileSync(path.join(REPORTS_DIR, `${key}.json`), "utf8")) as StoredReport); }
+    catch { stored.set(key, null); }
+  }
+  return stored.get(key)!;
+}
 
 /** True when the validator's report for this exact record text ships with the app. */
-export const isPrecomputed = (text: string): boolean => Object.prototype.hasOwnProperty.call(library.reports, sha256Text(text));
+export const isPrecomputed = (text: string): boolean => storedReport(sha256Text(text)) !== null;
 
 // ---- what the gate uses -----------------------------------------------------------------------------
 
@@ -328,12 +349,12 @@ export class GateValidator implements RecordValidator {
   description: string;
 
   constructor(private readonly live: Hl7Validator | RemoteHl7Validator | null) {
-    this.description = library.description;
+    this.description = libraryMeta().description;
   }
 
   async validateMany(texts: string[]): Promise<ValidatorReport[]> {
     const keys = texts.map(sha256Text);
-    const missing = [...new Set(texts.filter((_, i) => !Object.prototype.hasOwnProperty.call(library.reports, keys[i])))];
+    const missing = [...new Set(texts.filter((_, i) => storedReport(keys[i]) === null))];
     const live = new Map<string, ValidatorReport>();
     if (missing.length) {
       if (!this.live) throw new ValidatorUnavailable(liveProblem());
@@ -341,18 +362,18 @@ export class GateValidator implements RecordValidator {
       missing.forEach((text, i) => live.set(text, reports[i]));
       this.description = this.live.description;
     } else {
-      this.description = library.description;
+      this.description = libraryMeta().description;
     }
     return texts.map((text, i) => {
-      const stored = library.reports[keys[i]];
-      return stored && !live.has(text) ? { ...stored, issues: [...stored.issues], cached: true } : live.get(text)!;
+      const report = storedReport(keys[i]);
+      return report && !live.has(text) ? { ...report, issues: [...report.issues], cached: true } : live.get(text)!;
     });
   }
 }
 
 /** The validator status shown on the Resources page (``/api/config``). */
 export function validatorInfo(settings: Settings = getSettings()) {
-  const precomputedRecords = Object.keys(library.reports).length;
+  const precomputedRecords = libraryMeta().records;
   if (settings.hl7Validator === "off") {
     return { package: PACKAGE, mode: "off", available: false, detail: "Disabled by configuration.", backend: null, service: null, precomputed_records: precomputedRecords };
   }
