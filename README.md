@@ -87,7 +87,7 @@ All configuration is by environment variable. No secrets are needed.
 
 | Variable | Where | Purpose |
 | --- | --- | --- |
-| `NEXT_PUBLIC_REVIEW_FORM_URL` | `frontend/.env.local` | Link to the open review form |
+| `NEXT_PUBLIC_REVIEW_FORM_URL` | `frontend/.env.local` | Optional: a different review form (the site's form link is built in) |
 | `ESM_HL7_VALIDATOR` | `frontend/.env.local` | `required` (default), `optional` or `off` |
 | `ESM_JAVA_PATH` | `frontend/.env.local` | Java to use (default: Homebrew OpenJDK, then `java` on `PATH`) |
 | `ESM_VALIDATOR_SERVICE_URL` | Vercel project settings | Hosted validator for uploads when Java is unavailable (see above) |

@@ -4,8 +4,10 @@ import Link from "next/link";
 
 export const metadata: Metadata = { title: "Open Review", description: "What the open review of the proposed EMR Similarity Metric is collecting, and where to send yours." };
 
-// The review itself is collected in a Google Form. Set NEXT_PUBLIC_REVIEW_FORM_URL (frontend/.env.local) to its link; until then the page says the form is coming.
-const FORM_URL = process.env.NEXT_PUBLIC_REVIEW_FORM_URL ?? "";
+// The review itself is collected in a Google Form. Its link is built in, so every deployment shows it;
+// NEXT_PUBLIC_REVIEW_FORM_URL overrides it (for example for a test form).
+const DEFAULT_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSexZDR42fE-Rr1U9UsUeRk2FWQgo1m1cna8J9tDzWQuAPL8hQ/viewform";
+const FORM_URL = process.env.NEXT_PUBLIC_REVIEW_FORM_URL || DEFAULT_FORM_URL;
 
 // Themes of the white paper's open questions (§5, OQ1–OQ10), grouped. No questions are asked on this page.
 const TOPICS = [

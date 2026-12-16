@@ -547,7 +547,7 @@ for (const [name, vp] of [["desktop", desktop], ["mobile", mobile]]) {
   await page.goto(BASE + "/review", { waitUntil: "networkidle0" });
   const t = await text(page);
   ok("open review is a short summary with no on-site form", (await page.$("form")) === null && (await page.$$("[data-topics] li")).length === 5 && (await page.$$("input, textarea, select")).length === 0 && t.includes("ESM is a proposal, not a standard") && t.includes("do not include real patient information"));
-  ok("open review points to the external form, or says it is coming", await page.$eval("[data-review-form]", (el) => el.tagName === "A" ? el.target === "_blank" && el.href.startsWith("https://") : el.textContent.includes("linked here soon")));
+  ok("open review points to the external form", await page.$eval("[data-review-form]", (el) => el.tagName === "A" && el.target === "_blank" && el.href.startsWith("https://docs.google.com/forms/")));
   await page.screenshot({ path: "shots/review.png", fullPage: true });
   await page.close();
 }
