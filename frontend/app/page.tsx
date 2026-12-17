@@ -28,7 +28,7 @@ const PLANS = [
   ["Act on the open review", "Collate the review responses, revise the method, and publish the next version.", null],
   ["Rate importance with several clinicians", "Importance scores currently come from one clinical rater. A multi-clinician process and a sensitivity analysis are planned.", null],
   ["Test ESM against clinicians’ judgement", "Clinicians rank AI-written records that carry known errors. We check that ESM ranks them the same way.", null],
-  ["Check SNOMED CT codes in the records", "Every code in an EMR will be checked against an official SNOMED CT release, so a wrong or made-up code is caught. Today codes are checked against a small hand-built list.", "For engineers: a pinned SNOMED CT release behind a terminology server, used both to validate codes and for the parent and grandparent matches of rule M1."],
+  ["Check SNOMED CT codes", "Check every code in the EMRs against an official SNOMED CT release.", null],
   ["Extend to two more kinds of record", "Diagnostic reports and wellness records come next.", "For engineers: the ABDM DiagnosticReportRecord and WellnessRecord."],
 ] as const;
 const NEXT = [
