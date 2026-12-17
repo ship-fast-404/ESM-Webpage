@@ -14,8 +14,8 @@ export const NAV = [
   { href: "/", label: "Overview" },
   { href: "/methodology", label: "Methodology" },
   { href: "/lab", label: "Evaluation Lab" },
-  { href: "/review", label: "Open Review" },
   { href: "/resources", label: "Resources" },
+  { href: "/review", label: "Open Review" },
 ];
 
 export const FOOTER_NAV = [NAV[0], { href: "/#motivation", label: "Motivation" }, ...NAV.slice(1)];

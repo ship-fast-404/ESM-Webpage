@@ -15,8 +15,8 @@ reviewers run it on synthetic records, and collects feedback through an open rev
 | **Overview** (`/`) | The idea in plain words for clinicians and AI teams, with animated explainers and the planned next steps |
 | **Methodology** (`/methodology`) | The four stages of ESM, followed step by step on a worked example |
 | **Evaluation Lab** (`/lab`) | Compare two records and see where every lost point comes from; 25 synthetic patients are built in, and you can upload your own pair |
-| **Open Review** (`/review`) | What we want reviewers' views on, and the link to the review form |
 | **Resources** (`/resources`) | The white paper, the presentation and the importance-score tables |
+| **Open Review** (`/review`) | What we want reviewers' views on, and the link to the review form |
 
 ## How ESM works, in brief
 

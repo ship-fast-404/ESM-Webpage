@@ -28,6 +28,7 @@ const PLANS = [
   ["Act on the open review", "Collate the review responses, revise the method, and publish the next version.", null],
   ["Rate importance with several clinicians", "Importance scores currently come from one clinical rater. A multi-clinician process and a sensitivity analysis are planned.", null],
   ["Test ESM against clinicians’ judgement", "Clinicians rank AI-written records that carry known errors. We check that ESM ranks them the same way.", null],
+  ["Check SNOMED CT codes in the records", "Every code in an EMR will be checked against an official SNOMED CT release, so a wrong or made-up code is caught. Today codes are checked against a small hand-built list.", "For engineers: a pinned SNOMED CT release behind a terminology server, used both to validate codes and for the parent and grandparent matches of rule M1."],
   ["Extend to two more kinds of record", "Diagnostic reports and wellness records come next.", "For engineers: the ABDM DiagnosticReportRecord and WellnessRecord."],
 ] as const;
 const NEXT = [
@@ -204,7 +205,7 @@ export default function HomePage() {
       <section id="plans" aria-labelledby="plans-title" className={`${band} bg-white`}>
         <div className="container-page">
           <SectionHead id="plans" eyebrow="Next steps" title="What we plan to do next" align="center">
-            <p>ESM is a proposal, not a finished standard. Four pieces of work are planned to test it and widen it.</p>
+            <p>ESM is a proposal, not a finished standard. Five pieces of work are planned to test it and widen it.</p>
           </SectionHead>
           <ol data-plans className="mx-auto mt-12 max-w-3xl">
             {PLANS.map(([title, body, engineers], index) => (
